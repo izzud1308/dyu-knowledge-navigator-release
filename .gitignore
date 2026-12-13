@@ -1,0 +1,18 @@
+node_modules/
+dist/
+models/
+public/ort/
+qa/
+eval/vectors*.json
+.env*
+!.env.example
+*.log
+.DS_Store
+eval/results-test-*
+
+# Keep private competition exports and raw browser runs outside the public history.
+*.pptx
+*.zip
+*DYU-Knowledge-Navigator*.pdf
+eval/browser-test.json
+eval/e2e-contribute*.json
