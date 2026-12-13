@@ -32,9 +32,11 @@ export default function ResourcePage() {
   const engine = d.engine;
   const r: Res | undefined = d.resources[id];
   const K = engine?.meta.conceptById || {};
-  const mw = useMemo(() => (engine && q.trim() ? matchWords(q, engine.understand(q), K) : null), [engine, q]); // eslint-disable-line react-hooks/exhaustive-deps
-  const matches = useMemo(() => (r && mw ? matchingUnits(r, mw) : []), [r, mw]);
-  const units = r?.units || [];
+  const allowed = Boolean(r && engine && engine.allowedFor(r.meta, persona));
+  const record = Boolean(r && (r.meta.representation === 'link_only' || r.meta.representation === 'metadata_only'));
+  const mw = useMemo(() => (engine && allowed && !record && q.trim() ? matchWords(q, engine.understand(q), K) : null), [engine, allowed, record, q]); // eslint-disable-line react-hooks/exhaustive-deps
+  const matches = useMemo(() => (r && allowed && !record && mw ? matchingUnits(r, mw) : []), [r, allowed, record, mw]);
+  const units = allowed && !record && r ? r.units : [];
   const cur = units.find((u) => u.number === p);
   const go = (n: number) => { const x = new URLSearchParams(params); x.set('p', String(n)); setParams(x, { replace: true }); };
   const mIdx = matches.indexOf(p);
@@ -62,8 +64,6 @@ export default function ResourcePage() {
   if (!r) return <main id="main" className="nv-container" style={{ padding: 32 }}><div className="nv-empty"><p className="nv-empty__title">{t('viewer.notFound')}</p><Link className="nv-btn nv-btn--secondary" to="/search">{t('state.weak.browse')}</Link></div></main>;
 
   const m = r.meta;
-  const allowed = engine.allowedFor(m, persona);
-  const record = m.representation === 'link_only' || m.representation === 'metadata_only';
   const course = engine.meta.courseById[m.course_id];
   const unit = course ? engine.meta.unitById[course.unit_id] : m.unit_scope ? engine.meta.unitById[m.unit_scope] : null;
   const college = unit?.college_id ? engine.meta.collegeById[unit.college_id] : null;
@@ -89,8 +89,8 @@ export default function ResourcePage() {
       {q && <div style={{ background: 'var(--jade-50)', borderBottom: '1px solid var(--jade-200)' }}>
         <div className="nv-container flex flex-wrap items-center gap-x-6 gap-y-2" style={{ padding: '10px var(--space-8)' }}>
           <button type="button" className="nv-btn nv-btn--ghost nv-btn--sm" onClick={() => (history.length > 1 ? nav(-1) : nav(`/search?q=${encodeURIComponent(q)}`))}><Icon name="ArrowLeft" />{t('viewer.back')}</button>
-          <span className="body-s" style={{ flex: '1 1 240px', minWidth: 0 }}>{matches.length ? t('viewer.context', { q, n: matches.length }) : t('viewer.matches.none', { q })}</span>
-          {matches.length > 0 && <span className="flex items-center gap-2"><b className="body-s">{t('viewer.matchPos', { i: mIdx >= 0 ? mIdx + 1 : '–', n: matches.length })}</b>
+          {allowed && !record && <span className="body-s" style={{ flex: '1 1 240px', minWidth: 0 }}>{matches.length ? t('viewer.context', { q, n: matches.length }) : t('viewer.matches.none', { q })}</span>}
+          {allowed && !record && matches.length > 0 && <span className="flex items-center gap-2"><b className="body-s">{t('viewer.matchPos', { i: mIdx >= 0 ? mIdx + 1 : '–', n: matches.length })}</b>
             <button type="button" className="nv-btn nv-btn--secondary nv-btn--icon nv-btn--sm" aria-label={t('viewer.prevMatch')} onClick={() => step(-1)}><Icon name="ChevronUp" /></button>
             <button type="button" className="nv-btn nv-btn--secondary nv-btn--icon nv-btn--sm" aria-label={t('viewer.nextMatch')} onClick={() => step(1)}><Icon name="ChevronDown" /></button></span>}
         </div></div>}
@@ -106,7 +106,7 @@ export default function ResourcePage() {
           <div style={{ minWidth: 0 }}>
             <h1 className="display-l" style={{ margin: 0 }} lang={m.lang === 'en' ? 'en' : 'zh-Hant'}>{shortTitle(m.title_zh || m.title_en || m.id)}</h1>
             <div className="nv-meta" style={{ marginTop: 8 }}>
-              {!record && <span className="nv-meta__item"><Icon name={TYPE_ICON[m.type] || 'FileText'} />{t(isSlide ? 'viewer.count.slide' : 'viewer.count.page', { n: total })}</span>}
+              {allowed && !record && <span className="nv-meta__item"><Icon name={TYPE_ICON[m.type] || 'FileText'} />{t(isSlide ? 'viewer.count.slide' : 'viewer.count.page', { n: total })}</span>}
               {m.semester && <span className="nv-meta__item"><Icon name="Calendar" />{m.semester}</span>}
               <span className="nv-meta__item"><Icon name="Languages" />{t(m.lang === 'en' ? 'lang.content.en' : m.lang === 'mixed' ? 'lang.content.mixed' : 'lang.content.zh')}</span>
               <ProvenanceBadge value={m.provenance} /><LicenseBadge id={m.license_id} /><AccessBadge value={m.access} />

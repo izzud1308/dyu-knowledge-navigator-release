@@ -13,8 +13,8 @@ import { toast } from '../components/ui/Toast';
 
 function Row({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return <div className="flex flex-wrap items-start justify-between gap-4" style={{ padding: '16px 0', borderTop: '1px solid var(--border-hairline)' }}>
-    <div style={{ flex: '1 1 320px' }}><p className="title-s" style={{ margin: 0 }}>{label}</p>{hint && <p className="body-s" style={{ margin: '4px 0 0', color: 'var(--text-secondary)' }}>{hint}</p>}</div>
-    <div>{children}</div></div>;
+    <div style={{ flex: '1 1 240px', minWidth: 0 }}><p className="title-s" style={{ margin: 0 }}>{label}</p>{hint && <p className="body-s" style={{ margin: '4px 0 0', color: 'var(--text-secondary)' }}>{hint}</p>}</div>
+    <div style={{ maxWidth: '100%', minWidth: 0 }}>{children}</div></div>;
 }
 export default function Settings() {
   const t = useT();
@@ -27,7 +27,7 @@ export default function Settings() {
   const ids = ['lang', 'persona', 'semantic', 'ai', 'data', 'a11y'];
   return (
     <main id="main" className="nv-container flex flex-wrap gap-10" style={{ padding: '32px var(--space-8) 64px' }}>
-      <nav className="max-md:hidden" style={{ flex: '0 0 180px' }}><ul className="nv-list" style={{ position: 'sticky', top: 24 }}>{sections.map((x, i) => <li key={x}><a className="nv-link body" href={`#${ids[i]}`} onClick={(e) => { e.preventDefault(); document.getElementById(ids[i])?.scrollIntoView(); }}>{x}</a></li>)}</ul></nav>
+      <nav className="max-md:hidden" aria-label={t('set.title')} style={{ flex: '0 0 180px' }}><ul className="nv-list" style={{ position: 'sticky', top: 24 }}>{sections.map((x, i) => <li key={x}><a className="nv-link body nv-settings-nav__link" href={`#${ids[i]}`} onClick={(e) => { e.preventDefault(); document.getElementById(ids[i])?.scrollIntoView(); }}>{x}</a></li>)}</ul></nav>
       <div style={{ flex: '1 1 560px', maxWidth: 760 }}>
         <h1 className="display-m" style={{ margin: '0 0 24px' }}>{t('set.title')}</h1>
         <section id="lang" className="nv-panel" style={{ padding: '8px 20px', marginBottom: 20 }}><h2 className="title-m">{sections[0]}</h2>
@@ -43,7 +43,7 @@ export default function Settings() {
             <label key={p.id} className="flex items-center gap-3" style={{ padding: '10px 0', borderTop: '1px solid var(--border-hairline)', cursor: 'pointer' }}>
               <input type="radio" className="nv-radio" name="persona" checked={s.persona === p.id} onChange={() => s.setPersona(p.id)} />
               <span><b className="body">{t(`persona.${p.id}.name`)}</b><br /><span className="body-s" style={{ color: 'var(--text-secondary)' }}>{t(`persona.${p.id}.role`)}</span></span></label>))}</div>
-          <Row label={t('set.reset')} hint={t('set.resetHint')}><button type="button" className="nv-btn nv-btn--danger nv-btn--sm" onClick={async () => {
+          <Row label={t('set.reset')} hint={t('set.resetHint')}><button type="button" className="nv-btn nv-btn--danger nv-btn--sm nv-btn--wrap" onClick={async () => {
             if (!confirmReset) { setConfirmReset(true); return; }
             const subs = await (await fetch(`${import.meta.env.BASE_URL}data/submissions.json`)).json();
             useSubmissions.getState().reset(seedSubmissions(subs.submissions)); useCollections.getState().reset(); s.setPersona('P-CHEN'); setConfirmReset(false); toast(t('set.resetDone'));
@@ -74,7 +74,7 @@ export default function Settings() {
         </section>
         <section id="data" className="nv-panel" style={{ padding: '8px 20px', marginBottom: 20 }}><h2 className="title-m">{sections[4]}</h2>
           <p className="body-s" style={{ color: 'var(--text-secondary)' }}>{t('set.data.hint')}</p>
-          {(['history', 'collections'] as const).map((k) => <Row key={k} label={t(`set.data.${k}`)}><button type="button" className="nv-btn nv-btn--secondary nv-btn--sm" onClick={() => {
+          {(['history', 'collections'] as const).map((k) => <Row key={k} label={t(`set.data.${k}`)}><button type="button" className="nv-btn nv-btn--secondary nv-btn--sm nv-btn--wrap" onClick={() => {
             if (confirmData !== k) { setConfirmData(k); return; }
             if (k === 'history') useCollections.getState().clearHistory(); else useCollections.getState().clearCollections();
             setConfirmData(null); toast(t('set.data.cleared'));

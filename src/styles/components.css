@@ -62,6 +62,9 @@
 .nv-btn--danger { background: var(--bg-surface); color: var(--red-700); border-color: var(--red-300); }
 .nv-btn--danger:hover { background: var(--red-50); }
 .nv-btn--sm { height: var(--control-sm); padding: 0 10px; font-size: 13px; gap: 5px; }
+.nv-btn--wrap { white-space: normal; height: auto; min-height: var(--control-sm); padding-top: 6px; padding-bottom: 6px; text-align: left; max-width: 100%; }
+.nv-settings-nav__link { display: flex; align-items: center; min-height: 44px; padding: 8px 10px; border-radius: var(--radius-sm); }
+.nv-settings-nav__link:hover { background: var(--bg-subtle); }
 .nv-btn--lg { height: var(--control-lg); padding: 0 18px; font-size: 15px; }
 .nv-btn--icon { width: var(--control-md); padding: 0; }
 .nv-btn--icon.nv-btn--sm { width: var(--control-sm); }
