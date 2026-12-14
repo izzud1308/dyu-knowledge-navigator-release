@@ -1,5 +1,6 @@
 import * as Switch from '@radix-ui/react-switch';
 import { useT } from '../../i18n/t';
+import { useData } from '../../data/store';
 import { useSettings } from '../../store/settings';
 import type { Meta } from '../../search/core.mjs';
 import { reading } from '../../translations/reading';
@@ -27,8 +28,13 @@ export function TranslationBadge({ original = false }: { original?: boolean }) {
 export function ResourceTitle({ meta, short = false }: { meta: Meta; short?: boolean }) {
   const ui = useSettings((s) => s.ui);
   const enabled = useSettings((s) => s.translateContent);
+  const persona = useSettings(s => s.persona);
+  // Internal readers may switch existing catalog titles only. Passage access stays unchanged.
+  const internal = useData(d => enabled && meta.access === 'dyu_internal' && d.engine?.allowedFor(meta, persona));
   const item = reading(meta, ui, enabled);
-  return <span lang={item.titleLang}>
-    {short ? shortTitle(item.title).split(' | ').pop() : item.title}
+  const localized = internal && (ui === 'en' ? meta.title_en : meta.title_zh);
+  const title = localized || item.title;
+  return <span lang={localized ? item.targetLang : item.titleLang}>
+    {short ? shortTitle(title).split(' | ').pop() : title}
   </span>;
 }
