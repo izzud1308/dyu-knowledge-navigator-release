@@ -1,3 +1,4 @@
+import { ResourceTitle } from '../components/common/Translation';
 // Curriculum coverage (UI_SPEC.md §12; P1, coordinator only): how demo materials are spread across courses and
 // concepts, and where the gaps are. No efficiency or quality claims (cov.banner). Counts use only the resources the
 // coordinator may read; pending submissions are not counted.
@@ -52,7 +53,7 @@ export default function Insights() {
         <button type="button" style={{ display: 'block', width: '100%', padding: '8px 10px', ...style }} aria-label={t('cov.cellList', { course: nm(C[c]), concept: lbl(k), n })}>{n}</button></Popover.Trigger>
         <Popover.Portal><Popover.Content className="nv-menu" sideOffset={4} style={{ zIndex: 50, maxWidth: 320 }}>
           <p className="body-s" style={{ margin: '4px 8px', color: 'var(--text-secondary)' }}>{t('cov.cellList', { course: nm(C[c]), concept: lbl(k), n })}</p>
-          {items.map((r) => <Popover.Item key={r.meta.id} asChild className="nv-menu__item"><Link to={`/r/${r.meta.id}`} lang="zh-Hant">{r.meta.title_zh}</Link></Popover.Item>)}
+          {items.map((r) => <Popover.Item key={r.meta.id} asChild className="nv-menu__item"><Link to={`/r/${r.meta.id}`}><ResourceTitle meta={r.meta} /></Link></Popover.Item>)}
         </Popover.Content></Popover.Portal></Popover.Root>}
     </td>;
   };

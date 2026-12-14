@@ -1,0 +1,806 @@
+{
+  "R01": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Understand the three states of a MOS capacitor as gate voltage changes, derive the MOSFET threshold voltage and explain the body effect."
+      },
+      "s02": {
+        "title": "MOS structure",
+        "text": "A metal or polysilicon gate, a silicon dioxide layer and a p-type silicon substrate form a stack. The oxide capacitance is $C_{ox} = \\varepsilon_{ox}/t_{ox}$."
+      },
+      "s03": {
+        "title": "Flat-band voltage",
+        "text": "The gate–semiconductor work function difference and oxide charge bend the bands even at zero bias. The gate voltage required to flatten them is the flat-band voltage $V_{FB}$."
+      },
+      "s04": {
+        "title": "Accumulation",
+        "text": "When $V_G < V_{FB}$, holes collect at the surface and form an accumulation layer. The MOS capacitance is approximately $C_{ox}$."
+      },
+      "s05": {
+        "title": "Depletion",
+        "text": "When $V_G$ slightly exceeds $V_{FB}$, holes move away from the surface, leaving negatively charged acceptor ions in a depletion region."
+      },
+      "s06": {
+        "title": "Inversion",
+        "text": "As $V_G$ rises further, electrons outnumber holes at the surface, forming an inversion layer. Strong inversion occurs when the surface electron concentration equals the bulk hole concentration."
+      },
+      "s07": {
+        "title": "Band diagram at strong inversion",
+        "text": "The bands bend downward near the surface. The intrinsic level $E_i$ falls below the Fermi level $E_F$. The surface potential $\\psi_s$ describes the bending."
+      },
+      "s08": {
+        "title": "Surface potential and depletion",
+        "text": "The Fermi potential is $\\phi_F = \\frac{kT}{q}\\ln\\frac{N_A}{n_i}$. At strong inversion the depletion region reaches its maximum width $W_{dm} = \\sqrt{\\frac{2\\varepsilon_s (2\\phi_F)}{q N_A}}$, with depletion charge $Q_{dep} = -q N_A W_{dm}$."
+      },
+      "s09": {
+        "title": "Deriving the threshold voltage",
+        "text": "- Strong inversion: the surface potential is $\\psi_s = 2\\phi_F$ and the surface electron concentration equals the bulk hole concentration.\n- Gate voltage distribution: $V_G = V_{FB} + \\psi_s - \\frac{Q_{dep}}{C_{ox}}$.\n- Substitute the strong inversion condition:\n$$V_T = V_{FB} + 2\\phi_F + \\frac{\\sqrt{2\\varepsilon_s q N_A (2\\phi_F)}}{C_{ox}}$$"
+      },
+      "s10": {
+        "title": "Numerical example",
+        "text": "Given $N_A = 10^{17}\\ \\mathrm{cm^{-3}}$, $t_{ox} = 10$ nm, $n_i = 10^{10}\\ \\mathrm{cm^{-3}}$ and $V_{FB} = -0.95$ V, we get $\\phi_F \\approx 0.417$ V and $C_{ox} \\approx 3.45\\times10^{-7}\\ \\mathrm{F/cm^2}$. The depletion charge term is about 0.48 V, so $V_T \\approx 0.37$ V."
+      },
+      "s11": {
+        "title": "Body effect",
+        "text": "Reverse bias $V_{SB}$ between source and body increases the depletion charge and raises the threshold voltage: $V_T = V_{T0} + \\gamma\\left(\\sqrt{2\\phi_F + V_{SB}} - \\sqrt{2\\phi_F}\\right)$, $\\gamma = \\frac{\\sqrt{2q\\varepsilon_s N_A}}{C_{ox}}$."
+      },
+      "s12": {
+        "title": "Factors affecting threshold voltage",
+        "text": "Heavier substrate doping and thicker oxide raise the threshold voltage. Positive oxide charge lowers it. Ion implantation is often used to fine-tune the threshold voltage during fabrication."
+      },
+      "s13": {
+        "title": "C–V curves",
+        "text": "At low frequency, capacitance rises back to $C_{ox}$ after strong inversion. At high frequency, inversion charge cannot follow the signal and capacitance stays near its minimum."
+      },
+      "s14": {
+        "title": "Key points",
+        "text": "Gate voltage drives a MOS capacitor through accumulation, depletion and inversion. The MOSFET threshold voltage combines the flat-band voltage, $2\\phi_F$ and the depletion charge term. The body effect raises the threshold voltage as $V_{SB}$ increases."
+      }
+    }
+  },
+  "R02": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Use energy bands to distinguish conductors, semiconductors and insulators. Understand how the Fermi level describes carrier distribution."
+      },
+      "s02": {
+        "title": "How bands form",
+        "text": "As atoms come together in a crystal, energy levels split and spread into bands. The highest filled band is the valence band. The empty band above it is the conduction band."
+      },
+      "s03": {
+        "title": "Band gap",
+        "text": "The gap between the conduction band minimum $E_C$ and the valence band maximum $E_V$ is $E_g$. It determines conductivity. Silicon has a gap of about 1.12 eV at room temperature."
+      },
+      "s04": {
+        "title": "Conductors, semiconductors and insulators",
+        "text": "Conductors have partially filled or overlapping bands. Semiconductors have a smaller gap, so at room temperature a few electrons reach the conduction band. Insulators have a large gap and almost no free carriers."
+      },
+      "s05": {
+        "title": "Electrons and holes",
+        "text": "When an electron enters the conduction band, it leaves a vacancy called a hole in the valence band. A hole acts as a positive charge carrier."
+      },
+      "s06": {
+        "title": "Fermi–Dirac distribution",
+        "text": "The probability that an electron occupies level $E$ is $f(E) = \\frac{1}{1 + e^{(E - E_F)/kT}}$. It is exactly one half when $E = E_F$."
+      },
+      "s07": {
+        "title": "Intrinsic semiconductors",
+        "text": "Electron and hole concentrations are equal, denoted by $n_i$. The Fermi level lies near midgap and is called the intrinsic level $E_i$."
+      },
+      "s08": {
+        "title": "Position of the Fermi level",
+        "text": "More electrons bring the Fermi level closer to the conduction band. More holes bring it closer to the valence band. Its position reflects carrier concentrations."
+      },
+      "s09": {
+        "title": "Reading band diagrams",
+        "text": "The horizontal axis shows position and the vertical axis shows electron energy. Downward band bending indicates higher electric potential, where electrons tend to gather."
+      },
+      "s10": {
+        "title": "Temperature effects",
+        "text": "As temperature rises, more electrons cross the gap and $n_i$ increases rapidly. This partly explains higher device leakage currents at high temperatures."
+      },
+      "s11": {
+        "title": "Thermal equilibrium",
+        "text": "At thermal equilibrium, the Fermi level is a horizontal line throughout the system. Use this as the starting point for pn junction and MOS band diagrams."
+      },
+      "s12": {
+        "title": "Key points",
+        "text": "Band gaps distinguish material types. The Fermi level describes carrier distribution and is uniform at thermal equilibrium."
+      }
+    }
+  },
+  "R06": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Explain how doping changes carrier concentrations and calculate electron and hole concentrations in n-type and p-type semiconductors."
+      },
+      "s02": {
+        "title": "Why dope silicon?",
+        "text": "Intrinsic silicon has few carriers and conducts poorly. Adding a small amount of impurity atoms can increase carrier concentrations by several orders of magnitude."
+      },
+      "s03": {
+        "title": "Donors and n-type semiconductors",
+        "text": "Pentavalent atoms such as phosphorus and arsenic donate extra electrons. Silicon doped with these donors is n-type, with electrons as the majority carriers."
+      },
+      "s04": {
+        "title": "Acceptors and p-type semiconductors",
+        "text": "Trivalent atoms such as boron accept electrons and create holes. Silicon doped with these acceptors is p-type, with holes as the majority carriers."
+      },
+      "s05": {
+        "title": "Law of mass action",
+        "text": "At thermal equilibrium, $np = n_i^2$. Doping increases the majority carrier concentration while decreasing the minority carrier concentration."
+      },
+      "s06": {
+        "title": "Carrier concentrations in n-type material",
+        "text": "With complete ionization, $n \\approx N_D$ and the minority carrier concentration is $p = n_i^2 / N_D$. For example, if $N_D = 10^{16}\\ \\mathrm{cm^{-3}}$, then $p \\approx 10^{4}\\ \\mathrm{cm^{-3}}$ (assuming $n_i = 10^{10}$)."
+      },
+      "s07": {
+        "title": "Carrier concentrations in p-type material",
+        "text": "With complete ionization, $p \\approx N_A$ and the electron concentration is $n = n_i^2 / N_A$."
+      },
+      "s08": {
+        "title": "Compensation doping",
+        "text": "When donors and acceptors coexist, their concentration difference determines the type. For example, when $N_D > N_A$, $n \\approx N_D - N_A$."
+      },
+      "s09": {
+        "title": "Doping and the Fermi level",
+        "text": "The Fermi level lies near the conduction band in n-type material and near the valence band in p-type material. Heavier doping moves it closer to the respective band."
+      },
+      "s10": {
+        "title": "Key points",
+        "text": "Donors produce n-type material and acceptors produce p-type material. $np = n_i^2$. Doping concentration determines the position of the Fermi level."
+      }
+    }
+  },
+  "R07": {
+    "units": {
+      "p01": {
+        "title": "Formula review",
+        "text": "Carrier concentration determines the separation between the Fermi level and the intrinsic level. Use $E_F - E_i = kT\\ln(n/n_i)$ for n-type material and $E_i - E_F = kT\\ln(p/n_i)$ for p-type material. Heavier doping increases this separation."
+      },
+      "p02": {
+        "title": "Worked example",
+        "text": "Given $N_D = 10^{16}\\ \\mathrm{cm^{-3}}$, $n_i = 10^{10}\\ \\mathrm{cm^{-3}}$ and $kT = 0.0259$ eV, complete ionization gives $n \\approx N_D$, so $E_F - E_i = 0.0259 \\times \\ln(10^{6}) \\approx 0.36$ eV."
+      },
+      "p03": {
+        "title": "Common mistakes",
+        "text": "- Express $kT$ in eV to obtain the energy difference in eV.\n- At high temperatures, $n_i$ increases. Doping has less relative influence and the Fermi level moves toward midgap.\n- For compensation doping, compute the net doping concentration first."
+      }
+    }
+  },
+  "R09": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Learn how to choose between three thin-film deposition methods: physical vapor deposition (PVD), chemical vapor deposition (CVD) and atomic layer deposition (ALD)."
+      },
+      "s02": {
+        "title": "Why thin films matter",
+        "text": "Interconnects, insulators and barriers on chips are films a few nanometers to several micrometers thick. Thickness uniformity, purity and adhesion directly affect device yield."
+      },
+      "s03": {
+        "title": "Film evaluation",
+        "text": "Consider deposition rate, thickness uniformity, step coverage, process temperature, film stress and impurity content."
+      },
+      "s04": {
+        "title": "Comparing thin-film deposition methods",
+        "text": "CVD forms films by reacting gaseous precursors on the substrate surface and provides good step coverage. PVD methods such as sputtering physically transfer atoms from a target to a substrate at lower process temperatures."
+      },
+      "s05": {
+        "title": "PVD — sputtering",
+        "text": "Argon enters a vacuum chamber and forms a plasma. Argon ions strike the target, ejecting atoms that deposit on the substrate. Common uses include metal interconnects and barriers."
+      },
+      "s06": {
+        "title": "PVD — evaporation",
+        "text": "Heating vaporizes the material. The vapor condenses on a cooler substrate to form a film. Its strong directionality makes deep trench sidewalls difficult to coat."
+      },
+      "s07": {
+        "title": "CVD reaction steps",
+        "text": "Precursor gas diffuses to the substrate surface, adsorbs and reacts. By-products desorb and are pumped away. PECVD uses plasma energy to lower the process temperature."
+      },
+      "s08": {
+        "title": "ALD — one layer at a time",
+        "text": "Two precursors enter alternately, with an inert gas purge between them. Self-limiting surface reactions grow about one atomic layer per cycle, allowing precise thickness control."
+      },
+      "s09": {
+        "title": "Step coverage",
+        "text": "In high-aspect-ratio trenches, ALD gives the most uniform coverage, followed by CVD. Directional PVD leaves thinner films on sidewalls and bottoms."
+      },
+      "s10": {
+        "title": "Speed and cost trade-offs",
+        "text": "ALD gives the best coverage but is slowest. PVD is fast and yields high material purity. CVD falls in between and suits large-area dielectric layers."
+      },
+      "s11": {
+        "title": "Vacuum and process environment",
+        "text": "All three methods require stable vacuum systems. Chamber pressure, gas flow and substrate temperature affect film quality. The equipment lab covers vacuum system operation."
+      },
+      "s12": {
+        "title": "Key points",
+        "text": "Consider step coverage, process temperature, speed and material when choosing a deposition method. Next week covers sputtering process parameters."
+      }
+    }
+  },
+  "R12": {
+    "units": {
+      "p01": {
+        "title": "Lab objectives",
+        "text": "Identify the vacuum chamber, mechanical pump and turbomolecular pump. Measure a pump-down curve and check for leaks using the pressure-rise method."
+      },
+      "p02": {
+        "title": "Equipment and safety",
+        "text": "Before starting the turbomolecular pump, use the mechanical pump to reduce chamber pressure below the specified backing pressure. Close the high-vacuum valve before venting. Wear gloves to avoid contaminating the chamber with skin oils."
+      },
+      "p03": {
+        "title": "Pump-down time",
+        "text": "For a constant pumping speed, pump-down time is $t = \\frac{V}{S}\\ln\\frac{P_0}{P}$. Here $V$ is chamber volume, $S$ is pumping speed and $P_0$ and $P$ are initial and target pressures. In practice, pump-down slows at low pressures because the walls keep releasing gas."
+      },
+      "p04": {
+        "title": "Leak detection by pressure rise",
+        "text": "Close the pump valve and record pressure rise over time. The leak rate is $Q = V \\frac{\\Delta P}{\\Delta t}$. A rapid linear rise usually indicates a real leak. A gradually slowing rise usually indicates outgassing."
+      },
+      "p05": {
+        "title": "Helium leak testing",
+        "text": "Spray helium along flanges and joints and locate leaks with a helium leak detector. Check each section from top to bottom and from near to far."
+      },
+      "p06": {
+        "title": "Lab report",
+        "text": "Plot pressure on a logarithmic scale against time, calculate the leak rate and discuss the difference between leakage and outgassing."
+      }
+    }
+  },
+  "R13": {
+    "units": {
+      "p01": {
+        "title": "Lab objectives",
+        "text": "Measure the output and transfer characteristics of an n-channel MOSFET and extract its threshold voltage from the data."
+      },
+      "p02": {
+        "title": "Equipment and wiring",
+        "text": "Use two DC power supplies, an ammeter and a MOSFET test board. Connect a 10 kΩ resistor in series with the gate for protection. Check that the supply outputs are zero before wiring."
+      },
+      "p03": {
+        "title": "Procedure",
+        "text": "Fix $V_{DS} = 5$ V, increase $V_{GS}$ in 0.1 V steps and record drain current $I_D$. Then hold $V_{GS}$ at several fixed values and sweep $V_{DS}$ to obtain the output curves."
+      },
+      "p04": {
+        "title": "Extracting threshold voltage",
+        "text": "In saturation, $I_D \\propto (V_{GS} - V_T)^2$. Plot $\\sqrt{I_D}$ against $V_{GS}$ and extrapolate the linear segment to $\\sqrt{I_D} = 0$. The intercept gives the threshold voltage."
+      },
+      "p05": {
+        "title": "Report question",
+        "text": "Compare the extracted threshold voltage with the typical datasheet value. Discuss how temperature and measurement errors affect the result."
+      }
+    }
+  },
+  "R18": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Express periodic functions as sums of sines and cosines, extend the idea to Fourier transforms of nonperiodic functions and relate the time or spatial domain to the frequency domain."
+      },
+      "s02": {
+        "title": "Fourier series",
+        "text": "A function with period $2\\pi$ can be written as $f(x) = a_0 + \\sum_{n=1}^{\\infty}(a_n \\cos nx + b_n \\sin nx)$."
+      },
+      "s03": {
+        "title": "Finding coefficients",
+        "text": "By orthogonality, $a_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\cos nx\\,dx$ and $b_n = \\frac{1}{\\pi}\\int_{-\\pi}^{\\pi} f(x)\\sin nx\\,dx$. The function has mean value $a_0$."
+      },
+      "s04": {
+        "title": "Even and odd functions",
+        "text": "Even functions have only cosine terms and odd functions only sine terms. This halves the computation."
+      },
+      "s05": {
+        "title": "Fourier series of a square wave",
+        "text": "A square wave contains only odd harmonics, with amplitudes decreasing as $1/n$. More terms improve the approximation, but an overshoot of about 9% persists near discontinuities (the Gibbs phenomenon)."
+      },
+      "s06": {
+        "title": "Complex form",
+        "text": "Using Euler’s formula $e^{inx} = \\cos nx + i \\sin nx$, write the series as $f(x) = \\sum c_n e^{inx}$ to simplify calculations."
+      },
+      "s07": {
+        "title": "From series to transform",
+        "text": "As the period approaches infinity, discrete frequencies become continuous, giving $F(\\omega) = \\int_{-\\infty}^{\\infty} f(t) e^{-i\\omega t}\\,dt$."
+      },
+      "s08": {
+        "title": "Key properties",
+        "text": "Linearity, time shifts, frequency shifts and the convolution theorem. Convolution in time corresponds to multiplication in frequency."
+      },
+      "s09": {
+        "title": "Common transform pairs",
+        "text": "A rectangular pulse transforms into a sinc function. A Gaussian transforms into another Gaussian. A narrower pulse in time has greater bandwidth."
+      },
+      "s10": {
+        "title": "Filtering signals and images",
+        "text": "A two-dimensional Fourier transform separates broad brightness variations at low frequencies from edges and fine details at high frequencies. Frequency-domain filtering in digital image processing retains or attenuates selected components."
+      },
+      "s11": {
+        "title": "Discrete Fourier transform",
+        "text": "Computers work with sampled data, so we use the discrete Fourier transform (DFT) and compute it with the fast Fourier transform (FFT) algorithm."
+      },
+      "s12": {
+        "title": "Key points",
+        "text": "Fourier series represent periodic functions. The Fourier transform applies to more general functions. The convolution theorem enables filtering by multiplication in the frequency domain."
+      }
+    }
+  },
+  "R19": {
+    "units": {
+      "p01": {
+        "title": "Fourier series exercises",
+        "text": "1. Find the Fourier series of the square wave with period $2\\pi$, defined by $f(x) = 1$ ($0 < x < \\pi$) and $f(x) = -1$ ($-\\pi < x < 0$). Answer: $f(x) = \\frac{4}{\\pi}\\sum_{n\\,\\text{odd}} \\frac{\\sin nx}{n}$.\n2. Which terms occur in the series for $f(x) = x^2$ on $(-\\pi, \\pi)$? Answer: The function is even, so only $a_0$ and cosine terms occur."
+      },
+      "p02": {
+        "title": "Fourier transform exercises",
+        "text": "3. Find the Fourier transform of the rectangular pulse $f(t) = 1$ ($|t| < a$). Answer: $F(\\omega) = \\frac{2\\sin(a\\omega)}{\\omega}$.\n4. If $f(t)$ transforms to $F(\\omega)$, find the transform of $f(t - t_0)$. Answer: $e^{-i\\omega t_0}F(\\omega)$."
+      },
+      "p03": {
+        "title": "Properties and convolution",
+        "text": "5. Use the convolution theorem to explain why two rectangular pulses convolve to a triangular pulse and give its transform. Answer: The transform is the product of two sinc functions.\n6. Relate the width of a Gaussian to the width of its transform. Answer: A narrower Gaussian in time is wider in frequency."
+      },
+      "p04": {
+        "title": "Applications",
+        "text": "7. How can you remove 50 Hz noise in the frequency domain? Answer: Transform the signal, zero or attenuate components near 50 Hz, then apply the inverse transform.\n8. Do image edges mainly correspond to high or low frequencies in a two-dimensional Fourier transform? Answer: High frequencies."
+      }
+    }
+  },
+  "R20": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Learn how a pattern moves from a mask to a wafer. Coat with photoresist, expose and develop, then etch the pattern into the underlying film."
+      },
+      "s02": {
+        "title": "Process flow",
+        "text": "Film deposition → resist coating → soft bake → exposure → development → etching → resist removal. Repeat the cycle for every circuit layer."
+      },
+      "s03": {
+        "title": "Positive and negative resists",
+        "text": "Exposed regions of positive resist dissolve during development. With negative resist, the unexposed regions dissolve. Most modern processes use positive resist."
+      },
+      "s04": {
+        "title": "Exposure and resolution",
+        "text": "The resolution limit is roughly proportional to wavelength and inversely proportional to numerical aperture, so advanced processes use shorter wavelengths."
+      },
+      "s05": {
+        "title": "Alignment and overlay",
+        "text": "Each pattern must align precisely with the previous layer. Excessive overlay error can displace contact holes and cause device failure."
+      },
+      "s06": {
+        "title": "Wet etching",
+        "text": "Chemical solutions offer high selectivity at low cost. Isotropic etching also removes material laterally at pattern edges, causing undercut."
+      },
+      "s07": {
+        "title": "Dry etching",
+        "text": "Plasma ions and radicals can etch anisotropically to form vertical sidewalls suitable for narrow lines."
+      },
+      "s08": {
+        "title": "Selectivity and endpoint detection",
+        "text": "Selectivity is the ratio of the target material’s etch rate to that of the resist or underlying material. Optical emission spectroscopy often indicates when to stop etching."
+      },
+      "s09": {
+        "title": "Metrology",
+        "text": "Inspect line widths and sidewalls by scanning electron microscopy. Verify etch depth by measuring film thickness."
+      },
+      "s10": {
+        "title": "Common defects",
+        "text": "Residual resist, underetching, overetching and particle contamination often appear at inspection stations after development or etching."
+      },
+      "s11": {
+        "title": "Relation to deposition",
+        "text": "Etching removes previously deposited films. Alternating deposition and etching builds multilayer structures."
+      },
+      "s12": {
+        "title": "Key points",
+        "text": "Lithography defines the pattern and etching transfers it. Dry etching produces vertical sidewalls. Wet etching costs less but can cause undercut."
+      }
+    }
+  },
+  "R21": {
+    "units": {
+      "p01": {
+        "title": "Device physics"
+      },
+      "p02": {
+        "title": "Devices and circuits"
+      },
+      "p03": {
+        "title": "Thin films and vacuum"
+      },
+      "p04": {
+        "title": "Lithography, etching and back-end processing"
+      }
+    }
+  },
+  "R23": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Learn the accounting equation and use debit and credit rules to record transactions as journal entries in preparation for financial statements."
+      },
+      "s02": {
+        "title": "The accounting equation",
+        "text": "Assets = Liabilities + Equity. A business obtains its resources from creditors or owners. Both sides remain equal after every transaction."
+      },
+      "s03": {
+        "title": "How transactions affect the equation",
+        "text": "An owner invests 100,000 in cash. Assets (cash) increase by 100,000 and equity (owner’s capital) increases by 100,000."
+      },
+      "s04": {
+        "title": "Accounts",
+        "text": "Assets include cash, accounts receivable and equipment. Liabilities include accounts payable and loans. Equity includes owner’s capital. Revenue and expense accounts are separate categories."
+      },
+      "s05": {
+        "title": "Debits and credits",
+        "text": "The left side of each account is the debit side and the right is the credit side. These terms indicate sides. The account type determines whether a posting increases or decreases the balance."
+      },
+      "s06": {
+        "title": "Debit and credit rules",
+        "text": "For assets and expenses, a debit increases the balance and a credit decreases it. For liabilities, equity and revenue, a credit increases the balance and a debit decreases it."
+      },
+      "s07": {
+        "title": "Double-entry bookkeeping",
+        "text": "Every transaction affects at least two accounts. Total debits must equal total credits. This is the first check for recording errors."
+      },
+      "s08": {
+        "title": "Journal entry example 1",
+        "text": "Buy equipment for 30,000 in cash. Debit Equipment 30,000 and credit Cash 30,000."
+      },
+      "s09": {
+        "title": "Journal entry example 2",
+        "text": "Provide services worth 12,000 on account. Debit Accounts Receivable 12,000 and credit Service Revenue 12,000."
+      },
+      "s10": {
+        "title": "Posting",
+        "text": "Posting transfers journal entries to their respective ledger accounts. A trial balance can then be prepared."
+      },
+      "s11": {
+        "title": "Trial balance",
+        "text": "List each account balance and check that total debits equal total credits. A balanced trial balance can still contain errors, such as a completely omitted transaction."
+      },
+      "s12": {
+        "title": "Key points",
+        "text": "Assets = Liabilities + Equity. Debit and credit rules determine the side of each posting. Every entry must balance."
+      }
+    }
+  },
+  "R24": {
+    "units": {
+      "p01": {
+        "title": "My journal entry checklist",
+        "text": "1. Which two or more accounts does this transaction affect?\n2. Is each account an asset, liability, equity, revenue or expense?\n3. Does it increase or decrease? Apply debit and credit rules.\n4. Check that debits equal credits."
+      },
+      "p02": {
+        "title": "Practice problems",
+        "text": "Pay this month’s utility bill of 3,500. Debit Utilities Expense 3,500 and credit Cash 3,500.\nBorrow 50,000 from a bank. Debit Cash 50,000 and credit Bank Loan Payable 50,000."
+      },
+      "p03": {
+        "title": "Accounts that are easy to confuse",
+        "text": "Prepaid expenses are assets because we pay before using the service. Unearned revenue is a liability because we receive payment before providing the service. Both appear again in period-end adjustments."
+      },
+      "p04": {
+        "title": "A tip for younger students",
+        "text": "Mastering journal entries now makes next semester’s adjusting entries much easier. I included problems I used to get wrong so you can practice with them."
+      }
+    }
+  },
+  "R25": {
+    "units": {
+      "p01": {
+        "title": "Why make adjusting entries?",
+        "text": "Accrual accounting recognizes revenue when earned and expenses when incurred. Period-end adjustments account for transactions that have occurred but remain unrecorded, or have been recorded but span multiple periods."
+      },
+      "p02": {
+        "title": "Problem 1 — prepaid rent",
+        "text": "On October 1, record 120,000 as prepaid rent for one year. Three months have elapsed by December 31. Answer: Debit Rent Expense 30,000 and credit Prepaid Rent 30,000."
+      },
+      "p03": {
+        "title": "Problem 2 — accrued wages and depreciation",
+        "text": "At year-end, unpaid wages total 15,000. Answer: Debit Wages Expense 15,000 and credit Wages Payable 15,000.\nEquipment costs 360,000, lasts 5 years and has no salvage value. Use straight-line depreciation. Answer: Debit Depreciation Expense 72,000 and credit Accumulated Depreciation 72,000."
+      },
+      "p04": {
+        "title": "Problem 3 — unearned revenue",
+        "text": "On November 1, receive 60,000 in advance for 6 months of services and record unearned revenue. By December 31, 2 months of services have been provided. Answer: Debit Unearned Revenue 20,000 and credit Service Revenue 20,000."
+      },
+      "p05": {
+        "title": "Problem 4 — interest receivable",
+        "text": "A note receivable has a face value of 100,000 and an annual interest rate of 6%. At year-end, 3 months of interest are outstanding. Answer: Debit Interest Receivable 1,500 and credit Interest Revenue 1,500."
+      }
+    }
+  },
+  "R28": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Identify the main business transaction cycles and learn how internal controls in information systems reduce errors and fraud."
+      },
+      "s02": {
+        "title": "Accounting information systems",
+        "text": "These systems collect transaction data, process it into accounting records and produce reports for managers and external users."
+      },
+      "s03": {
+        "title": "Revenue cycle",
+        "text": "Order entry, shipping, invoicing and collection each generate transactions and supporting documents that must be recorded."
+      },
+      "s04": {
+        "title": "Expenditure cycle",
+        "text": "Requisition, purchase, receipt and payment. Match the receiving report, invoice and purchase order before paying."
+      },
+      "s05": {
+        "title": "Other cycles",
+        "text": "Production, payroll and financing cycles each have distinct risks and control points."
+      },
+      "s06": {
+        "title": "Purposes of internal control",
+        "text": "Protect assets, ensure accurate data, improve operational efficiency and comply with regulations."
+      },
+      "s07": {
+        "title": "Segregation of duties",
+        "text": "Separate authorization, recordkeeping and custody of assets so that one person cannot carry out an entire fraud scheme."
+      },
+      "s08": {
+        "title": "System controls",
+        "text": "Access management, input validation such as balancing debits and credits, activity logs and regular backups."
+      },
+      "s09": {
+        "title": "From journal to reports",
+        "text": "The system automatically generates entries, posts transactions and summarizes them in reports. People review exceptions and approve transactions."
+      },
+      "s10": {
+        "title": "Key points",
+        "text": "Transaction cycles explain where data comes from. Internal controls help ensure it is trustworthy."
+      }
+    }
+  },
+  "R29": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Load a list of transactions into pandas, clean the data, group amounts by account and chart their distribution."
+      },
+      "s02": {
+        "title": "Loading data",
+        "text": "Use `df = pd.read_csv(\"journal.csv\")` to read a CSV exported from the journal. Start with `df.head()` and `df.info()` to check column names, data types and missing values."
+      },
+      "s03": {
+        "title": "Cleaning data",
+        "text": "Amounts may be read as text, date formats may vary and the same account may have several names. Standardize them with `pd.to_numeric`, `pd.to_datetime` and a lookup table."
+      },
+      "s04": {
+        "title": "Totals by account",
+        "text": "Use `df.groupby(\"科目\")[\"金額\"].sum()` to total each account and cross-check the results against the trial balance."
+      },
+      "s05": {
+        "title": "Pivot tables",
+        "text": "Use `pd.pivot_table(df, index=\"月份\", columns=\"科目\", values=\"金額\", aggfunc=\"sum\")` to tabulate amounts by month and account."
+      },
+      "s06": {
+        "title": "Balancing debits and credits",
+        "text": "Debits and credits should balance on each voucher. Use groupby to total both by voucher number and identify discrepancies."
+      },
+      "s07": {
+        "title": "Descriptive statistics",
+        "text": "Use `df[\"金額\"].describe()` to see the count, mean, standard deviation and quartiles at a glance."
+      },
+      "s08": {
+        "title": "Transaction amounts in a histogram",
+        "text": "Use `df[\"金額\"].plot.hist(bins=20)` to plot a histogram. Look for the range containing most transactions and for unusually large amounts."
+      },
+      "s09": {
+        "title": "Finding unusual transactions",
+        "text": "List transactions above the third quartile plus 1.5 times the interquartile range for classmates to check. The program flags candidates. People make the final judgment."
+      },
+      "s10": {
+        "title": "Key points",
+        "text": "Clean the data before analysis. Use groupby and pivot tables for accounting summaries. Use describe and histograms to understand distributions and flag transactions for investigation."
+      }
+    }
+  },
+  "R30": {
+    "units": {
+      "s01": {
+        "title": "This week’s topic",
+        "text": "Why do screens, printers and design tools use different color models? Compare RGB, CMYK and HSV and when to use each."
+      },
+      "s02": {
+        "title": "RGB — additive mixing",
+        "text": "Screens emit red (R), green (G) and blue (B) light. Combining all three at full intensity produces white. A typical 8-bit channel has 256 levels from 0–255."
+      },
+      "s03": {
+        "title": "CMYK — subtractive mixing",
+        "text": "Printing inks absorb light. In theory, cyan (C), magenta (M) and yellow (Y) combine to make black. In practice the result looks muddy, so printers add black ink (K) for purer blacks and lower ink use."
+      },
+      "s04": {
+        "title": "Why some screen colors cannot be printed",
+        "text": "RGB and CMYK have different color ranges, or gamuts. Vivid blues and greens on screen often fall outside the printable range. Convert to CMYK and calibrate colors before printing."
+      },
+      "s05": {
+        "title": "HSV — hue, saturation and value",
+        "text": "HSV describes color in terms of hue H (0–360°), saturation S and value V. These resemble everyday descriptions such as “paler blue” or “darker red.”"
+      },
+      "s06": {
+        "title": "Adjusting brightness while preserving hue",
+        "text": "Changing only V in HSV lightens or darkens a photo while preserving hue. Brightness sliders work similarly. Contrast enhancement in color images often targets only the brightness channel."
+      },
+      "s07": {
+        "title": "Converting color models",
+        "text": "When converting RGB to HSV, value is $V = \\max(R, G, B)$. Saturation and hue depend on the largest and smallest channel values. Check numerical ranges because implementations vary across software."
+      },
+      "s08": {
+        "title": "Color management",
+        "text": "The same RGB values can look different on different screens. ICC profiles describe device color characteristics to keep colors as consistent as possible between display and print."
+      },
+      "s09": {
+        "title": "Design practice",
+        "text": "Use RGB with HEX codes for websites and apps, and CMYK for print. In HSV, hold hue constant and vary saturation and value to create a harmonious color scale."
+      },
+      "s10": {
+        "title": "Key points",
+        "text": "RGB adds light and CMYK subtracts it with ink. Their gamuts differ. HSV makes colors easy to describe and adjust. Changing value alone preserves hue."
+      }
+    }
+  },
+  "R31": {
+    "units": {
+      "p01": {
+        "title": "Histogram equalization",
+        "text": "This week our instructor showed a night street scene. The whole photo was too dark and nearly all the histogram bars clustered on the left. The idea behind histogram equalization is to increase contrast by redistributing pixels more evenly across brightness levels.\n\nThe formula is $s_k = (L-1)\\sum_{j=0}^{k} p_r(r_j)$. In class I realized that $\\sum p_r$ is the cumulative relative frequency we learned in statistics. Multiplying by $L-1$ converts proportions from 0 to 1 back to gray levels from 0 to 255."
+      },
+      "p02": {
+        "title": "Calculating by hand",
+        "text": "I tried a small example with 4 gray levels ($L = 4$) and 16 pixels. The counts were 6, 5, 3 and 2.\n\nThe relative frequencies were 0.375, 0.3125, 0.1875 and 0.125. The cumulative values were 0.375, 0.6875, 0.875 and 1. Multiplying by $L-1 = 3$ and rounding gave new levels of 1, 2, 3 and 3.\n\nI noticed that the darkest level, 0, moved to 1 and the two brightest merged at 3. Equalization can lose individual levels while widening the distribution."
+      },
+      "p03": {
+        "title": "Frequency-domain filtering",
+        "text": "First take the two-dimensional discrete Fourier transform (DFT), multiply by the filter $H(u,v)$ and apply the inverse transform to return to the spatial domain. Low-pass filtering keeps low frequencies, smoothing the image and reducing noise. High-pass filtering keeps high frequencies and emphasizes edges.\n\nThe abrupt cutoff of an ideal low-pass filter produces rings in the image (ringing). A Gaussian low-pass filter looks more natural. Review the Engineering Mathematics lecture notes if you need a refresher on Fourier transforms."
+      },
+      "p04": {
+        "title": "Which method should I use?",
+        "text": "- If the whole photo is too dark and contrast is low, try histogram equalization first.\n- For heavy noise, use low-pass filtering or a spatial mean or median filter.\n- For blurry edges, use high-pass filtering or sharpening.\n- For color photos, convert to HSV and equalize V only. Equalizing the RGB channels separately shifts the colors."
+      }
+    }
+  },
+  "R32": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Understand how generative AI produces text and images, the basics of diffusion models and Transformers, and their limitations."
+      },
+      "s02": {
+        "title": "What is generative AI?",
+        "text": "A model learns a distribution from a large dataset and generates new text, images or audio in response to prompts."
+      },
+      "s03": {
+        "title": "How diffusion models work",
+        "text": "Training adds noise to images in stages so the model learns how much noise to remove at each step. Generation starts with pure noise and gradually denoises it to produce an image."
+      },
+      "s04": {
+        "title": "Guiding images with text",
+        "text": "The text prompt becomes a vector that guides each denoising step so the image matches the description."
+      },
+      "s05": {
+        "title": "Transformers and attention",
+        "text": "Attention lets the model refer to other relevant words in a sentence while processing a word, capturing long-range relationships."
+      },
+      "s06": {
+        "title": "Large language models",
+        "text": "Large language models train by predicting the next word and generate text one word at a time."
+      },
+      "s07": {
+        "title": "Limitations",
+        "text": "Models may produce plausible errors or reflect biases in training data. Always check the sources of important information."
+      },
+      "s08": {
+        "title": "Copyright and usage rules",
+        "text": "Consider copyright in the training data and generated output. Follow course and university rules on AI use."
+      },
+      "s09": {
+        "title": "Design applications",
+        "text": "Generate quick sketches and explore several directions. The designer selects and revises the work and remains responsible for the final judgment."
+      },
+      "s10": {
+        "title": "Key points",
+        "text": "Diffusion models generate images by gradual denoising. Transformers process sequences using attention. Verify information and respect copyright."
+      }
+    }
+  },
+  "R34": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "Describe a dataset with numbers and charts. Identify its center (central tendency), spread (dispersion) and distribution shape."
+      },
+      "s02": {
+        "title": "Mean, median and mode",
+        "text": "Extreme values strongly affect the mean. The median is the middle value after sorting and is more stable. The mode is the most frequent value and also works for categorical data."
+      },
+      "s03": {
+        "title": "Variance and standard deviation",
+        "text": "The sample variance is $s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n-1}$. The standard deviation $s$ is its square root. It has the same units as the original data, making spread easier to interpret."
+      },
+      "s04": {
+        "title": "Frequency tables",
+        "text": "Group numerical data into intervals. Record each count, relative frequency (count ÷ total) and cumulative relative frequency. For example, group daily commuting times for 50 students into 10-minute intervals."
+      },
+      "s05": {
+        "title": "Histograms",
+        "text": "In a histogram, bar heights show counts for each interval and adjacent bars touch. You can see where values cluster and whether the distribution is skewed. Examples include grades, waiting times and monthly spending."
+      },
+      "s06": {
+        "title": "Cumulative relative frequency and distribution",
+        "text": "Add relative frequencies from smallest to largest to find the proportion at or below a given value. For example, 64% of students commute in 30 minutes or less. This cumulative distribution curve recurs in probability and percentiles."
+      },
+      "s07": {
+        "title": "Distribution shape",
+        "text": "Common shapes include symmetric, right-skewed and left-skewed distributions. In a right-skewed distribution such as income, the mean usually exceeds the median. Specify which measure you report."
+      },
+      "s08": {
+        "title": "Box plots",
+        "text": "The first quartile, median and third quartile define the box. Whiskers extend to the most extreme non-outlying values. Points more than 1.5 times the interquartile range below the first quartile or above the third quartile are marked as outliers."
+      },
+      "s09": {
+        "title": "Choosing a chart",
+        "text": "Use bar or pie charts for categories, histograms or box plots for numerical data and line charts for changes over time. Label units and data sources."
+      },
+      "s10": {
+        "title": "Key points",
+        "text": "Plot first, then calculate. Histograms and box plots reveal distribution shape and outliers. The mean, median and standard deviation quantify these features."
+      }
+    }
+  },
+  "R37": {
+    "units": {
+      "s01": {
+        "title": "Learning goals",
+        "text": "- Read a grayscale histogram to spot images that are too dark, too bright or low in contrast.\n- Use histogram equalization to spread out brightness levels automatically.\n- Learn how to handle color photos and recognize the limits of the method."
+      },
+      "s02": {
+        "title": "Why does the photo look dull and dark?",
+        "text": "Underexposure crowds most pixel values into a narrow range of dark tones. When nearby areas differ too little in brightness, the eye cannot distinguish details. This is called low contrast."
+      },
+      "s03": {
+        "title": "Grayscale images and pixel values",
+        "text": "An 8-bit grayscale image has $L = 256$ gray levels. Black is 0 and white is 255. Image enhancement maps the original levels to new ones to make details easier to see."
+      },
+      "s04": {
+        "title": "Grayscale histograms",
+        "text": "A histogram counts the pixels at each gray level. A dark photo has bars clustered on the left. A low-contrast photo has bars concentrated in a narrow central range. A wider spread usually means better contrast."
+      },
+      "s05": {
+        "title": "From counts to cumulative distribution",
+        "text": "Divide the pixel count $n_k$ at each gray level by the total pixel count $MN$ to obtain $p_r(r_k) = n_k / MN$. Summing from 0 through $k$ gives the cumulative distribution function (CDF), the cumulative relative frequency from statistics."
+      },
+      "s06": {
+        "title": "Histogram equalization formula",
+        "text": "Map each gray level $r_k$ to a new level:\n$$s_k = (L-1)\\sum_{j=0}^{k} p_r(r_j)$$\nWhere pixels are concentrated, the cumulative distribution rises faster. The mapping spreads those levels farther apart and increases contrast."
+      },
+      "s07": {
+        "title": "Worked example — 8 gray levels and 100 pixels",
+        "text": "| $r_k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| $n_k$ | 20 | 30 | 25 | 10 | 8 | 4 | 2 | 1 |\n| Cumulative relative frequency | 0.20 | 0.50 | 0.75 | 0.85 | 0.93 | 0.97 | 0.99 | 1.00 |\n| $s_k$ (rounded) | 1 | 4 | 5 | 6 | 7 | 7 | 7 | 7 |\n\nPixels clustered at levels 0–2 now appear at 1, 4 and 5, making differences in dark areas more visible."
+      },
+      "s08": {
+        "title": "Before and after equalization",
+        "text": "Before equalization, all pixels fell between gray levels 14–69. Buildings and windows were barely visible. After equalization, the distribution spans 0–255, revealing the windows, road markings and the outline of the tree."
+      },
+      "s09": {
+        "title": "What about color photos?",
+        "text": "Equalizing R, G and B separately stretches each channel differently and shifts colors. A common approach is to convert to HSV (or YCbCr), equalize only V (or Y), then convert back to RGB. See the Color Theory course for color models."
+      },
+      "s10": {
+        "title": "Limits and precautions",
+        "text": "- Equalization can amplify noise. Notice the grain in the sky on the comparison slide.\n- It has little effect when brightness levels are already widely distributed.\n- Contrast-limited adaptive histogram equalization (CLAHE) processes small regions and limits contrast amplification."
+      },
+      "s11": {
+        "title": "Another approach — frequency-domain filtering",
+        "text": "Histogram equalization changes pixel values directly in the spatial domain. To remove noise or sharpen edges, apply low-pass or high-pass filtering in the frequency domain. This requires the Fourier transform covered in Engineering Mathematics."
+      },
+      "s12": {
+        "title": "Key points",
+        "text": "Histograms show the brightness distribution. Histogram equalization uses the cumulative distribution to remap gray levels and improve contrast. For color images, process only the brightness channel. Check for amplified noise."
+      }
+    }
+  }
+}

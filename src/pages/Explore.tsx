@@ -1,3 +1,6 @@
+import { fieldKeys } from '../i18n/fieldKeys';
+import { TopicDirectory } from '../components/common/Guides';
+import { ResourceTitle } from '../components/common/Translation';
 // Explorer (UI_SPEC.md §6): all 7 colleges and 45 units from DYU's overview (content/atlas/units_overview.json), as
 // Miller columns. Units with demo data open their course table; the others open with the empty state.
 import { useState } from 'react';
@@ -20,7 +23,8 @@ export default function ExplorePage() {
   const resOf = (cid: string) => d.resourceList.filter((r) => r.meta.course_id === cid);
   const withRes = (uid: string) => coursesOf(uid).filter((c: any) => resOf(c.id).length).length;
   const f = filter.trim().toLowerCase();
-  const matchUnit = (name: string) => !f || name.toLowerCase().includes(f) || (unitRec(name) && coursesOf(unitRec(name).id).some((c: any) => `${c.name_zh} ${c.name_en}`.toLowerCase().includes(f)));
+  const field = (name: string) => fieldKeys[name] ? t(fieldKeys[name]) : '';
+  const matchUnit = (name: string) => !f || field(name).toLowerCase().includes(f) || name.toLowerCase().includes(f) || (unitRec(name) && coursesOf(unitRec(name).id).some((c: any) => `${c.name_zh} ${c.name_en}`.toLowerCase().includes(f)));
   const cols = ov.colleges.map((c) => ({ key: c.college_id || 'other', rec: c.college_id ? engine.meta.collegeById[c.college_id] : null, units: c.units.filter(matchUnit) })).filter((c) => c.units.length || !f);
   const sel = cols.find((c) => c.key === colKey) || (colKey ? undefined : cols.find((c) => c.units.some((u) => unitRec(u))));
   const unitName = unitKey ? (engine.meta.unitById[unitKey]?.name_zh || decodeURIComponent(unitKey)) : null;
@@ -34,6 +38,7 @@ export default function ExplorePage() {
       <h2 id="unit-h" className="display-l" lang="zh-Hant" style={{ margin: '6px 0 0' }}>{unitName}</h2>
       <p className="body" lang={rec ? 'en' : undefined} style={{ margin: '4px 0', color: 'var(--text-secondary)' }}>{rec ? rec.name_en : t('explore.zhOnly')}</p>
       <p className="body-s" style={{ margin: '0 0 14px', color: 'var(--text-tertiary)' }}>{t('explore.source', { date: ov.checked })}</p>
+      {field(unitName) && <p className="nv-guide body"><strong>{t('guide.field')}</strong> {field(unitName)}</p>}
       {!rec || !coursesOf(rec.id).length ? (
         <div className="nv-empty" style={{ textAlign: 'left' }}><p className="nv-empty__title">{t('explore.empty')}</p><Link className="nv-btn nv-btn--secondary" to="/contribute/1"><Icon name="PenLine" />{t('nav.contribute')}</Link></div>
       ) : (() => {
@@ -59,7 +64,7 @@ export default function ExplorePage() {
             })}</tbody></table></div>
           <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-tertiary)' }}>{t('explore.yearNote')}</p>
           {(() => { const src = d.unitSources[rec.id]; if (!src) return null; const line = src.kind === 'collego' ? t('course.source', { code: src.code, date: src.date }) : src.kind === 'curriculum' ? t('course.sourceCurriculum', { unit: ui === 'zh' ? src.unit_zh : src.unit_en, year: src.year, host: src.host }) : t('course.sourceSyllabus', { semester: src.semester, host: src.host }); return <p className="body-s" style={{ margin: '4px 0 0', color: 'var(--text-tertiary)' }}>{line}</p>; })()}
-          {shared.map((r) => <p key={r.meta.id} className="body-s" style={{ margin: '10px 0 0' }}><Icon name="Languages" size={14} /> <Link className="nv-link" to={`/r/${r.meta.id}`} lang="zh-Hant">{r.meta.title_zh}</Link></p>)}
+          {shared.map((r) => <p key={r.meta.id} className="body-s" style={{ margin: '10px 0 0' }}><Icon name="Languages" size={14} /> <Link className="nv-link" to={`/r/${r.meta.id}`}><ResourceTitle meta={r.meta} /></Link></p>)}
         </>);
       })()}
     </section>);
@@ -71,6 +76,7 @@ export default function ExplorePage() {
         <label className="nv-input flex items-center gap-2" style={{ width: 280, padding: '6px 10px' }}><Icon name="Search" />
           <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={t('explore.filter')} aria-label={t('explore.filter')} style={{ border: 0, outline: 0, background: 'transparent', flex: 1, minWidth: 0 }} /></label>
       </div>
+      <TopicDirectory />
       {cols.length === 0 ? <div className="nv-empty"><p className="nv-empty__title">{t('explore.noMatch')}</p></div> : (
         <div className="nv-panel nv-miller" data-college={sel?.key}>
           <nav className={`nv-miller__col${colKey ? ' is-parent' : ''}`} aria-label={t('explore.col.colleges')}>
@@ -80,9 +86,11 @@ export default function ExplorePage() {
           </nav>
           {sel && <nav className={`nv-miller__col${unitKey ? ' is-parent' : ''}${!colKey ? ' is-hidden-sm' : ''}`} aria-label={t('explore.col.units', { college: colName(sel) })}>
             <p className="title-s nv-miller__h">{t('explore.col.units', { college: colName(sel) })}</p>
+            <p className="body-s nv-field-intro">{t(`guide.college.${sel.key}`)}</p>
             {sel.units.map((u) => { const r = unitRec(u); const n = r ? withRes(r.id) : 0; const active = unitName === u; return (
               <button key={u} type="button" className={`nv-miller__item${active ? ' is-selected' : ''}`} aria-current={active || undefined} onClick={() => nav(unitPath(sel.key, u))}>
-                <span className="nv-miller__name" lang="zh-Hant">{u}<Icon name="ChevronRight" size={14} /></span><span className="body-s" style={{ color: n ? 'var(--jade-800)' : 'var(--text-tertiary)' }}>{n ? t('explore.unit.withResources', { n }) : t('explore.unit.none')}</span></button>); })}
+                <span className="nv-miller__name" lang="zh-Hant">{u}<Icon name="ChevronRight" size={14} /></span>
+                {ui === 'en' && <span className="body-s nv-field-name">{r?.name_en || field(u).split('. ')[0]}</span>}<span className="body-s" style={{ color: n ? 'var(--jade-800)' : 'var(--text-tertiary)' }}>{n ? t('explore.unit.withResources', { n }) : t('explore.unit.none')}</span></button>); })}
           </nav>}
           <div className={`nv-miller__detail${!unitKey ? ' is-hidden-sm' : ''}`}>{detail || <p className="body" style={{ padding: 24, color: 'var(--text-secondary)' }}>{t('explore.sub')}</p>}</div>
         </div>)}

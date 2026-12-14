@@ -13,15 +13,24 @@ import type { Row } from '../../search/engine';
 import { useCollections } from '../../store/collections';
 import { useData } from '../../data/store';
 import { toast } from '../ui/Toast';
+import { ResourceTitle, TranslationBadge } from '../common/Translation';
+import { reading } from '../../translations/reading';
+import { snippet, type MatchWords } from '../../search/present.mjs';
 import { citation } from '../../search/cite';
 
 // Meaning meter (hybrid only): 0–4 bars from the e5 similarity relative to the evidence threshold τ
 export const meterBars = (sim: number) => Math.max(0, Math.min(4, Math.round((sim - (TAU - 0.05)) / 0.025)));
 
-export const ResultItem = forwardRef<HTMLElement, { row: Row; q: string; selected: boolean; pos: number; count: number; onSelect: () => void }>(
-  function ResultItem({ row: r, q, selected, pos, count, onSelect }, ref) {
+export const ResultItem = forwardRef<HTMLElement, { row: Row; mw: MatchWords; q: string; selected: boolean; pos: number; count: number; onSelect: () => void }>(
+  function ResultItem({ row: r, mw, q, selected, pos, count, onSelect }, ref) {
     const t = useT(); const ui = useSettings((s) => s.ui);
     const save = useCollections((s) => s.save); const colls = useCollections((s) => s.collections); const data = useData();
+    const enabled = useSettings((s) => s.translateContent);
+    const resource = data.resources[r.rid];
+    const item = resource && reading(resource.meta, ui, enabled);
+    const unit = resource?.units.find((u) => u.number === r.number);
+    const text = unit ? item?.passage(unit)?.text : item?.description;
+    const preview = text ? snippet(text, mw) : r.snippet;
     const href = `/r/${r.rid}?p=${r.number}&q=${encodeURIComponent(q)}`;
     const person = r.person ? r.person.split(' / ')[ui === 'zh' ? 0 : 1] ?? r.person : null;
     const langKey = r.lang === 'en' ? 'lang.content.en' : r.lang === 'mixed' ? 'lang.content.mixed' : 'lang.content.zh';
@@ -30,16 +39,17 @@ export const ResultItem = forwardRef<HTMLElement, { row: Row; q: string; selecte
     return (
       <article ref={ref} className={`nv-result${selected ? ' is-selected' : ''}`} aria-label={t('a11y.resultPos', { i: pos, n: count })} onClick={onSelect} data-rid={r.rid} data-resource-type={r.type}>
         <div className="nv-result__head"><span className="nv-result__type"><Icon name={TYPE_ICON[r.type] || 'FileText'} /></span>
-          <Link className="nv-result__title" to={href} lang="zh-Hant">{r.title}</Link></div>
+          <Link className="nv-result__title" to={href}>{resource ? <ResourceTitle meta={resource.meta} /> : r.title}</Link></div>
         <div className="nv-result__aside"><RefTag unit={r.unit} n={r.number} total={r.total} to={href} /></div>
         <div className="nv-result__body">
           <div className="nv-meta">
             {(r.unitName || r.courseName) && <span className="nv-meta__item"><Icon name="GraduationCap" />{ui === 'zh' ? r.unitName || r.courseName : r.unitNameEn || r.courseNameEn}</span>}
             {r.semester && <span className="nv-meta__item"><Icon name="Calendar" />{r.semester}</span>}
             <span className="nv-meta__item"><Icon name="Languages" />{t(langKey)}</span>
+            {item?.active && resource.meta.lang !== 'mixed' && <TranslationBadge original={!text} />}
             {person && <span className="nv-meta__item"><Icon name={r.provenance === 'original_demo' ? 'PenLine' : 'User'} />{r.type === 'note' ? t('meta.studentNote', { author: person }) : person}</span>}
           </div>
-          <p className="nv-excerpt" lang={r.lang === 'en' ? 'en' : 'zh-Hant'}><Rich text={r.snippet.text} highlight={r.snippet.highlights} /></p>
+          <p className="nv-excerpt" lang={text ? item.targetLang : item?.lang}><Rich text={preview.text} highlight={preview.highlights} /></p>
           {(r.why.concepts.length > 0 || r.why.terms.length > 0 || r.why.sim != null) && (
             <div className="nv-why"><span className="nv-why__label">{t('why.label')}</span>
               {r.why.concepts.slice(0, 2).map((c) => <Link key={c.id} className="nv-signal" to={`/concept/${c.id}`}>{tpl(t('why.concept'), { name: <b>{ui === 'zh' ? c.zh : c.en.toLowerCase()}</b> })}</Link>)}

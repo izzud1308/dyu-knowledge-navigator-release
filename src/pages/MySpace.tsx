@@ -1,3 +1,4 @@
+import { ResourceTitle } from '../components/common/Translation';
 // My Space (UI_SPEC.md §11; P1-04, P1-05): collections with an optional due date and to-dos (D-25), search history and
 // the user's submissions with their review status. Everything stays in this browser.
 import { useState } from 'react';
@@ -90,7 +91,7 @@ export default function MySpace() {
             {open.items.length === 0 && <p className="body" style={{ padding: '0 16px 16px' }}>{t('me.collectionEmpty')}</p>}
             {open.items.map((it) => { const r = d.resources[it.rid]; if (!r || !engine) return null; const allowed = engine.allowedFor(r.meta, persona); const k = `${it.rid}-${it.number}`; return (
               <div key={k} style={{ padding: '12px 16px', borderTop: '1px solid var(--border-hairline)' }}>
-                <div className="flex items-start gap-2"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} /><Link className="title-s" style={{ flex: 1 }} to={`/r/${it.rid}?p=${it.number}`} lang="zh-Hant">{r.meta.title_zh}</Link>
+                <div className="flex items-start gap-2"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} /><Link className="title-s" style={{ flex: 1 }} to={`/r/${it.rid}?p=${it.number}`}><ResourceTitle meta={r.meta} /></Link>
                   <RefTag unit={it.unit} n={it.number} to={`/r/${it.rid}?p=${it.number}`} />
                   <button type="button" className="nv-btn nv-btn--ghost nv-btn--icon nv-btn--sm" aria-label={t('me.remove')} onClick={() => c.remove(open.id, it.rid, it.number)}><Icon name="X" size={14} /></button></div>
                 <p className="body-s" style={{ margin: '2px 0 6px 24px', color: 'var(--text-secondary)' }}>{nm(engine.meta.courseById[r.meta.course_id])} · {r.meta.semester}{!allowed && <> · <Icon name="Lock" size={14} /></>}</p>

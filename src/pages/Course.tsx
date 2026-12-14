@@ -1,3 +1,5 @@
+import { ReadingGuide } from '../components/common/Guides';
+import { ResourceTitle } from '../components/common/Translation';
 // Course page (UI_SPEC.md §7): resources across semesters, concepts and course relations, each with its provenance.
 // Offerings and instructors are demo data; the course name and year come from the unit's official source.
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -35,7 +37,8 @@ export default function CoursePage() {
   const setTab = (v: string) => { const x = new URLSearchParams(params); x.set('tab', v); setParams(x, { replace: true }); };
   const ResRow = ({ r }: { r: (typeof visible)[number] }) => (
     <div className="nv-course__resource flex flex-col gap-2" data-resource-type={r.meta.type}>
-      <div className="flex items-start gap-2"><span className="nv-result__type"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} /></span><Link className="title-m" to={`/r/${r.meta.id}`} lang="zh-Hant">{r.meta.title_zh}</Link></div>
+      <div className="flex items-start gap-2"><span className="nv-result__type"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} /></span><Link className="title-m" to={`/r/${r.meta.id}`}><ResourceTitle meta={r.meta} /></Link></div>
+      <ReadingGuide meta={r.meta} compact />
       <div className="nv-meta">{r.meta.semester && <span className="nv-meta__item"><Icon name="Calendar" />{r.meta.semester}</span>}
         {(r.meta.author_display || r.meta.instructor_display) && <span className="nv-meta__item"><Icon name="User" />{String(r.meta.author_display || r.meta.instructor_display).split(' / ')[ui === 'zh' ? 0 : 1]}</span>}
         <ProvenanceBadge value={r.meta.provenance} /><LicenseBadge id={r.meta.license_id} /><AccessBadge value={r.meta.access} /></div>
@@ -61,7 +64,9 @@ export default function CoursePage() {
       <nav className="nv-crumbs" aria-label={t('nav.breadcrumbs')}>{college && <><Link to={`/explore/${college.id}`}>{nm(college)}</Link><Icon name="ChevronRight" /></>}{unit && <Link to={`/explore/${college?.id || 'other'}/${unit.id}`}>{nm(unit)}</Link>}</nav>
       <div className="flex flex-wrap items-end justify-between gap-4" style={{ margin: '6px 0 16px' }}>
         <div>
-          <h1 className="display-l" lang="zh-Hant" style={{ margin: 0 }}>{c.name_zh} {ui === 'zh' && <span className="title-l" lang="en" style={{ color: 'var(--text-secondary)' }}>{c.name_en}</span>}</h1>
+          <h1 className="display-l" style={{ margin: 0 }}>{nm(c)} <span className="title-l" lang={ui === 'zh' ? 'en' : 'zh-Hant'} style={{ color: 'var(--text-secondary)' }}>{ui === 'zh' ? c.name_en : c.name_zh}</span></h1>
+          <p className="nv-idea body-l">{t(`guide.course.${id}`)}</p>
+          <p className="body-s nv-guide-note">{t('guide.entry')}</p>
           <div className="nv-meta" style={{ marginTop: 8 }}><span className="nv-meta__item"><Icon name="GraduationCap" />{nm(unit)}</span>
             <span className="nv-meta__item">{c.year_level ? `${t('explore.table.year')} ${c.year_level}` : t('course.yearUnknown')}</span>
             <span className="nv-badge nv-badge--official"><Icon name="Landmark" size={14} />{t('badge.officialCourse')}</span></div>
@@ -97,7 +102,7 @@ export default function CoursePage() {
         </Tabs.Content>
         <Tabs.Content value="resources"><div className="nv-panel" style={{ maxWidth: 760 }}>{visible.map((r) => <ResRow key={r.meta.id} r={r} />)}{visible.length === 0 && <p className="body" style={{ padding: 16 }}>{t('course.empty')}</p>}</div></Tabs.Content>
         <Tabs.Content value="concepts"><div className="nv-panel" style={{ maxWidth: 760 }}>{concepts.map((k) => <div key={k} className="flex justify-between" style={{ padding: '12px 16px', borderTop: '1px solid var(--border-hairline)' }}>
-          <Link className="nv-link body" to={`/concept/${k}`}>{ui === 'zh' ? K[k].label_zh : K[k].label_en}</Link><span className="body-s">{t('course.conceptRow', { n: countFor(k) })}</span></div>)}</div>
+          <div><Link className="nv-link body" to={`/concept/${k}`}>{t(`guide.ask.${k}`)}</Link><p className="body-s nv-guide-note">{ui === 'zh' ? K[k].label_zh : K[k].label_en}</p></div><span className="body-s">{t('course.conceptRow', { n: countFor(k) })}</span></div>)}</div>
           <p className="body-s" style={{ color: 'var(--text-tertiary)' }}>{t('course.concepts.note')}</p></Tabs.Content>
         <Tabs.Content value="relations"><section className="nv-panel" style={{ padding: 20, maxWidth: 760 }}>{official.length + shared.length === 0 ? <p className="body">{t('course.rel.none')}</p> : relations}</section></Tabs.Content>
       </Tabs.Root>

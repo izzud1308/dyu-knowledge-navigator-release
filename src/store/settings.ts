@@ -13,6 +13,8 @@ const lowMemory = typeof nav?.deviceMemory === 'number' && nav.deviceMemory < 4;
 
 interface SettingsState {
   ui: Lang;
+  translateContent: boolean;
+  setTranslateContent: (enabled: boolean) => void;
   persona: string;
   lexicalOnly: boolean; // Settings → 只用關鍵字＋概念 (also on by default when the browser asks to save data)
   reduceMotion: boolean;
@@ -33,9 +35,10 @@ const safeStorage = createJSONStorage(() => {
 });
 
 export const useSettings = create<SettingsState>()(persist((set) => ({
-  ui: 'zh', persona: 'P-CHEN', lexicalOnly: saveData || lowMemory, reduceMotion: false, semanticConsent: false, resultLang: '', largeText: false,
+  ui: 'zh', translateContent: false, persona: 'P-CHEN', lexicalOnly: saveData || lowMemory, reduceMotion: false, semanticConsent: false, resultLang: '', largeText: false,
   setResultLang: (resultLang) => set({ resultLang }), setLargeText: (largeText) => set({ largeText }),
   setSemanticConsent: (semanticConsent) => set({ semanticConsent }),
+  setTranslateContent: (translateContent) => set({ translateContent }),
   setUi: (ui) => set({ ui }), setPersona: (persona) => set({ persona }),
   setLexicalOnly: (lexicalOnly) => set({ lexicalOnly }), setReduceMotion: (reduceMotion) => set({ reduceMotion }),
 }), { name: 'dyu-nav-settings', storage: safeStorage, version: 1 }));

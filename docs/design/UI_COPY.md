@@ -17,7 +17,7 @@ Status: Phase 4 · Date: 2026-12-11
 - Buttons name the action ("儲存到收藏" / "Save to collection"). The toast repeats the verb ("已儲存" / "Saved").
 
 **What gets translated:**
-- **Resource content is never translated.** Titles, excerpts and evidence stay in their source language in both interfaces.
+- Resource text defaults to the original. D-85 adds optional catalog titles and labeled AI translations for public previews and reading. Evidence and citations stay verbatim.
 - Concept and course names show the label for the interface language when one exists; otherwise the original.
 - English course names are working translations, shown with 「（英文為暫譯）」 / "(working translation)" on course and unit pages.
 
@@ -122,13 +122,13 @@ Status: Phase 4 · Date: 2026-12-11
 | Key | zh-TW | en |
 | --- | --- | --- |
 | home.title | 找到大葉的知識，／不必先知道它在哪裡。 | Find DYU knowledge / without knowing where it lives. |
-| home.lead | 用概念搜尋全校的課程教材與學生筆記。跨課程、跨學期、跨系所，直接打開在第幾張投影片、第幾頁。 | Search course materials and student notes across DYU by concept. Across courses, semesters and departments, opening at the exact slide or page. |
+| home.lead | 從生活中的問題出發，找到相關的投影片、講義和同學筆記，再看看其他課程怎麼談同一個主題。 | Start with an everyday question. Find a slide, reading or student note, then see how another course approaches the same idea. |
 | home.hint | 中英文皆可 | Chinese or English |
 | home.stats | 36 份資源，19 門課程，5 個學期 | 36 resources, 19 courses, 5 semesters |
 | home.try | 試試看 | Try |
-| home.try.1–4 | 照片太暗、對比度低／調整分錄 練習／MOSFET 臨界電壓推導／how do diffusion models work | how to fix a dark low-contrast photo / adjusting entries practice / MOSFET threshold voltage derivation / 生成式 AI 怎麼產生圖片？ |
+| home.try.1–4 | 照片太暗怎麼辦？／預付租金怎麼記帳？／通勤時間怎麼比較？／How can I check an AI answer? | Why is my photo too dark? / How can I check an AI answer? / What does a balance sheet show? / 為什麼螢幕上的顏色印不出來？ |
 | home.atlas.title | 知識地圖 | Concept Atlas |
-| home.atlas.sub | 從統計學的直方圖，到讓照片變清楚的直方圖等化 | From the histogram in Statistics to histogram equalization in image processing |
+| home.atlas.sub | 從全班的通勤時間到夜景照片，分組計數能幫我們看出什麼？選一張卡片開始。 | What do commute times and dark photos have in common? Both become easier to understand when you count things in groups. |
 | home.atlas.open | 開啟知識地圖 | Open the Concept Atlas |
 | home.colleges | 依學院探索 | Explore by college |
 | home.colleges.all | 全部 39 個系所學程 | All 39 departments and programs |
@@ -257,7 +257,7 @@ Badge labels are the short forms of the DATA_SCHEMA.md display labels (which sta
 | Key | zh-TW | en |
 | --- | --- | --- |
 | state.loading.banner | 目前使用關鍵字＋概念，語意模型下載中 {pct}%。下載完成後結果會重新排序一次。 | Using keyword + concepts while the semantic model downloads ({pct}%). Results re-rank once when it is ready. |
-| state.weak.title | 沒有足夠的來源回答這個問題 | Not enough sources to answer this |
+| state.weak.title | 這個問法還找不到合適的教材 | No close match for that wording |
 | state.weak.body | 「{q}」沒有找到相符的段落。目前的示範教材只涵蓋 {c} 個學院的 {n} 門課程。 | No passages matched "{q}". The demo material currently covers only {n} courses in {c} colleges. |
 | state.weak.semOff | 語意搜尋尚未啟用。啟用後，用日常說法提問通常更容易找到答案。 | Semantic search is off. Turning it on usually helps with questions in everyday words. |
 | state.weak.semOn | 啟用語意搜尋（約 135 MB） | Turn on semantic search (about 135 MB) |
@@ -327,13 +327,13 @@ Badge labels are the short forms of the DATA_SCHEMA.md display labels (which sta
 | Key | zh-TW | en |
 | --- | --- | --- |
 | explore.title | 探索學院、系所與課程 | Explore colleges, departments and courses |
-| explore.sub | 7 個學院與 6 個非學院單位，共 45 個單位。名稱取自大葉大學學術單位總覽。 | 7 colleges and 6 units outside colleges, 45 units in all. Names come from DYU's official overview of academic units. |
-| explore.filter | 篩選系所或課程 | Filter departments or courses |
+| explore.sub | 從學院選一個領域，看看有哪些課程和教材。簡介是入門提示，正式名稱以學校總覽為準。 | Pick a college, then a field to see its courses and materials. The introductions are guides. Official names come from the university directory. |
+| explore.filter | 找領域、系所或課程 | Find a field, program or course |
 | explore.col.colleges | 學院 | Colleges |
 | explore.col.units | {college}的系所與學程 | Departments and programs in {college} |
 | explore.unit.withResources | {n} 門課有示範資源 | {n} courses with demo resources |
 | explore.unit.none | 尚無示範資源 | No demo resources yet |
-| explore.unit.facts | {c} 門課，其中 {d} 門有示範資源，共 {r} 份（含學程共用的術語表），涵蓋 {k} 個概念。 | {c} courses, {d} with demo resources: {r} resources (including the program's shared glossary) covering {k} concepts. |
+| explore.unit.facts | {c} 門課，其中 {d} 門有示範資源。共 {r} 份資源，涵蓋 {k} 個概念。 | {c} courses, {d} with demo materials. The catalog lists {r} resources and {k} topics. |
 | explore.unit.search | 搜尋這個學程的資源 | Search this program's resources |
 | explore.unit.coverage | 查看課程概念覆蓋 | View concept coverage |
 | explore.table.course / year / resources / concepts | 課程／年級／示範資源／涵蓋概念（依課名整理） | Course / Year / Demo resources / Concepts (from course names) |
@@ -374,21 +374,21 @@ Badge labels are the short forms of the DATA_SCHEMA.md display labels (which sta
 | concept.aliases | 別名 | Also called |
 | concept.search | 搜尋這個概念 | Search this concept |
 | concept.save | 儲存 | Save |
-| graph.title | 概念關係 | Concept relations |
+| graph.title | 這些想法怎麼連起來？ | How do these ideas connect? |
 | graph.depth1 / depth2 | 1 層／2 層 | 1 step / 2 steps |
-| graph.hint | 箭頭由先備概念指向後續概念；卡片下方是教授它的學院 | Arrows run from prerequisite to next concept; each card names the college that teaches it |
+| graph.hint | 選一個主題繼續探索。箭頭表示學習順序或所屬關係，虛線表示相關。下方逐一說明。 | Pick a topic to explore it. Arrows show learning order or how one idea fits inside another. Dotted lines link related ideas. |
 | graph.partOf | 屬於 | Part of |
 | graph.here | 你在這裡 | You are here |
-| legend.curated | 人工整理 | Curated |
+| legend.curated | 學習順序或所屬關係 | Learning order or part of a topic |
 | legend.ai | AI 推論，待確認 | AI-inferred, unconfirmed |
-| legend.related | 相關（作者整理） | Related (curated) |
+| legend.related | 相關主題 | Related ideas |
 | relation.title | 選取的關聯 | Selected relation |
 | relation.ai.body | 相似度 {score}（示意），依據 {n} 段同時提到兩者的段落。審核人員確認後才會改為實線。 | Similarity {score} (illustrative), based on {n} passages that mention both. It becomes a solid line only after a reviewer confirms it. |
 | relation.ai.pending (until the build computes it) | 示意：分數與依據段落由建置版依概念描述的向量計算，這裡尚未計算。審核人員確認後才會改為實線。 | Illustrative: the build computes the score and evidence passages from concept-description vectors; not computed here. A reviewer must confirm it before it turns solid. |
 | relation.evidence | 查看依據 | View evidence |
 | relation.report | 回報錯誤 | Report an error |
 | path.title | 學習路徑 | Learning path |
-| path.sub | 先備概念依順序排列，附上教授它們的課程 | Prerequisites in order, with the courses that teach them |
+| path.sub | 這是建議的理解順序，不是選課規定。 | A suggested order for learning these ideas. It does not set course requirements. |
 | concept.resources | 相關資源 | Related resources |
 | concept.empty | 還沒有整理這個概念的關係。 | Relations for this concept have not been compiled yet. |
 | graph.listView (phone) | 先備概念／延伸概念／相關概念 | Prerequisites / Extensions / Related concepts |
@@ -421,7 +421,7 @@ Badge labels are the short forms of the DATA_SCHEMA.md display labels (which sta
 | extract.mathWarning | 這份 PDF 裡的數學式可能無法正確擷取。筆記裡公式很多的話，建議改傳 Markdown 或文字檔，並用 $…$ 標示公式。 | Formulas in this PDF may not extract correctly. If your note has many formulas, upload Markdown or text instead, with formulas marked as $…$. |
 | extract.pageNote | 第 {i} 頁，共 {p} 頁。這段文字會被切成段落並建立索引。 | Page {i} of {p}. This text will be split into passages and indexed. |
 | suggest.title | 確認這份筆記的主題 | Confirm what this note covers |
-| suggest.privacy | 建議都在你的瀏覽器內產生：概念詞表比對，以及語意模型就緒時的語意比對與相似內容檢查。檔案不會傳到外部服務。 | Suggestions are made in your browser: glossary matching and, when the semantic model is ready, matching by meaning and the similarity check. Your file is not sent to any outside service. |
+| suggest.privacy | 系統先找出筆記中出現的課程用語。語意模型就緒後，也會比對意思並檢查是否有相似內容。檔案留在你的瀏覽器裡。 | The browser looks for known terms in your notes. When the model is ready it also compares meanings and checks for similar material. Your file stays in this browser. |
 | suggest.licenseLater | 授權、可見範圍與原創聲明在第 5 步由你決定。 | You decide the license, visibility and originality statement in step 5. |
 | suggest.concepts | 概念 | Concepts |
 | suggest.alias | 依別名比對 | Matched by alias |
@@ -487,7 +487,7 @@ Badge labels are the short forms of the DATA_SCHEMA.md display labels (which sta
 | review.meta.none | 無（學生填寫） | None (student entered) |
 | review.similar | 相似內容檢查 | Similarity check |
 | review.similar.passage / where / score / verdict | 最相似的段落／位置／相似度／判斷 | Most similar passage / Location / Similarity / Verdict |
-| review.similar.placeholder | 語意模型未就緒，所以這裡的相似度以 TF-IDF 計算；0.92 以上標示為疑似重複，最後由你判斷。 | The semantic model was not ready, so similarity here is TF-IDF; 0.92 or more is flagged as a possible duplicate. You make the final call. |
+| review.similar.placeholder | 語意模型尚未就緒，目前依重要字詞的重疊程度比較（TF-IDF）。分數達 0.92 會提醒你檢查，是否重複由你判斷。 | The meaning model is unavailable here, so the score compares distinctive words in common (TF-IDF). A score of 0.92 or more flags a possible duplicate for you to check. |
 | review.similar.notRun | 這份示範投稿是預先放入的，沒有執行相似內容檢查。 | This demo submission was preloaded, so no similarity check was run. |
 | review.queue.topSim | 最高相似 {score}（示意） | Top similarity {score} (illustrative) |
 | review.checklist | 審核清單 | Review checklist |
@@ -519,7 +519,7 @@ Badge labels are the short forms of the DATA_SCHEMA.md display labels (which sta
 | me.newCollection | 新增收藏 | New collection |
 | me.history | 搜尋紀錄 | Search history |
 | me.submissions | 我的投稿 | My submissions |
-| me.localNote | 收藏只存在這個瀏覽器（示範）。 | Collections stay in this browser (demo). |
+| me.localNote | 把想再讀的段落放進收藏，之後就能回到原來的頁面。收藏只存在這個瀏覽器（示範）。 | Save a passage in a collection to return to its page later. Collections stay in this browser (demo). |
 | me.due | 到期日 {date} | Due {date} |
 | me.overdue | 已過期 | Overdue |
 | me.items | {n} 個項目 | {n} items |
@@ -548,8 +548,8 @@ Seeded collections (P-CHEN, demo reset):
 
 | Key | zh-TW | en |
 | --- | --- | --- |
-| cov.title | 課程概念覆蓋 | Curriculum concept coverage |
-| cov.lead | 每格是該課程裡談到這個概念的資源數量，可看出教材缺口與課程間的重疊。 | Each cell counts the resources in a course that cover a concept, showing gaps and overlaps between courses. |
+| cov.title | 哪些主題有教材？ | Which topics have materials? |
+| cov.lead | 每一格顯示一門課有幾份教材談到這個主題。沿著同一列看，就能比較不同課程。 | Each cell counts materials about one topic in one course. Read across a row to compare courses. |
 | cov.banner | 依示範資料計算。這張表只呈現教材分布，不代表教學品質或行政效率。課程與概念的對應由作者依課名整理，尚未核對課綱。 | Calculated from demo data. The table shows how materials are distributed; it says nothing about teaching quality or administrative efficiency. Course–concept links were compiled by the author from course names and have not been checked against syllabi. |
 | cov.filter.unit / sem / access | 系所／學期／存取 | Department / Semester / Access |
 | cov.legend.1 / 2 / 3 | 1 份／2 份／3 份以上 | 1 / 2 / 3 or more |
@@ -574,6 +574,11 @@ Seeded collections (P-CHEN, demo reset):
 | --- | --- | --- |
 | set.title | 設定 | Settings |
 | set.sections | 語言／示範身分／語意搜尋／AI 說明／資料與隱私／無障礙 | Language / Demo persona / Semantic search / AI explanations / Data and privacy / Accessibility |
+| translation.label | AI 學術內容翻譯 | AI academic content translation |
+| translation.short | AI 翻譯 | AI translation |
+| translation.badge | AI 譯文 | AI-translated |
+| translation.original | 僅有原文 | Original only |
+| translation.hint | 開啟後，已備妥的公開教材譯文會跟著介面語言顯示。關閉可看原文。AI 譯文可能有誤，來源摘錄和引用不變。 | Turn this on to read available translations in your interface language. Turn it off for the original. AI translations may contain errors. Source quotes and citations stay unchanged. |
 | set.lang.ui | 介面語言 | Interface language |
 | set.lang.uiHint | 所有頁面、按鈕與提示都會切換。 | Every page, button and hint switches. |
 | set.lang.results | 結果語言偏好 | Preferred result language |
@@ -583,14 +588,14 @@ Seeded collections (P-CHEN, demo reset):
 | set.reset | 重設示範資料 | Reset demo data |
 | set.resetHint | 清除投稿、收藏與搜尋紀錄，回到示範的初始狀態。 | Clears submissions, collections and search history, returning the demo to its starting state. |
 | set.resetConfirm | 確定要重設？投稿、收藏與搜尋紀錄都會清除。 | Reset? Submissions, collections and search history will be cleared. |
-| set.sem.hint | 多語言語意模型在你的瀏覽器裡執行，查詢不會離開這台裝置。 | The multilingual semantic model runs in your browser; your queries do not leave this device. |
+| set.sem.hint | 語意搜尋會比對問題和教材的意思。多語言模型在瀏覽器裡執行，問題留在你的裝置上。 | Search by meaning compares your question with the ideas in a passage. The multilingual model runs in this browser, so your query stays on your device. |
 | set.sem.ready | 已就緒：multilingual-e5-small | Ready: multilingual-e5-small |
 | set.sem.size | 約 135 MB，已下載並快取在這個瀏覽器 | About 135 MB, downloaded and cached in this browser |
 | set.sem.loading | 下載中 {pct}% | Downloading {pct}% |
 | set.sem.failed | 無法載入語意模型。搜尋改用關鍵字＋概念。 | The semantic model could not load. Search uses keyword + concepts. |
 | set.sem.retry / clear | 重新下載／清除快取 | Download again / Clear cache |
 | set.sem.lexicalOnly | 只用關鍵字＋概念 | Use keyword + concepts only |
-| set.sem.lexicalHint | 測試或比較用。關閉語意模型後，搜尋狀態會顯示「關鍵字＋概念」。 | For testing or comparison. With the model off, the search status shows "Keyword + concepts". |
+| set.sem.lexicalHint | 開啟後只比對字詞和已知概念，不用下載模型。找不到時，試試較短的關鍵字。 | Turn this on to match words and known topics without a model download. Try fewer words if nothing matches. |
 | set.ai.title | 以 AI 解釋來源 | Explain sources with AI |
 | set.ai.hint | 用大型語言模型根據搜尋到的來源寫出說明。 | Uses a large language model to write explanations from the sources found. |
 | set.ai.off | 此示範版本未啟用。來源摘錄只擷取原文，不需要外部 AI 服務。 | Not enabled in this demo. Source excerpts quote the original text and need no outside AI service. |
@@ -730,7 +735,7 @@ Strings the build needed that the Phase 4 tables did not have. Same voice rules 
 | evidence.noteOne | 擷取自 1 份來源的原文，非 AI 生成 | Quoted from 1 source, not AI-generated |
 | evidence.noteLangOne | 擷取自 1 份來源的中文原文，非 AI 生成 | Quoted in Chinese from 1 source, not AI-generated |
 | sem.consent.title | 用日常說法搜尋：要啟用語意搜尋嗎？ | Search in everyday words: turn on semantic search? |
-| sem.consent.body | 語意搜尋比對的是意思，不只是字詞，所以用日常說法提問也找得到教材：例如「電晶體開關的門檻電壓要怎麼算？」會找到講「臨界電壓」的實驗講義與練習。模型約 135 MB，只下載一次並存在這個瀏覽器；載入後這個分頁約需 1 GB 記憶體。查詢不會離開你的裝置。不啟用仍可用關鍵字＋概念搜尋，但日常說法的問題常常找不到。 | Semantic search matches meaning, not just words, so everyday questions can find the right material: for example, 「電晶體開關的門檻電壓要怎麼算？」 finds lab notes and exercises on threshold voltage (臨界電壓). The model is about 135 MB, downloaded once and kept in this browser; once loaded, this tab needs about 1 GB of memory. Your queries never leave your device. Without it, keyword + concept search still works, but everyday wording often finds nothing. |
+| sem.consent.body | 語意搜尋會比較問題和教材的意思，換個說法也有機會找到資料。模型約 135 MB，下載一次後存在這個瀏覽器，載入後分頁約需 1 GB 記憶體。問題留在你的裝置上。也可以不下載，直接用關鍵字和概念搜尋。 | Search by meaning can help when your words differ from the material. The model downloads once (about 135 MB) and stays in this browser. The tab needs about 1 GB of memory when loaded. Queries stay on your device. You can skip the download and search with keywords and concepts. |
 | sem.consent.accept | 下載並啟用（約 135 MB） | Download and turn on (about 135 MB) |
 | sem.consent.later | 先不要 | Not now |
 | mode.preparing | 語意模型載入中 | Loading the semantic model |
@@ -742,7 +747,7 @@ Strings the build needed that the Phase 4 tables did not have. Same voice rules 
 | explore.source | 名稱：大葉大學學術單位總覽（{date} 查閱） | Name: DYU overview of academic units (checked {date}) |
 | explore.other | 其他（院外單位） | Other units (outside colleges) |
 | explore.count | {n} 個單位 | {n} units |
-| explore.zhOnly | 總覽只有中文名稱 | The overview gives Chinese names only |
+| explore.zhOnly | 校方總覽僅列中文名稱。 | The directory lists only the Chinese name. |
 | course.sourceSyllabus | 課名：大葉大學課程大綱（{semester}，{host}） | Course name: DYU syllabus ({semester}, {host}) |
 | course.resourcesCount | {n} 份 | {n} |
 | course.conceptRow | {n} 份資源 | {n} resources |
@@ -754,7 +759,7 @@ Strings the build needed that the Phase 4 tables did not have. Same voice rules 
 | concept.symbols | 符號 | Symbols |
 | graph.more | 另外 {n} 個 | {n} more |
 | graph.related | 相關 | Related |
-| graph.aiNone | 示範資料目前沒有 AI 推論的概念關聯；畫面上的關聯都由作者整理。 | The demo data has no AI-inferred concept links; every link shown was curated by the author. |
+| graph.aiNone | 關聯由作者整理，並非 AI 推測。 | The author selected these connections. None were inferred by AI. |
 | path.empty | 這個概念沒有先備概念。 | This concept has no prerequisites. |
 | path.here | 你在這裡 | You are here |
 | domain.semiconductor_devices | 半導體元件 | Semiconductor devices |
@@ -816,4 +821,254 @@ Strings the build needed that the Phase 4 tables did not have. Same voice rules 
 | set.a11y.sizeStd / sizeLarge | 標準／大 | Standard / Large |
 | set.data.confirm | 確定要清除？無法復原。 | Clear it? This cannot be undone. |
 | set.data.cleared | 已清除 | Cleared |
-| about.how.1–5 | 理解問題：連結概念、判斷語言與學期／先依你的權限篩選資源／關鍵字（BM25）與語意向量各找一次，再融合排序（RRF）／證據門檻：沒有概念、詞或足夠相近的段落就不列出／摘錄來源原句，不生成文字 | Understand the question: link concepts, detect language and semester / Filter resources by your permissions first / Search once by keywords (BM25) and once by meaning, then fuse the rankings (RRF) / Evidence check: nothing is listed without a concept, a word or a close enough passage / Quote source sentences; nothing is generated |
+| about.how.1–5 | 找出問題中的主題、語言和學期／只搜尋你有權閱讀的教材／先比對關鍵字（BM25）。啟用語意搜尋時，也比較意思並合併排名（RRF）／只列出有字詞、概念或足夠相近的段落支持的結果／來源摘錄直接引自教材，方便你查證 | Identify topics, language and semester in your question / Search only material you can access / Match keywords (BM25). When search by meaning is active, combine both rankings (RRF) / Show results supported by a word, topic or close passage match / Quote original sentences so you can check the source |
+
+## Everyday questions and reading guides (D-86)
+
+Editorial introductions are separate from source text. Program guides use public directory names. Course guides are starting points, not verified syllabi. Edge keys follow accepted concept IDs in the atlas.
+
+| Key | 繁體中文 | English |
+|---|---|---|
+| guide.definition | 學術定義與其他名稱 | Academic definition and other names |
+| guide.why | 這些連線代表什麼？ | What the connections mean |
+| guide.directory | 從問題找主題 | Browse topics by question |
+| guide.prerequisite_of | 先學這個，再看下一個 | Learn first, then explore |
+| guide.part_of | 由小到大 | Part to whole |
+| guide.related_to | 相關主題 | Related topics |
+| guide.none | 這個主題還沒有已整理的連線。可以從相關課程或下方的其他問題繼續探索。 | No links have been recorded for this topic yet. Try a course or browse other questions below. |
+| guide.noReading | 目前沒有你能開啟的相關教材。 | No linked material is available for you to open here. |
+| guide.quick | 閱讀提示 | Reading guide |
+| guide.catalog | 書目提示 | Catalog guide |
+| guide.entry | 入門問題，依課名或主題整理，並非正式課綱 | Starting point based on the course title or topics, separate from the official syllabus |
+| guide.field | 領域簡介 | Field guide |
+| guide.suggest | 試著用日常問題搜尋。系統會帶你到教材中的相關段落，找不到時可改用幾個關鍵字。 | Try an everyday question. Search takes you to passages in course materials. If nothing matches, try a few key words. |
+| guide.tryAgain | 換個問法，或只輸入幾個關鍵字，例如「暗照片」。也可以試試這些問題。 | Try a shorter phrase such as “dark photo” or pick a question below. |
+| guide.usage | 入門提示會跟著介面語言顯示，與原始教材分開。開啟 AI 翻譯可閱讀已有的教材譯文，並不會翻譯搜尋問題。 | Reading guides follow the interface language and are separate from the sources. AI translation switches available readings into that language. It leaves your search query unchanged. |
+| guide.college.COL-ENG | 從電路和晶片到機器與安全，看看工程如何讓物品運作。 | Explore how things work, from circuits and chips to machines and safety systems. |
+| guide.college.COL-MGT | 從收據、企業決策到組織管理，看看人們怎麼運用資訊。 | See how people use information, from keeping receipts to running organizations. |
+| guide.college.COL-INT | 從語言和旅遊認識不同文化之間的溝通。 | Explore language, travel and communication across cultures. |
+| guide.college.COL-DA | 從照片、空間到數位介面，看看設計怎麼影響感受與使用方式。 | Explore how design shapes what people see and do in photos, spaces and apps. |
+| guide.college.COL-BIO | 從身體、植物和食品認識生命與健康。 | Explore the links between living things, food and health. |
+| guide.college.COL-THM | 從規劃旅行到準備餐點，認識旅遊與餐飲服務。 | Explore how people plan trips, prepare food and provide hospitality. |
+| guide.college.COL-NH | 看看照護、運動和醫療技術怎麼幫助日常生活。 | See how care, exercise and medical technology support daily life. |
+| guide.college.other | 認識跨領域學習、語言、體育和校園安全等單位。 | Explore campus units for general education, languages, physical activity and safety. |
+| guide.ask.K-BAND | 為什麼有些材料容易導電？ | Why do some materials carry electricity more easily? |
+| guide.idea.K-BAND | 電子在材料裡只能有某些範圍的能量。兩個範圍之間的落差越大，電子通常越難跨過去參與導電。 | Electrons in a solid can have energies in certain ranges. A wider gap between ranges usually makes it harder for electrons to move into a range where they can carry current. |
+| guide.ask.K-FERMI | 電子比較可能在哪裡？ | Which energy levels are likely to be occupied? |
+| guide.idea.K-FERMI | 想像一排排座位，能量較低的座位通常先坐滿。這個能量基準能幫我們估計哪些位置可能有電子。 | Imagine rows of seats that tend to fill from the bottom up. A reference energy helps estimate which seats are likely to hold electrons. |
+| guide.ask.K-DOPING | 一點點雜質能改變什麼？ | How can a tiny addition change a chip? |
+| guide.idea.K-DOPING | 在矽裡加入少量特定原子，就能改變可移動的電子或空位數量，調整導電能力。 | Adding a few atoms of another element to silicon changes how many electrons or empty spaces can carry current. |
+| guide.ask.K-NTYPE | 多出來的電子有什麼用？ | What do extra electrons do? |
+| guide.idea.K-NTYPE | 在矽裡加入磷等原子，可以提供額外的電子，讓電流主要靠電子移動。 | Adding atoms such as phosphorus to silicon supplies extra electrons. Moving electrons then carry most of the current. |
+| guide.ask.K-PTYPE | 空位也能移動嗎？ | How can an empty space move? |
+| guide.idea.K-PTYPE | 想像一排人輪流挪進隔壁的空位，空位就往反方向移動。電子留下的空位也能這樣傳遞電荷。 | Think of people sliding into the next empty seat. The gap travels the other way, much like an empty spot left by an electron can carry charge. |
+| guide.ask.K-PN | 兩種矽接在一起會怎樣？ | What happens where two kinds of silicon meet? |
+| guide.idea.K-PN | 當電子多的一側遇上空位多的一側，交界會形成一道看不見的電壓屏障，影響電流怎麼通過。 | One side has extra electrons and the other has extra gaps. A voltage barrier forms at the boundary and affects how current can flow. |
+| guide.ask.K-MOSCAP | 隔著一層材料也能控制電荷嗎？ | How can voltage act through an insulating layer? |
+| guide.idea.K-MOSCAP | 在薄薄的絕緣層一側改變電壓，另一側矽表面的電荷就會重新排列。 | Changing the voltage on one side of a thin insulator rearranges electric charge at the silicon surface on the other side. |
+| guide.ask.K-MOSFET | 晶片裡的小開關怎麼運作？ | How does a tiny switch in a chip work? |
+| guide.idea.K-MOSFET | 改變控制端的電壓，就能讓電流更容易或更難通過，就像轉動水龍頭調整水量。 | A control voltage adjusts how easily current flows through a path, much like turning a tap adjusts the flow of water. |
+| guide.ask.K-VT | 小開關何時開始明顯導電？ | When does the switch start conducting strongly? |
+| guide.idea.K-VT | 控制電壓到達一個關鍵值時，矽表面就會形成明顯的導電通道。 | At a characteristic control voltage, a conducting path becomes well established along the silicon surface. |
+| guide.ask.K-BODY | 為什麼開關的啟動電壓會變？ | Why can the switch point move? |
+| guide.idea.K-BODY | 開關底下那層材料的電壓也有影響。它與電流入口之間的電壓差改變時，啟動條件也會變。 | The material under the switch matters too. Changing its voltage relative to the current path’s source changes the voltage needed to turn the switch on. |
+| guide.ask.K-SUBTH | 開關關了還有電流嗎？ | Can current flow through an off switch? |
+| guide.idea.K-SUBTH | 就像沒關緊的水龍頭仍會滴水，電壓低於開關的啟動值時，仍可能流過微小電流。 | Like a tap that still drips, a transistor can pass a tiny current even below its usual turn-on voltage. |
+| guide.ask.K-SMALLSIG | 如何預測一點點變化的影響？ | How much difference does a small change make? |
+| guide.idea.K-SMALLSIG | 先選定電路平常運作的狀態，再用簡單的直線近似，估計輸入稍微改變時輸出會變多少。 | Start at the circuit’s usual operating point. A straight-line approximation nearby helps predict how a small input change affects the output. |
+| guide.ask.K-CMOSINV | 晶片如何把 1 變成 0？ | How does a chip flip a 1 to a 0? |
+| guide.idea.K-CMOSINV | 兩種小開關互相配合，輸入高電壓時輸出低電壓，反過來也一樣。 | Two complementary switches work together to turn a high input voltage into a low output voltage and vice versa. |
+| guide.ask.K-TFDEP | 晶片上一層層的材料從哪裡來？ | How do chips get their layers? |
+| guide.idea.K-TFDEP | 製造時把極薄的材料加到表面上，有些層負責導電，有些層隔開電流。 | Manufacturers add extremely thin coatings to a surface. Some layers carry electricity and others keep conducting paths apart. |
+| guide.ask.K-CVD | 氣體怎麼變成一層薄膜？ | How can a gas leave a solid coating? |
+| guide.idea.K-CVD | 氣體在材料表面發生化學反應，留下固體薄層，連凹槽內側也能覆蓋。 | Gases react chemically at a surface and leave a thin solid layer that can even cover the inside of grooves. |
+| guide.ask.K-PVD | 材料怎麼從一處移到另一處？ | How can a coating travel from one surface to another? |
+| guide.idea.K-PVD | 讓原子離開原來的材料，再落到另一個表面，就能逐漸形成薄膜。 | Atoms leave a source material and settle on a different surface, gradually building a film. |
+| guide.ask.K-ALD | 怎麼把膜的厚度控制得很準？ | How do you control a coating one layer at a time? |
+| guide.idea.K-ALD | 輪流通入兩種氣體，每次表面反應到一定程度就會停止。重複次數決定膜有多厚。 | Two gases take turns reacting with a surface. Each reaction stops on its own, so counting cycles helps control thickness. |
+| guide.ask.K-VACUUM | 怎麼讓密閉空間裡的空氣變少？ | How do you get most of the air out of a chamber? |
+| guide.idea.K-VACUUM | 幫浦抽走氣體，壓力計顯示還剩多少。觀察壓力回升的速度也能幫忙找漏氣。 | Pumps remove gas and gauges track pressure. Watching how fast pressure rises again helps detect leaks. |
+| guide.ask.K-LITHO | 如何把微小圖案印在晶片上？ | How do you print tiny patterns on a chip? |
+| guide.idea.K-LITHO | 讓光穿過有圖案的遮罩，改變感光塗層的部分區域，沖洗後就留下圖案。 | Light passes through a patterned mask and changes parts of a light-sensitive coating. Developing the coating reveals the pattern. |
+| guide.ask.K-ETCH | 怎麼只移除指定位置的材料？ | How do you remove just the right parts of a layer? |
+| guide.idea.K-ETCH | 像用模板保護要保留的圖案，露出的部分才會被移除，留下需要的形狀。 | A protective pattern acts like a stencil. Exposed material is removed to leave the desired shape. |
+| guide.ask.K-PACKAGE | 晶片做好後怎麼保護它？ | How do you protect a finished chip? |
+| guide.idea.K-PACKAGE | 用外殼保護脆弱的晶片，再測試它是否能正常工作。 | A package shields the delicate chip, and tests check that it works as intended. |
+| guide.ask.K-FOURIER | 複雜的訊號能拆開來看嗎？ | Can you pick apart a complicated signal? |
+| guide.idea.K-FOURIER | 就像從和弦中聽出不同的音，可以把訊號分成快慢不同的波，找出哪些變化最明顯。 | Think of hearing individual notes in a chord. Splitting a signal into waves of different speeds reveals which patterns stand out. |
+| guide.ask.K-ENHANCE | 怎麼讓照片裡的細節更清楚？ | How can you make a photo easier to see? |
+| guide.idea.K-ENHANCE | 調整明暗差異或讓邊緣更清楚，就可能看見原本藏在陰影裡的窗戶。 | Changing the difference between light and dark areas or sharpening edges can reveal a window hidden in shadow. |
+| guide.ask.K-FREQFILT | 怎麼減少照片裡的雜點？ | How can you reduce grain in a photo? |
+| guide.idea.K-FREQFILT | 把大範圍的明暗變化和細小變化分開，就能減弱部分雜點。調整太多也會讓邊緣變模糊。 | Separate broad changes in brightness from fine ones and soften some fine variations. Too much softening blurs edges as well. |
+| guide.ask.K-HISTEQ | 暗照片裡藏了什麼？ | What is hiding in a dark photo? |
+| guide.idea.K-HISTEQ | 把擠在一起的亮度值重新分配，讓相近的深色更容易分辨。夜景裡的樹影就可能浮現。 | Spreading out crowded brightness levels can make similar dark shades easier to tell apart. The outline of a tree may come into view. |
+| guide.ask.K-COLOR | 為什麼照片印出來顏色會變？ | Why do photos look different in print? |
+| guide.idea.K-COLOR | 螢幕把不同顏色的光加在一起，印表機則用油墨吸收部分光線。兩者能呈現的顏色範圍不同。 | Screens combine colored light, while printers use inks that absorb light. They can reproduce different ranges of colors. |
+| guide.ask.K-GENAI | 電腦怎麼依照一句話畫圖？ | How can a computer draw from a description? |
+| guide.idea.K-GENAI | 模型從許多例子學到規律，再依照提示產生新的圖像或文字。看起來合理的結果仍可能有錯。 | A model learns patterns from many examples and uses a prompt to create an image or text. A convincing result can still be wrong. |
+| guide.ask.K-UXHEUR | 怎麼看出一個介面好不好用？ | How can you spot a confusing interface? |
+| guide.idea.K-UXHEUR | 試著送出一份表單，看看能否知道進度、發現錯誤並復原操作。這些簡單檢查能找出使用上的困難。 | Try submitting a form and check whether you can follow its progress, spot mistakes and undo an action. |
+| guide.ask.K-DT | 如何設計出真正有用的東西？ | How do you design something people actually need? |
+| guide.idea.K-DT | 先了解使用者遇到的問題，再做出簡單版本讓他們試用，根據回饋反覆改進。 | Understand where people struggle, make a simple version and watch them try it. Use what you learn to improve the next version. |
+| guide.ask.K-ACCEQ | 一家店擁有的東西從哪裡來？ | Where did a shop’s resources come from? |
+| guide.idea.K-ACCEQ | 店裡的現金與設備等資產，總額等於欠別人的錢加上業主的權益。 | What the shop owns, including cash and equipment, equals what it owes plus the owners’ share. |
+| guide.ask.K-DEBCRED | 帳簿為什麼分左右兩邊？ | Why does a ledger have two sides? |
+| guide.idea.K-DEBCRED | 每筆交易記在左邊和右邊的金額合計必須相等。哪一邊代表增加，要看記的是現金、收入還是其他項目。 | Each transaction must put equal totals on the left and right. Which side means an increase depends on what you are tracking. |
+| guide.ask.K-JOURNAL | 一筆買賣要記下什麼？ | What do you write down after a purchase? |
+| guide.idea.K-JOURNAL | 用現金買設備時，同一筆紀錄要寫出設備增加了多少，以及現金減少了多少。 | If a shop pays cash for equipment, one record shows both the equipment gained and the cash spent. |
+| guide.ask.K-ACCRUAL | 還沒收到錢也能算收入嗎？ | Can a shop earn money before it gets paid? |
+| guide.idea.K-ACCRUAL | 提供完服務就可能已經賺得收入，即使客戶下個月才付款。費用也要記在實際發生的期間。 | A completed service can count as revenue even if the customer pays next month. Expenses also belong to the period when they arise. |
+| guide.ask.K-ADJ | 預付一年的租金怎麼算本月費用？ | How much of a year’s prepaid rent belongs to this month? |
+| guide.idea.K-ADJ | 月底把已使用的部分從預付租金轉成費用，讓每個月的帳反映當月實際用掉的部分。 | At month-end, move the portion already used from prepaid rent into rent expense so the books reflect this month’s cost. |
+| guide.ask.K-FS | 一家店賺了錢就一定有現金嗎？ | Does making a profit mean a shop has cash on hand? |
+| guide.idea.K-FS | 不同報表分別顯示賺了多少、擁有和積欠多少，以及現金如何進出。 | Different reports show what it earned, what it owns and owes, and how cash moved in and out. |
+| guide.ask.K-AIS | 訂單怎麼變成報表？ | How does an order become part of a report? |
+| guide.idea.K-AIS | 系統把接單、出貨和收款的紀錄整理成帳目與報表，並在過程中檢查錯誤。 | A system collects orders, deliveries and payments, checks for errors and turns those records into accounts and reports. |
+| guide.ask.K-PYDATA | 怎麼快速整理一大堆收據？ | How do you sort a pile of receipts quickly? |
+| guide.idea.K-PYDATA | 用程式統一日期和金額的格式，依類別加總，再找出特別大的支出。 | A short program can standardize dates and amounts, total spending by category and flag unusually large purchases. |
+| guide.ask.K-DESCSTAT | 怎麼用幾個數字說明全班的通勤時間？ | How would you describe a class’s commute times? |
+| guide.idea.K-DESCSTAT | 先看典型的通勤時間，再看同學之間差多少。搭配圖表就能看出時間集中在哪裡。 | Look at a typical journey and how much trips vary. A chart helps show where most times cluster. |
+| guide.ask.K-HIST | 大部分同學通勤要多久？ | How long do most classmates spend commuting? |
+| guide.idea.K-HIST | 把時間按每十分鐘分成一組，每根長條的高度代表該組的人數。最高的長條就是人數最多的時段。 | Group trips into ten-minute ranges and draw a bar for each count. The tallest bar marks the most common range. |
+| guide.edge.E-0001 | 先看電子能佔據哪些能量範圍，再用費米能階估計哪些位置可能已有電子。 | Energy bands show which energies are available. The Fermi level helps tell which of them electrons are likely to occupy. |
+| guide.edge.E-0002 | 加入少量其他原子會改變電子的數量，費米能階的位置能反映這個變化。 | Adding a few atoms changes the supply of electrons. A shift in the Fermi level helps track that change. |
+| guide.edge.E-0003 | 知道電子需要多少能量才能參與導電，就比較容易理解為什麼加入少量其他原子會影響導電能力。 | Knowing which energies let electrons move helps explain why adding a small amount of another element changes conductivity. |
+| guide.edge.E-0004 | 加入能提供額外電子的原子，是調整矽導電能力的一種方法，做出來的是 n 型材料。 | Adding atoms that supply extra electrons is one way to control conductivity. It produces n-type material. |
+| guide.edge.E-0005 | 加入會接收電子的原子，能留下可移動的空位，形成 p 型材料。 | Adding atoms that accept electrons leaves mobile gaps that carry charge in p-type material. |
+| guide.edge.E-0006 | 在相鄰區域加入不同種類的原子，讓一邊電子多、另一邊空位多，兩邊交界就形成 pn 接面。 | Different added atoms give one region extra electrons and its neighbor extra gaps. Their boundary is a pn junction. |
+| guide.edge.E-0007 | 接面附近可移動的電荷會變少。理解這個現象，就能理解電壓如何在電容的矽表面造成類似區域。 | Near a junction, a region can lose mobile charges. The same idea helps explain what a voltage can do near the silicon surface in a capacitor. |
+| guide.edge.E-0008 | 把表面的能量和費米能階相比，就能判斷改變電壓後，矽表面比較多的是電子還是空位。 | Comparing surface energies with the Fermi level helps tell whether electrons or gaps dominate as the capacitor voltage changes. |
+| guide.edge.E-0009 | 逐漸提高控制端電壓，電容下方的矽表面就會聚集電子。形成明顯導電通道所需的電壓就是關鍵值。 | The capacitor shows how a voltage draws charge to a surface. The point where a conducting layer becomes well established gives the switch its threshold. |
+| guide.edge.E-0010 | 電晶體用類似電容的結構控制表面電荷，藉此開啟或關閉電流通道。 | The transistor uses a capacitor-like structure to rearrange surface charge and control a path for current. |
+| guide.edge.E-0011 | 臨界電壓是描述這種開關的重要數值，告訴我們它在什麼條件下開始明顯導電。 | The threshold is one property of this switch. It tells you the control voltage at which a strong conducting path forms. |
+| guide.edge.E-0012 | 先知道原本的啟動電壓，才能看出下方材料的電壓改變時，啟動點移動了多少。 | The original switch point gives you a reference for measuring how much a change in the body voltage shifts it. |
+| guide.edge.E-0013 | 先找出啟動電壓，才能分辨哪些微小電流是在還沒達到這個值時流過的。 | Knowing the usual turn-on voltage helps you identify the small current that still passes below it. |
+| guide.edge.E-0014 | 知道電晶體如何控制電流後，就能估計控制電壓只變一點時，電流會跟著變多少。 | Once you know how the transistor controls current, you can estimate its response to a small change in voltage. |
+| guide.edge.E-0015 | 把兩種開關配在一起，一個導通時另一個關閉，就能讓輸出的高低與輸入相反。 | Two kinds of transistor work as a pair. When one conducts and the other switches off, the output reverses the input. |
+| guide.edge.E-0016 | 讓氣體在表面反應，是製作極薄塗層的一種方法。 | A chemical reaction between gases at a surface is one way to grow a thin coating. |
+| guide.edge.E-0017 | 把原子從原料移到另一個表面，也能堆成薄膜，例如晶片上的金屬導線。 | Moving atoms from a source onto a surface builds a thin film, such as a metal layer for chip wiring. |
+| guide.edge.E-0018 | 需要精準控制薄膜厚度時，可以讓表面反應一輪一輪地進行，每輪只增加極薄的一層。 | When coating thickness matters, repeating a controlled surface reaction adds a very thin layer each cycle. |
+| guide.edge.E-0019 | 先抽走大部分氣體，能減少原子從原料飛向表面時遇到的碰撞。 | Removing most of the gas reduces collisions as atoms travel from the source to the surface being coated. |
+| guide.edge.E-0020 | 控制腔體壓力有助於調整反應氣體到達表面的情況，影響最後的薄膜品質。 | Controlling pressure helps manage how gases reach the surface, which affects the quality of the coating they form. |
+| guide.edge.E-0021 | 先用光做出保護圖案，再把外露的材料移除。兩步合起來，就把圖案轉移到薄膜上。 | Light defines the protective pattern first. Removing the exposed material then transfers that pattern to the film below. |
+| guide.edge.E-0022 | 先在表面鋪一層材料，再用光標出哪些地方要保留，才能做出細小線路。 | A coating supplies material for a circuit layer. A pattern made with light marks which areas to keep. |
+| guide.edge.E-0023 | 把影像拆成變化快慢不同的波，才方便選擇要減弱的部分，例如造成細小雜點的變化。 | Splitting an image into waves lets you choose which variations to soften, such as fine grain. |
+| guide.edge.E-0024 | 把亮度和顏色分開，就能只調整亮度分布，減少照片變色的機會。 | Separating brightness from color lets you spread out dark tones with less risk of changing the colors. |
+| guide.edge.E-0025 | 整張照片太暗時可拉開明暗差異，雜點太多時則可減弱細小變化。兩種方法處理的是不同問題。 | A dark photo may need more contrast, while a grainy one may need smoothing. These are two different ways to make details clearer. |
+| guide.edge.E-0026 | 一筆交易後，資產仍須等於負債加權益。左右兩邊記錄等額變動，有助於維持這個平衡。 | Assets still have to equal liabilities plus equity after a purchase. Equal debit and credit totals help keep that equation balanced. |
+| guide.edge.E-0027 | 用現金買設備時，借方記設備增加，貸方記現金減少，兩筆合起來就是一則分錄。 | For an equipment purchase, debit equipment and credit cash for the same amount. Together those lines form a journal entry. |
+| guide.edge.E-0028 | 月底更新預付租金時，沿用平常記帳的方式，一邊增加租金費用，另一邊減少預付款。 | A month-end adjustment uses the same entry format as a purchase. Rent expense rises while prepaid rent falls. |
+| guide.edge.E-0029 | 先把本月用掉的租金記成費用，報表才會顯示本月實際的成本與損益。 | Recording this month’s share of rent before preparing reports makes the cost appear in the right month’s profit or loss. |
+| guide.edge.E-0030 | 先判斷費用屬於哪個月，再用調整分錄把它記到那個月，即使早已付款也一樣。 | The accrual rule tells you which month should carry a cost. An adjusting entry puts it there even if you paid earlier. |
+| guide.edge.E-0031 | 系統把交易轉成一筆筆分錄，還能檢查每筆的借貸合計是否相等。 | The system turns transactions into entries and can check whether each entry’s debits and credits balance. |
+| guide.edge.E-0032 | 統計告訴你該看平均值還是分布，Python 則能快速計算或畫圖，例如找出特別大的交易。 | Statistics helps you decide what to measure. Python can calculate averages and draw charts to reveal unusually large transactions. |
+| guide.edge.E-0033 | 請人試用設計時，可以檢查他們能否看見進度、復原操作，找出下一步該改的地方。 | When people try a design, check whether they can see their progress or undo an action. Their experience helps you choose what to improve. |
+| guide.edge.E-0034 | 把同學的通勤時間按區間分組畫成長條，就能看出時間集中在哪裡。這是摘要資料的一種方法。 | Grouping commute times into bars shows where journeys cluster. It is one way to summarize a class’s data. |
+| guide.edge.E-0035 | 把像素按亮度分組，就能看出哪些深色擠在一起，也就知道在哪些地方拉開差異最有幫助。 | Counting pixels by brightness shows where dark shades crowd together and where spreading them apart could reveal detail. |
+| guide.edge.E-0036 | 把相近的深色拉開，是讓照片細節更清楚的一種方法，例如讓夜景中的窗戶浮現。 | Spreading similar dark shades apart is one way to improve visibility, for instance by revealing windows in a night scene. |
+| guide.edge.E-0037 | 減少細小雜點或強調邊緣都能改善影像，關鍵是挑選要保留或減弱的變化。 | Choosing which patterns to keep or weaken can improve an image by smoothing grain or making edges stand out. |
+| guide.course.EE-ELEC1 | 從兩種矽的交界認識電流怎麼流，再看小開關如何控制電路。 | Start where two types of silicon meet, then see how a tiny switch controls current in a circuit. |
+| guide.course.EE-ELEC2 | 看控制電壓改變時，電晶體怎麼反應，以及兩個開關如何把 1 變成 0。 | Explore how a transistor responds to voltage changes and how two switches can flip a 1 to a 0. |
+| guide.course.EE-CIRC | 從電池和燈泡想起，看看電流要沿著什麼路徑，燈才會亮。 | Picture a battery and a lamp. What path must the current follow for the lamp to light? |
+| guide.course.EE-EM | 從磁鐵和帶電物體出發，思考電與磁如何在一段距離外產生作用。 | Think about a magnet pulling on a nearby object. This field explores how electric and magnetic forces act across a distance. |
+| guide.course.EE-ELAB | 調整電壓、量測電流，再用圖表找出電晶體開始明顯導電的位置。 | Change the voltage, measure the current and use a graph to find when a transistor starts conducting strongly. |
+| guide.course.EE-SEMIPROC | 看看光怎麼畫出晶片線路，材料怎麼移除，以及如何檢查線路的寬度。 | Follow a chip pattern from light exposure to material removal, then see how to check the width of the lines. |
+| guide.course.EE-SSE | 從固體中電子可以到達的能量範圍，理解為什麼改變材料成分能改變導電能力。 | Explore which energies electrons can have in a solid and why a small change in composition can change conductivity. |
+| guide.course.EE-SEMIPHYS | 比較在矽裡加入不同原子的效果，了解電流主要靠電子還是空位移動。 | Compare what different added atoms do to silicon and learn when electrons or the gaps they leave carry most of the current. |
+| guide.course.SEMI-BASICEE | 從日常電器認識電壓和電流，先弄清楚電源提供什麼、電路裡流動什麼。 | Use everyday appliances to think about the difference between the voltage a power source provides and the current that flows. |
+| guide.course.SEMI-MSE | 從選材開始思考，為什麼導線和外面的保護層需要不同性質的材料？ | Start with a choice of materials. Why do a wire and its protective coating need different properties? |
+| guide.course.SEMI-ELEC | 認識電晶體如何控制電流，再看輸入只改變一點時，輸出會如何反應。 | See how transistors control current and how a small input change affects the output. |
+| guide.course.SEMI-EMATH | 把複雜訊號拆成不同的波，了解為什麼有些方法能減少雜訊或凸顯照片邊緣。 | Break a signal into waves to see why filtering can reduce noise or bring out edges in a photo. |
+| guide.course.SEMI-TFE | 比較三種在表面加上薄層的方法，看看速度、均勻度和厚度控制如何取捨。 | Compare three ways to apply a film and weigh speed against even coverage and precise thickness. |
+| guide.course.SEMI-PKG | 看看晶片怎麼受到保護，以及交付使用前為何需要檢查功能。 | Explore how chips are protected and why their functions need to be checked before use. |
+| guide.course.SEMI-DEVPHY | 從電子在矽裡的移動，理解晶片上的開關如何啟動，以及關閉時為什麼還有微小電流。 | Follow electrons in silicon to understand how a chip switch turns on and why a little current can pass even when it is off. |
+| guide.course.SEMI-EQUIP | 以真空系統為例，了解幫浦和壓力計怎麼配合，維持製造晶片所需的環境。 | Use a vacuum system to see how pumps and pressure gauges work together to maintain conditions for making chips. |
+| guide.course.SEMI-PROC | 看看如何改變矽的導電能力、加上薄膜，再用光和蝕刻做出線路。 | See how a process changes silicon’s conductivity, adds layers and uses light and material removal to form a pattern. |
+| guide.course.SEMI-VAC | 從壓力變化判斷設備是否可能漏氣，了解這對薄膜製作為什麼重要。 | Read pressure changes to spot a possible leak and see why pressure matters when applying a coating. |
+| guide.course.AIM-ACC1 | 從一筆現金購買開始，學會記下得到什麼、付出什麼，再檢查兩邊是否平衡。 | Start with a cash purchase. Record what came in and what went out, then check that both sides balance. |
+| guide.course.AIM-ACC2 | 以預付租金為例，判斷本月該記多少費用，看看調整後的數字怎麼影響報表。 | Use prepaid rent to work out this month’s expense and see how an adjustment changes financial reports. |
+| guide.course.AIM-IACC1 | 思考收入和費用該記在哪一期，以及這個判斷會怎樣改變讀者看到的財務報表。 | Consider which period should include income and expenses and how that decision affects the reports people read. |
+| guide.course.AIM-STAT1 | 用圖表和平均數整理通勤時間，看看大部分同學花多久、誰的情況特別不同。 | Use charts and averages to compare commute times, see what is typical and spot unusual journeys. |
+| guide.course.AIM-AIS | 追蹤一張訂單如何變成報表上的數字，找出哪些核對步驟能減少錯誤。 | Follow an order into a financial report and identify checks that catch recording mistakes. |
+| guide.course.AIM-AIPY | 用 Python 整理交易明細、加總支出，找出值得再確認的大額交易。 | Use Python to organize transaction records, total spending and flag large amounts worth checking. |
+| guide.course.MDC-COLOR | 比較螢幕的光和印刷的油墨，了解照片為何會有色差，以及如何調亮又保留色相。 | Compare screen light with printing ink to explain color differences and learn how to brighten a photo while preserving its hue. |
+| guide.course.MDC-DIP | 用夜景照片觀察明暗差異，看看怎麼讓細節浮現，又不讓雜點太明顯。 | Use a night photo to see how changes in brightness can reveal hidden details and why grain sometimes becomes more visible too. |
+| guide.course.AIID-GENAI | 看看電腦怎麼從提示產生圖片和文字，以及為什麼看似合理的答案仍需查證。 | Explore how a prompt becomes an image or text and why even a convincing answer needs checking. |
+| guide.course.AIID-UIUX | 從使用者遇到的問題出發，檢查 AI 介面能否說明進度、提示錯誤並讓人復原。 | Start with a user’s difficulty and check whether an AI interface shows progress, explains errors and lets people undo actions. |
+| guide.course.GEC-UNI2 | 從如何適應大學生活想起，整理自己想探索的學習方向。 | Start with a question about university life. What would you like to explore as you settle into your studies? |
+| guide.resource.R01 | 從矽表面的電荷變化，一步步看懂晶片開關需要多少電壓才會啟動。 | Follow changes in charge at the silicon surface to see how to calculate a chip switch’s turn-on voltage. |
+| guide.resource.R02 | 用能量圖比較導體、半導體與絕緣體，找出電子在哪些情況下比較容易移動。 | Read energy diagrams to compare how easily electrons can move in conductors, semiconductors and insulators. |
+| guide.resource.R03 | 這份筆記的主題是推算電晶體開始明顯導電所需的電壓。 | The topic of these notes is how to derive the voltage at which a transistor starts conducting strongly. |
+| guide.resource.R04 | 練習計算改變電壓或絕緣層厚度後，小開關的啟動條件會怎麼變。 | Practice calculating how voltage and insulating layer thickness affect when a switch turns on. |
+| guide.resource.R06 | 比較加入磷或硼後，矽裡能幫忙導電的電子和空位怎麼改變。 | Compare what happens to the electrons and gaps that carry current when phosphorus or boron is added to silicon. |
+| guide.resource.R07 | 用一個算例了解材料成分如何影響電子的能量分布，並檢查常見的單位錯誤。 | Use a worked example to connect material composition to electron energies and check for common unit mistakes. |
+| guide.resource.R09 | 比較三種薄膜製作方式，想想哪種能把深槽內側也覆蓋均勻。 | Compare three coating methods and consider which one can cover the inside of a deep groove evenly. |
+| guide.resource.R10 | 這份筆記的主題是製作薄膜時，如何設定把原子移到表面上的製程條件。 | These notes concern the settings used in sputtering, a process that moves atoms onto a surface to form a coating. |
+| guide.resource.R12 | 看幫浦抽氣時壓力怎麼變，再從壓力回升的形狀判斷漏氣的可能性。 | Read a pressure graph as a pump removes gas, then use the way pressure rises again to check for a possible leak. |
+| guide.resource.R13 | 把量到的電壓和電流畫成圖，找出電晶體的啟動電壓，並和規格書比較。 | Plot measured voltage and current to estimate when a transistor turns on and compare that with its datasheet. |
+| guide.resource.R16 | 這筆書目介紹電晶體電路，例如如何把微弱訊號放大。 | This book record points to transistor circuits, including how an amplifier strengthens a weak signal. |
+| guide.resource.R17 | 這筆書目指向半導體物理，探討材料裡哪些電荷可以移動。 | This book record covers the physics of semiconductors, including what can carry charge through a material. |
+| guide.resource.R18 | 把訊號拆成不同的波，了解為什麼照片的輪廓和大片陰影可以分開處理。 | Split a signal into waves to see why a photo’s fine outlines and broad shadows can be treated separately. |
+| guide.resource.R19 | 練習把訊號拆開，再思考如何去除固定頻率的雜訊或辨認照片邊緣。 | Practice separating waves to isolate a steady source of noise or identify edges in a picture. |
+| guide.resource.R20 | 追蹤晶片圖案從曝光到移除材料的過程，看看線路偏移或殘留是怎麼發生的。 | Follow a chip pattern from light exposure to material removal and see how misalignment or residue can arise. |
+| guide.resource.R21 | 查找晶片、電路和製程的中英文對照詞，方便讀懂不同語言的教材。 | Look up Chinese and English terms for chips, circuits and manufacturing when switching between course materials. |
+| guide.resource.R22 | 用一頁整理開關啟動電壓的來源，看看絕緣層厚度和材料成分如何影響結果。 | This one-page guide breaks down a switch’s turn-on voltage and shows how insulation thickness and composition affect it. |
+| guide.resource.R23 | 跟著一筆現金買設備的交易，了解帳簿左右兩邊為什麼要平衡。 | Follow a cash purchase of equipment to see why the two sides of a journal entry must balance. |
+| guide.resource.R24 | 用繳水電費和向銀行借錢練習記帳，分清楚哪些項目增加或減少。 | Practice recording a utility payment and a bank loan by identifying which balances rise or fall. |
+| guide.resource.R25 | 用預付房租、未付薪資和利息算出本期真正該記的金額。 | Work out how much prepaid rent, unpaid wages and interest belongs in this period’s accounts. |
+| guide.resource.R26 | 分清楚獲利、手上的現金和欠款，看看不同報表各能回答什麼問題。 | Distinguish profit, cash and debts, then see which financial report answers each question. |
+| guide.resource.R27 | 這個連結提供財務會計入門讀物，適合從企業怎麼記帳開始認識報表。 | This link points to an introductory financial accounting book for exploring how business records relate to reports. |
+| guide.resource.R28 | 跟著訂單從出貨走到收款，了解分工和核對紀錄怎麼減少錯誤。 | Trace an order from shipment to payment and see how dividing duties and checking records can catch mistakes. |
+| guide.resource.R29 | 整理交易日期和金額，依類別加總，找出需要人工確認的大額交易。 | Clean transaction dates and amounts, total them by category and find large transactions worth checking by hand. |
+| guide.resource.R30 | 看看螢幕和印刷品的顏色為何不同，再試著理解如何調亮照片而保留色相。 | See why print colors differ from screen colors and how a photo can get brighter while keeping the same hue. |
+| guide.resource.R31 | 用夜景照片分辨太暗、雜點和模糊三種問題，了解何時該調整亮度或銳利度。 | Use a night scene to tell darkness, grain and blur apart and decide when to adjust brightness or sharpness. |
+| guide.resource.R32 | 了解提示如何引導電腦一步步產生圖片，以及為什麼仍要查證生成的內容。 | See how a prompt guides a computer as it builds an image and why generated content still needs checking. |
+| guide.resource.R33 | 用檢查清單試試 AI 介面是否能說明進度、讓人查證來源並復原操作。 | Use this checklist to see whether an AI interface shows progress, lets people check sources and makes actions easy to undo. |
+| guide.resource.R34 | 用全班的通勤時間練習讀圖，看看大多數人的時間落在哪一段，哪些特別長。 | Read a chart of student commute times to see where trips cluster and which ones take unusually long. |
+| guide.resource.R36 | 這個連結介紹為什麼加入少量其他原子就能改變半導體的導電能力。 | This linked section introduces how a small amount of another element changes a semiconductor’s ability to conduct electricity. |
+| guide.resource.R37 | 比較第 8 張投影片的兩張夜景圖，看看調整明暗差異後，窗戶和樹的輪廓如何浮現。 | Compare the two night scenes on slide 8. Notice how changing contrast brings out windows and the outline of a tree. |
+| guide.field.u1 | 機械與自動化：機器如何移動、重複工作？ | Machines and automation. How can a machine repeat a movement reliably? |
+| guide.field.u2 | 消防安全：建築物怎麼降低火災風險？ | Fire safety. How can buildings reduce fire risk? |
+| guide.field.u3 | 電機工程：從電路裡的電流到晶片上的小開關，看看用電裝置如何運作。 | Electrical engineering. Follow current through circuits and explore the tiny switches inside chips. |
+| guide.field.u4 | 半導體：從矽的導電能力到一層層的薄膜，了解晶片如何製作。 | Semiconductors. Explore how silicon carries current and how thin layers form a chip. |
+| guide.field.u5 | 資訊工程：電腦如何依照指令處理資料？ | Computer science. How do computers follow instructions to process data? |
+| guide.field.u6 | 環境與安全：如何降低工作和生活環境中的風險？ | Environmental safety. How can we reduce risks where people live and work? |
+| guide.field.u7 | 企業管理：一家公司怎麼安排人力和資源？ | Business management. How does a company organize people and resources? |
+| guide.field.u8 | 財務金融：怎麼比較投資的風險與回報？ | Finance. How do you weigh an investment’s risks and rewards? |
+| guide.field.u9 | 會計與資訊管理：從一張收據到整月報表，看看怎麼用資料找出異常支出。 | Accounting and information management. Follow a receipt into a monthly report and use data to spot unusual spending. |
+| guide.field.u10 | 國際商業學士班：企業如何在不同市場做生意？ | International business, undergraduate. How do companies operate across markets? |
+| guide.field.u11 | 國際商業碩士班：跨國經營如何影響商業決策？ | International business, master’s. How does operating across borders affect decisions? |
+| guide.field.u12 | 管理研究：如何用研究釐清組織遇到的問題？ | Management research, doctorate. How can research explain problems in organizations? |
+| guide.field.u13 | 資訊管理：如何把分散的資料整理成決策依據？ | Information management. How can scattered records help people make decisions? |
+| guide.field.u14 | 在職管理碩士班：如何從工作經驗看組織管理？ | Management for working professionals. How does workplace experience inform management? |
+| guide.field.u15 | 會計資訊：怎麼把交易紀錄整理成可信的數字？ | Accounting information. How do transaction records become reliable figures? |
+| guide.field.u16 | 教育專業發展：教師怎麼改進教學？ | Professional development in education. How can teachers improve their practice? |
+| guide.field.u17 | 英語：如何用英文理解文章、表達想法？ | English. How do people read and share ideas in English? |
+| guide.field.u18 | 應用日語：如何在生活或工作中用日語溝通？ | Applied Japanese. How do you communicate in Japanese at work or in daily life? |
+| guide.field.u19 | 歐洲文化與旅遊：地方文化如何改變旅遊體驗？ | European culture and travel. How do local traditions shape a visit? |
+| guide.field.u20 | 國際生大一不分系：如何探索不同的學習方向？ | Undeclared first year for international students. What fields could you explore? |
+| guide.field.u21 | 傳播藝術：聲音和畫面如何一起說故事？ | Communication arts. How do sound and images tell a story together? |
+| guide.field.u22 | 設計：如何讓物品更容易使用？ | Design. How can an object be easier to use? |
+| guide.field.u23 | 造形藝術：形狀與材料怎麼傳達感受？ | Visual arts. How do shape and materials express a feeling? |
+| guide.field.u24 | 多媒體數位內容：從夜景照片到印刷品，看看亮度、細節與色彩如何影響畫面。 | Multimedia and digital content. Explore how brightness, detail and color affect a night photo or a print. |
+| guide.field.u25 | 空間設計：空間配置怎麼影響人走動和停留？ | Spatial design. How does a layout affect where people move or stop? |
+| guide.field.u26 | 設計與藝術碩士班：如何深入探討創作與設計問題？ | Graduate design and arts. What questions can guide creative work? |
+| guide.field.u27 | 建築：建築物如何回應使用者和周圍環境？ | Architecture. How do buildings respond to people and their surroundings? |
+| guide.field.u28 | AI 創新設計：從電腦生成草圖到介面試用，思考人如何判斷和修正結果。 | AI and design. From generated sketches to interface tests, consider how people judge and correct results. |
+| guide.field.u29 | 生物醫學：身體的運作與健康有什麼關係？ | Biomedical science. How does the way the body works affect health? |
+| guide.field.u30 | 藥用植物與食品保健：如何了解植物、食物與健康之間的關係？ | Medicinal plants and food. How do we study their relationship to health? |
+| guide.field.u31 | 餐旅管理：餐廳和旅館怎麼安排服務？ | Hospitality. How do restaurants and hotels organize service? |
+| guide.field.u32 | 觀光休閒：人們如何規劃旅行和休閒活動？ | Tourism and recreation. How do people plan trips and leisure activities? |
+| guide.field.u33 | 烘焙與飲料：材料比例如何影響口感？ | Baking and beverages. How do ingredient ratios affect texture? |
+| guide.field.u34 | 護理：如何觀察並回應病人的照護需求？ | Nursing. How do nurses recognize and respond to patients’ needs? |
+| guide.field.u35 | 學士後護理：已有學位的人如何轉向護理專業？ | Nursing after a first degree. How can graduates move into nursing? |
+| guide.field.u36 | 醫學工程：工程設計如何協助醫療照護？ | Biomedical engineering. How can device design help patient care? |
+| guide.field.u37 | 職能治療：怎麼協助人重新完成日常活動？ | Occupational therapy. How can people regain skills for everyday tasks? |
+| guide.field.u38 | 運動與健康管理：怎麼把運動安排進日常生活？ | Exercise and health. How can physical activity fit into a daily routine? |
+| guide.field.u39 | 視光：眼睛如何看清遠近不同的物體？ | Vision care. How do eyes focus on objects at different distances? |
+| guide.field.u40 | 師資培育：成為教師要做哪些準備？ | Teacher preparation. What does it take to start teaching? |
+| guide.field.u41 | 國際語言：如何用不同語言與人溝通？ | International languages. How can people communicate across languages? |
+| guide.field.u42 | 通識教育：跨出主修領域，從不同角度看大學生活。 | General education. Explore university life from perspectives outside your major. |
+| guide.field.u43 | 華語學習：怎麼用華語處理日常大小事？ | Learning Mandarin. How do you use Mandarin in everyday situations? |
+| guide.field.u44 | 體育：如何透過運動鍛鍊身體？ | Physical education. How does sport help build fitness? |
+| guide.field.u45 | 校園安全：遇到校園安全問題時該注意什麼？ | Campus safety. What matters when a safety concern arises on campus? |

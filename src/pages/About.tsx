@@ -12,6 +12,7 @@ export default function About() {
       <h1 className="display-l" style={{ margin: 0 }}>{t('about.title')}</h1>
       <p className="body-l" style={{ margin: '16px 0' }}>{t('about.lead')}</p>
       <div className="nv-banner" style={{ marginBottom: 28 }}><Icon name="FlaskConical" />{t('about.amber')}</div>
+      <p className="nv-guide body">{t('guide.usage')}</p>
       <h2 className="title-l">{t('about.table')}</h2>
       <div className="nv-panel" style={{ overflowX: 'auto' }}><table className="nv-table" style={{ width: '100%' }}>
         <thead><tr><th>{t('about.col.feature')}</th><th>{t('about.col.status')}</th><th>{t('about.col.how')}</th></tr></thead>

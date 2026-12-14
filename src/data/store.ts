@@ -12,7 +12,7 @@ export interface DataState {
   resources: Record<string, Resource>; resourceList: Resource[];
   pv: Record<string, Float32Array> | null; // passage vectors (null if missing or made with another model)
   courseConcepts: { course_id: string; concept_id: string }[];
-  conceptEdges: { from: string; to: string; type: string; provenance: string; status: string }[];
+  conceptEdges: { id: string; from: string; to: string; type: string; provenance: string; status: string }[];
   courseRelations: { from: string; to: string; type: string; provenance: string; basis: string }[];
   unitsOverview: { source: string; checked: string; colleges: { college_id: string | null; units: string[] }[] } | null;
   unitSources: Record<string, any>;

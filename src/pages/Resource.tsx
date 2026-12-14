@@ -1,3 +1,5 @@
+import { ReadingGuide } from '../components/common/Guides';
+import { ResourceTitle, TranslationToggle, TranslationBadge } from '../components/common/Translation';
 // Resource viewer (UI_SPEC.md §5): the exact slide or page, the query's matches, citation, rights and provenance.
 // Permissions come from the same rule as search (engine.allowedFor): a reader without access sees the record only.
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -14,7 +16,8 @@ import { Prose } from '../components/viewer/Prose';
 import { matchWords, matchingUnits, hitsIn } from '../search/present.mjs';
 import { contains } from '../search/core.mjs';
 import type { Resource as Res } from '../search/core.mjs';
-import { citation as buildCitation, shortTitle } from '../search/cite';
+import { reading } from '../translations/reading';
+import { citation as buildCitation } from '../search/cite';
 
 
 export default function ResourcePage() {
@@ -24,6 +27,7 @@ export default function ResourcePage() {
   const q = params.get('q') || '';
   const p = Number(params.get('p') || 1);
   const ui = useSettings((s) => s.ui); const persona = useSettings((s) => s.persona);
+  const enabled = useSettings((s) => s.translateContent);
   const d = useData();
   const save = useCollections((s) => s.save); const colls = useCollections((s) => s.collections);
   const [find, setFind] = useState('');
@@ -80,6 +84,13 @@ export default function ResourcePage() {
   if (!r) return <main id="main" className="nv-container" style={{ padding: 32 }}><div className="nv-empty"><p className="nv-empty__title">{t('viewer.notFound')}</p><Link className="nv-btn nv-btn--secondary" to="/search">{t('state.weak.browse')}</Link></div></main>;
 
   const m = r.meta;
+  const item = reading(m, ui, allowed && enabled);
+  const display = (u: Res['units'][number]) => {
+    const copy = item.passage(u);
+    return { ...u, title: copy?.title || u.title, text: copy?.text || u.text };
+  };
+  const page = cur && display(cur);
+  const translated = cur && item.passage(cur);
   const course = engine.meta.courseById[m.course_id];
   const unit = course ? engine.meta.unitById[course.unit_id] : m.unit_scope ? engine.meta.unitById[m.unit_scope] : null;
   const college = unit?.college_id ? engine.meta.collegeById[unit.college_id] : null;
@@ -87,8 +98,8 @@ export default function ResourcePage() {
   const person = (m.author_display || m.instructor_display || '').split(' / ')[ui === 'zh' ? 0 : 1] || (m.author_display || m.instructor_display || '');
   const isSlide = units[0]?.unit === 'slide';
   const total = units.length;
-  const hl = [...(cur && mw ? hitsIn(`${cur.title} ${cur.text} ${cur.captions.join(' ')}`, mw) : []), ...(find.trim() ? [find.trim()] : [])];
-  const findHits = find.trim() ? units.filter((u) => contains(`${u.title}\n${u.text}`, find.trim())).map((u) => u.number) : [];
+  const hl = [...(page && mw ? hitsIn(`${page.title} ${page.text} ${page.captions.join(' ')}`, mw) : []), ...(find.trim() ? [find.trim()] : [])];
+  const findHits = find.trim() ? units.map(display).filter((u) => contains(`${u.title}\n${u.text}`, find.trim())).map((u) => u.number) : [];
   const refText = (n: number) => t(isSlide ? 'viewer.cite.ref.slide' : 'viewer.cite.ref.page', { n });
   const citation = buildCitation(t, ui, m, course, isSlide ? 'slide' : 'page', p);
   const copy = async (text: string) => { try { await navigator.clipboard.writeText(text); toast(t('viewer.cite.copied')); } catch { /* refused */ } };
@@ -98,7 +109,9 @@ export default function ResourcePage() {
   const sourceIdx = unit?.id === 'U-MDC' ? 1 : 0;
   const bannerSource = t('viewer.banner.source').split(/／| \/ /)[sourceIdx];
   const figs = (r as Res & { figures?: Record<string, { src: string; alt: string }[]> }).figures?.[String(p)] || [];
-  const caption = cur?.captions.find((c) => figs.length && c) ;
+  const caption = cur?.captions.find((c) => figs.length && c);
+  const pageLang = translated?.text ? item.targetLang : item.lang;
+  const figureText = (text: string) => text.split('｜')[pageLang === 'en' ? 1 : 0] || text;
 
   return (
     <main id="main" className="flex-1 nv-viewer">
@@ -120,11 +133,12 @@ export default function ResourcePage() {
         </nav>
         <div className="flex flex-wrap items-end justify-between gap-4" style={{ margin: '6px 0 18px' }}>
           <div style={{ minWidth: 0 }}>
-            <h1 className="display-l" style={{ margin: 0 }} lang={m.lang === 'en' ? 'en' : 'zh-Hant'}>{shortTitle(m.title_zh || m.title_en || m.id)}</h1>
+            <h1 className="display-l" style={{ margin: 0 }}><ResourceTitle meta={m} short /></h1>
             <div className="nv-meta" style={{ marginTop: 8 }}>
               {allowed && !record && <span className="nv-meta__item"><Icon name={TYPE_ICON[m.type] || 'FileText'} />{t(isSlide ? 'viewer.count.slide' : 'viewer.count.page', { n: total })}</span>}
               {m.semester && <span className="nv-meta__item"><Icon name="Calendar" />{m.semester}</span>}
               <span className="nv-meta__item"><Icon name="Languages" />{t(m.lang === 'en' ? 'lang.content.en' : m.lang === 'mixed' ? 'lang.content.mixed' : 'lang.content.zh')}</span>
+              {allowed && m.access === 'public' && <TranslationToggle />}
               <ProvenanceBadge value={m.provenance} /><LicenseBadge id={m.license_id} /><AccessBadge value={m.access} />
             </div>
           </div>
@@ -134,6 +148,7 @@ export default function ResourcePage() {
           </div>}
         </div>
 
+        {allowed && <ReadingGuide meta={m} />}
         <div className="nv-viewer__grid">
           {!allowed ? (
             <div className="nv-viewer__stage"><div className="nv-banner nv-banner--restricted" role="note"><Icon name="Lock" />
@@ -143,7 +158,8 @@ export default function ResourcePage() {
             <div className="nv-viewer__stage"><section className="nv-panel" style={{ padding: 24 }}>
               <p className="title-m" style={{ margin: 0 }}>{t('viewer.linkOnly.title')}</p>
               <p className="body" style={{ margin: '8px 0' }}>{t('viewer.linkOnly.body')}</p>
-              <p className="body" lang="en" style={{ margin: '8px 0', color: 'var(--text-secondary)' }}>{m.description}</p>
+              {item.description && <TranslationBadge />}
+              <p className="body" lang={item.description ? item.targetLang : 'en'} style={{ margin: '8px 0', color: 'var(--text-secondary)' }}>{item.description || m.description}</p>
               {m.record_note && <p className="body-s" lang="en" style={{ margin: 0, color: 'var(--text-tertiary)' }}>{m.record_note}</p>}
               {m.url && <a className="nv-btn nv-btn--secondary" style={{ marginTop: 12 }} href={m.url} target="_blank" rel="noreferrer">{t('viewer.linkOnly.open', { publisher: m.publisher || '' })}</a>}
             </section></div>
@@ -153,21 +169,22 @@ export default function ResourcePage() {
               <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>{units.map((u) => (
                 <li key={u.number}><button ref={u.number === p ? activeEntry : undefined} type="button" onClick={() => go(u.number)} aria-current={u.number === p ? 'true' : undefined}
                   className="nv-viewer__entry flex w-full items-start gap-2 text-left body-s">
-                  <span className="nv-viewer__number">{u.number}</span><span style={{ flex: 1 }}>{u.title || refText(u.number)}</span>
+                  <span className="nv-viewer__number">{u.number}</span><span style={{ flex: 1 }}>{display(u).title || refText(u.number)}</span>
                   {matches.includes(u.number) && <span aria-label={t('a11y.highlight')} style={{ width: 8, height: 8, marginTop: 6, borderRadius: 4, background: 'var(--highlight-300)', boxShadow: '0 0 0 2px var(--highlight-100)' }} />}
                 </button></li>))}</ol>
             </nav>
             <div className="nv-viewer__stage" ref={stage}>
-              {!cur ? <div className="nv-empty"><p className="nv-empty__title">{t('viewer.missingPage', { n: p, total })}</p><button type="button" className="nv-btn nv-btn--secondary" onClick={() => go(units[0].number)}>{t('viewer.toPage1')}</button></div> : (
+              {!cur || !page ? <div className="nv-empty"><p className="nv-empty__title">{t('viewer.missingPage', { n: p, total })}</p><button type="button" className="nv-btn nv-btn--secondary" onClick={() => go(units[0].number)}>{t('viewer.toPage1')}</button></div> : (
                 <>
                   <div className="nv-viewer__progress" aria-hidden><span style={{ width: `${100 * (units.indexOf(cur) + 1) / total}%` }} /></div>
-                  <article key={cur.number} data-zoomed={zoom > 100 || undefined} className={isSlide ? 'nv-slide' : 'nv-panel'} style={{ zoom: zoom / 100, background: 'var(--bg-surface)', ...(isSlide && figs.length ? { display: 'flex', flexDirection: 'column' } : {}) }} lang={m.lang === 'en' ? 'en' : 'zh-Hant'} aria-label={t('a11y.slideCanvas', { n: p, title: cur.title })}>
-                    {cur.title && <h2 className={isSlide ? 'nv-slide__title' : 'title-l'} style={{ marginTop: 0 }}>{cur.title}</h2>}
-                    <div className={isSlide ? 'nv-slide__body' : 'body-l'} style={figs.length ? { fontSize: 14, lineHeight: '22px' } : undefined}><Prose text={cur.text} highlight={hl} /></div>
-                    {figs.length > 0 && <div style={{ flex: '1 1 auto', minHeight: 0, display: 'flex', justifyContent: 'center', marginTop: 8 }}>{figs.map((f) => <img key={f.src} src={`${import.meta.env.BASE_URL}${f.src}`} alt={f.alt} style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', height: isSlide ? '100%' : 'auto', objectFit: 'contain' }} />)}</div>}
+                  {item.active && <TranslationBadge original={!translated} />}
+                  <article key={cur.number} data-zoomed={zoom > 100 || undefined} className={isSlide ? 'nv-slide' : 'nv-panel'} style={{ zoom: zoom / 100, background: 'var(--bg-surface)', ...(isSlide && figs.length ? { display: 'flex', flexDirection: 'column' } : {}) }} lang={pageLang} aria-label={t('a11y.slideCanvas', { n: p, title: page.title })}>
+                    {page.title && <h2 lang={translated ? item.targetLang : item.lang} className={isSlide ? 'nv-slide__title' : 'title-l'} style={{ marginTop: 0 }}>{page.title}</h2>}
+                    <div className={isSlide ? 'nv-slide__body' : 'body-l'} style={figs.length ? { fontSize: 14, lineHeight: '22px' } : undefined}><Prose text={page.text} highlight={hl} /></div>
+                    {figs.length > 0 && <div style={{ flex: '1 1 auto', minHeight: 0, display: 'flex', justifyContent: 'center', marginTop: 8 }}>{figs.map((f) => <img key={f.src} src={`${import.meta.env.BASE_URL}${f.src}`} alt={figureText(f.alt)} style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', height: isSlide ? '100%' : 'auto', objectFit: 'contain' }} />)}</div>}
                     {isSlide && <div className="nv-slide__foot"><span>{nm(course)}</span><span>{t('viewer.slideOf', { n: p, total })}</span></div>}
                   </article>
-                  {figs.length > 0 && caption && <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-secondary)' }}>{t('viewer.figureCaption', { caption: caption.split('｜')[ui === 'zh' ? 0 : 1] || caption })}</p>}
+                  {figs.length > 0 && caption && <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-secondary)' }}>{t('viewer.figureCaption', { caption: figureText(caption) })}</p>}
                   <div className="nv-viewer__controls flex flex-wrap items-center gap-3">
                     <button type="button" className="nv-btn nv-btn--secondary nv-btn--icon nv-btn--sm" aria-label={t('nav.back')} disabled={units[0].number === p} onClick={() => go(units[units.findIndex((u) => u.number === p) - 1].number)}><Icon name="ChevronLeft" /></button>
                     <span className="body-s">{t('viewer.slideOf', { n: p, total })}</span>
@@ -223,7 +240,7 @@ export default function ResourcePage() {
               <Tabs.Content value="related" style={{ padding: '8px 10px' }}>
                 {related.length === 0 ? <p className="body-s" style={{ padding: 8 }}>{t('viewer.related.none')}</p> : related.map(({ x, shared }) => (
                   <Link key={x.meta.id} to={`/r/${x.meta.id}`} className="flex flex-col" style={{ padding: '10px 8px', borderBottom: '1px solid var(--border-hairline)' }}>
-                    <b className="body-s" lang="zh-Hant">{x.meta.title_zh}</b>
+                    <b className="body-s"><ResourceTitle meta={x.meta} /></b>
                     <span className="body-s" style={{ color: 'var(--text-tertiary)' }}>{t('viewer.related.shared', { concepts: shared.map((k: string) => (ui === 'zh' ? K[k]?.label_zh : K[k]?.label_en)).join(ui === 'zh' ? '、' : ', ') })}</span></Link>))}
               </Tabs.Content>
             </Tabs.Root>

@@ -1,3 +1,4 @@
+import { TranslationToggle } from '../components/common/Translation';
 // Settings (UI_SPEC.md §13): language, persona, semantic search status, AI explanations (off), data, accessibility.
 import * as Switch from '@radix-ui/react-switch';
 import { useState, type ReactNode } from 'react';
@@ -34,6 +35,7 @@ export default function Settings() {
           <Row label={t('set.lang.ui')} hint={t('set.lang.uiHint')}><span className="nv-seg" role="group" aria-label={t('lang.label')}>
             <button type="button" className={`nv-seg__opt${s.ui === 'zh' ? ' is-active' : ''}`} aria-pressed={s.ui === 'zh'} onClick={() => s.setUi('zh')}>中文</button>
             <button type="button" className={`nv-seg__opt${s.ui === 'en' ? ' is-active' : ''}`} aria-pressed={s.ui === 'en'} onClick={() => s.setUi('en')}>English</button></span></Row>
+          <Row label={t('translation.label')} hint={t('translation.hint')}><TranslationToggle compact /></Row>
           <Row label={t('set.lang.results')} hint={t('set.lang.resultsHint')}><span className="nv-seg" role="group" aria-label={t('set.lang.results')}>
             {([['', 'set.lang.any'], ['zh-Hant', 'lang.content.zh'], ['en', 'lang.content.en']] as const).map(([v, k]) => <button key={v} type="button" className={`nv-seg__opt${s.resultLang === v ? ' is-active' : ''}`} aria-pressed={s.resultLang === v} onClick={() => s.setResultLang(v)}>{t(k)}</button>)}</span></Row>
         </section>

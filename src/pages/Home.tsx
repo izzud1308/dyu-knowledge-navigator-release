@@ -1,3 +1,5 @@
+import { ConnectionList, samePair } from '../components/common/Guides';
+import { ResourceTitle } from '../components/common/Translation';
 // Home (UI_SPEC.md §3): one search box, the three pillars (search, atlas, repository) and an honest demo note.
 import { useState, type ReactNode } from 'react';
 import { useConnections } from '../components/common/useConnections';
@@ -91,7 +93,7 @@ export default function Home() {
         <div>
           <h2 className="title-l"><Icon name="BookOpen" size={20} />{t('home.recent')}</h2>
           {recent.length === 0 ? <p className="body-s">{t('home.recent.empty')}</p> : recent.map(({ meta }) => (
-            <Link key={meta.id} to={`/r/${meta.id}`} className="nv-home__row" data-resource-type={meta.type}><span className="flex items-start gap-2"><Icon name={TYPE_ICON[meta.type] || 'FileText'} /><span className="title-s" lang="zh-Hant">{meta.title_zh}</span></span>
+            <Link key={meta.id} to={`/r/${meta.id}`} className="nv-home__row" data-resource-type={meta.type}><span className="flex items-start gap-2"><Icon name={TYPE_ICON[meta.type] || 'FileText'} /><span className="title-s"><ResourceTitle meta={meta} /></span></span>
               <span className="flex flex-wrap items-center gap-2 body-s" style={{ color: 'var(--text-secondary)' }}>{nm(engine?.meta.courseById[meta.course_id])} · {meta.semester} <ProvenanceBadge value={meta.provenance} /></span></Link>))}
           <Link className="nv-link body-s" to="/search">{t('home.browseAll')}</Link>
         </div>
@@ -111,6 +113,7 @@ export default function Home() {
 function AtlasPreview({ concepts, ui }: { concepts: Record<string, { label_zh: string; label_en: string; domain: string }>; ui: string }) {
   const t = useT();
   const { connects, nodeProps } = useConnections(EDGES);
+  const edges = useData(d => d.conceptEdges).filter(e => e.status === 'accepted' && EDGES.some(pair => samePair(pair, e)));
   return (
     <section className="nv-home__atlas" aria-labelledby="atlas-h">
       <div className="nv-home__atlas-head">
@@ -152,6 +155,10 @@ function AtlasPreview({ concepts, ui }: { concepts: Record<string, { label_zh: s
         <span className="nv-legend__item"><span className="nv-legend__line" />{t('legend.curated')}</span>
         <span className="nv-legend__item"><span className="nv-legend__line nv-legend__line--dotted" />{t('legend.related')}</span>
       </div>
+      <details className="nv-guide-details">
+        <summary className="body-s">{t('guide.why')}</summary>
+        <ConnectionList edges={edges} />
+      </details>
     </section>
   );
 }
