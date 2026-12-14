@@ -76,6 +76,11 @@ Status: Phase 4 · Date: 2026-12-11
 | Key | zh-TW | en |
 | --- | --- | --- |
 | app.name | 大葉知識導航 | DYU Knowledge Navigator |
+| brand.seal | 知 | 知 |
+| brand.zh | 大葉知識導航 | 大葉知識導航 |
+| brand.en | DYU Knowledge Navigator | DYU Knowledge Navigator |
+| lang.zhShort | 中 | 中 |
+| lang.enShort | EN | EN |
 | app.tagline | 跨課程、跨學期、跨系所，找到大葉的知識。 | Find DYU knowledge across courses, semesters and departments. |
 | nav.search | 搜尋 | Search |
 | nav.explore | 探索 | Explore |
@@ -84,6 +89,7 @@ Status: Phase 4 · Date: 2026-12-11
 | nav.review | 審核 | Review |
 | nav.coverage | 課程覆蓋 | Coverage |
 | nav.label | 主要導覽 | Main navigation |
+| nav.breadcrumbs | 麵包屑導覽 | Breadcrumbs |
 | tab.search / explore / contribute / me | 搜尋／探索／分享／我的 | Search / Explore / Share / Mine |
 | quick.label | 搜尋概念或課程 | Search concepts or courses |
 | quick.kbd | / | / |
@@ -287,6 +293,11 @@ Badge labels are the short forms of the DATA_SCHEMA.md display labels (which sta
 | viewer.save / cite / more | 儲存到收藏／引用／更多 | Save to collection / Cite / More |
 | viewer.slideOf | {n} / {total} | {n} / {total} |
 | viewer.zoom | 縮放 | Zoom |
+| viewer.zoomIn | 放大 | Zoom in |
+| viewer.zoomOut | 縮小 | Zoom out |
+| viewer.zoomPct | {n}% | {n}% |
+| viewer.plus | + | + |
+| viewer.minus | − | − |
 | viewer.findInDoc | 在這份文件中搜尋 | Search in this document |
 | viewer.fullscreen | 全螢幕 | Full screen |
 | viewer.cite.title | 引用這張投影片 | Cite this slide |

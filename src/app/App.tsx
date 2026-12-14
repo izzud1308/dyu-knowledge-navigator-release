@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { HashRouter, Route, Routes, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { TopBar, TabBar } from '../components/common/TopBar';
 import { useSettings } from '../store/settings';
@@ -25,19 +25,25 @@ function Layout() {
   const loc = useLocation();
   useEffect(() => { document.documentElement.lang = ui === 'zh' ? 'zh-Hant-TW' : 'en'; }, [ui]);
   useEffect(() => { const u = params.get('ui'); if (u === 'en' || u === 'zh') setUi(u); }, [params, setUi]);
-  useEffect(() => { document.documentElement.dataset.motion = reduce ? 'reduce' : ''; }, [reduce]);
+  useLayoutEffect(() => { document.documentElement.dataset.motion = reduce ? 'reduce' : ''; }, [reduce]);
   const large = useSettings((s) => s.largeText);
   useEffect(() => { document.documentElement.style.zoom = large ? '1.125' : ''; }, [large]);
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   // P0-01: "/" or Ctrl/⌘ K reaches the search field from any page
   const nav = useNavigate();
+  const focusSearch = useRef(false);
+  useLayoutEffect(() => {
+    if (!focusSearch.current) return;
+    focusSearch.current = false;
+    if (loc.pathname === '/search') document.getElementById('q')?.focus();
+  }, [loc.pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target as HTMLElement)?.isContentEditable;
       if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey)) {
         if (loc.pathname === '/search') { if (e.key === 'k') { e.preventDefault(); document.getElementById('q')?.focus(); } return; }
-        e.preventDefault(); nav('/search'); setTimeout(() => document.getElementById('q')?.focus(), 50);
+        e.preventDefault(); focusSearch.current = true; nav('/search');
       }
     };
     addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey);

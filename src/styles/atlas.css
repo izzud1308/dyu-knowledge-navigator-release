@@ -1,0 +1,119 @@
+/* Domain colors follow the existing concept record in both diagrams and the compact lists. */
+.nv :is(.nv-node,.nv-qchip)[data-domain] {
+  --nv-accent: var(--umber-700);
+  --nv-tint: var(--ivory-100);
+  border-color: color-mix(in srgb, var(--nv-accent) 28%, var(--bg-surface));
+  background: var(--nv-tint);
+  color: var(--nv-accent);
+}
+.nv :is(.nv-node,.nv-qchip):is([data-domain="accounting"],[data-domain="data"]) {
+  --nv-accent: var(--muted-blue-700);
+  --nv-tint: var(--muted-blue-50);
+}
+.nv :is(.nv-node,.nv-qchip):is([data-domain="design"],[data-domain="image_processing"],[data-domain="ai"]) {
+  --nv-accent: var(--lavender-700);
+  --nv-tint: var(--lavender-50);
+}
+.nv :is(.nv-node,.nv-qchip):is([data-domain="mathematics"],[data-domain="semiconductor_devices"],[data-domain="thin_film_process"]) {
+  --nv-accent: var(--sage-700);
+  --nv-tint: var(--sage-50);
+}
+.nv .nv-qchip[data-domain]:is(:hover,:focus-visible) {
+  background: var(--bg-surface); color: var(--action-hover); border-color: var(--brand);
+}
+
+.nv-preview, .nv-graph {
+  background: radial-gradient(circle, var(--nv-line) .85px, transparent 1px) center/16px 16px;
+}
+.nv .nv-node {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1), 0 5px 12px color-mix(in srgb, var(--nv-accent) 8%, transparent);
+}
+.nv-node__zh, .nv-node__en { display: block; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
+.nv-node__zh, .nv-preview .nv-node svg { color: inherit; }
+.nv-node__en { margin-top: 2px; color: var(--text-secondary); }
+/* The current node stays anchored while the user traces another node's links. */
+:is(.nv-preview,.nv-graph):has([data-linked]) .nv-node:not(.is-current,[data-neighbor],:hover,:focus) {
+  color: var(--text-secondary); background: var(--bg-surface); border-color: var(--border-strong); box-shadow: none;
+}
+.nv .nv-node[data-neighbor] {
+  border-color: var(--action); box-shadow: 0 0 0 1px var(--action), var(--shadow-1);
+}
+.nv .nv-node:is(:hover,:focus-visible) {
+  border-color: var(--action-hover); box-shadow: var(--shadow-2); background: var(--bg-surface);
+}
+.nv .nv-node.is-current {
+  background: linear-gradient(130deg, var(--jade-700), var(--jade-900)); border: 1px solid var(--jade-800);
+  box-shadow: 0 0 0 4px var(--jade-100), var(--shadow-2);
+}
+.nv-node.is-current :is(.nv-node__zh,.nv-node__en,svg) { color: var(--text-on-action); }
+.nv .nv-node.is-current:is(:hover,:focus-visible,[data-neighbor]) { box-shadow: 0 0 0 4px var(--jade-200), var(--shadow-3); }
+
+/* The shaft, marker and caption share one color. Keep labels and line patterns. */
+:is(.nv-preview,.nv-graph) [data-kind="prereq"] { color: var(--action); }
+:is(.nv-preview,.nv-graph) [data-kind="part"] { color: var(--muted-blue-700); }
+:is(.nv-preview,.nv-graph) [data-kind="related"] { color: var(--lavender-700); }
+:is(.nv-preview,.nv-graph) .nv-edge { stroke: currentColor; vector-effect: non-scaling-stroke; }
+.nv-edge--related { stroke-dasharray: 2 5; stroke-linecap: round; }
+:is(.nv-preview,.nv-graph) [data-linked] .nv-edge { stroke-width: 2.75; }
+:is(.nv-home__atlas,.nv-atlas__map) .nv-legend__line { border-color: var(--action); }
+:is(.nv-home__atlas,.nv-atlas__map) .nv-legend__line--dotted { border-color: var(--lavender-700); }
+
+@keyframes nv-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .nv-node { animation: nv-rise 440ms var(--nv-ease) backwards; }
+  .nv-node:nth-last-child(odd) { animation-delay: 90ms; }
+  .nv-node.is-current { animation-delay: 180ms; }
+  .nv-preview .nv-node:is(:hover,:focus-visible) { translate: 0 -2px; }
+  .nv-edge { transition: stroke var(--nv-quick), stroke-width var(--nv-quick); }
+  :is(.nv-preview,.nv-graph) .nv-edge:not(.nv-edge--related) { stroke-dasharray: 1; animation: nv-ink 680ms var(--nv-ease) 100ms backwards; }
+  .nv-preview__link i, .nv-edge--related { animation: nv-pop 280ms ease-out 380ms backwards; }
+}
+
+.nv-atlas { padding-block: var(--space-6) 56px; }
+.nv-atlas h1, .nv-atlas h2 { color: var(--jade-950); }
+.nv-atlas h2 { display: flex; align-items: center; gap: var(--space-2); }
+.nv-atlas h2 .nv-icon { color: var(--action); }
+.nv-atlas__body { display: grid; grid-template-columns: minmax(0, 1fr) 28%; gap: var(--space-6); }
+.nv-atlas .nv-panel { box-shadow: var(--shadow-1); border-color: var(--nv-line); }
+.nv-atlas__map, .nv-atlas__path { padding: var(--space-5); }
+.nv-atlas__path { background: color-mix(in srgb, var(--sage-50) 58%, var(--bg-surface)); }
+.nv-atlas__path h2 .nv-icon { color: var(--sage-700); }
+.nv-atlas__map > p, .nv-atlas__path > p { margin-block: var(--space-2); }
+.nv-atlas__map .nv-legend { border-top: 1px solid var(--border-hairline); padding-top: var(--space-3); }
+.nv-graph { position: relative; margin-inline: auto; }
+.nv-graph .nv-node { position: absolute; text-align: center; padding: 3px 5px; }
+.nv-graph .nv-node__zh { font-size: 13px; line-height: 16px; }
+.nv-graph .nv-node__en { white-space: nowrap; }
+/* Allow three lines for long English concept names without moving an endpoint. */
+.nv-graph .nv-node[data-long] { padding: 0 4px; }
+.nv-graph .nv-node[data-long] .nv-node__zh { font-size: 12px; line-height: 14px; }
+.nv-atlas__path li { position: relative; }
+.nv-atlas__path .nv-step__num { flex: none; z-index: 1; color: var(--sage-700); border-color: var(--sage-700); }
+.nv-atlas__path [aria-current] { color: var(--text-on-action); background: var(--action); border-color: var(--action); }
+.nv-atlas__path li:not(:last-child)::before {
+  content: ""; position: absolute; top: 20px; bottom: -8px; left: 12px; border-left: 1px solid var(--sage-700);
+}
+.nv-atlas__path li:last-child a { font-weight: 600; }
+.nv-atlas__resource { padding: 12px 14px; }
+.nv-atlas__resource + .nv-atlas__resource { border-top: 1px solid var(--border-hairline); }
+.nv-atlas__resource > a:first-of-type:is(:hover,:focus-visible) { color: var(--action); text-decoration: underline; }
+/* The narrowest graph slots occur on tablets and just above the split layout breakpoint.
+   Keep the English college line legible when the system UI face is wider than Plex. */
+@media (max-width: 1159.98px) {
+  .nv-graph:lang(en) :is(.nv-node__zh, .nv-node__en) { font-family: var(--font-graph-en); }
+  .nv-graph:lang(en) .nv-node__en { letter-spacing: -.025em; }
+}
+@media (max-width: 1099.98px) {
+  .nv-atlas__body { grid-template-columns: minmax(0,1fr); }
+  .nv-atlas__body .nv-split__side { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767.98px) {
+  .nv-atlas__body .nv-split__side { grid-template-columns: minmax(0,1fr); }
+  .nv-atlas__map, .nv-atlas__path { padding: var(--space-4); }
+  .nv-concept-lists > div { padding-left: 12px; border-left: 2px solid var(--jade-300); }
+  .nv-concept-lists .nv-qchip { min-height: 36px; height: auto; white-space: normal; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nv-atlas__path, .nv-concept-lists > div { animation: nv-rise 420ms var(--nv-ease); }
+}

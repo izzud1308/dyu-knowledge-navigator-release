@@ -1,7 +1,7 @@
 # PROJECT_STATE: DYU Knowledge Navigator 大葉知識導航
 
 **Read this first.** It is the entry point and source of truth for the project, for people and for Claude Code.
-Last updated 2026-12-12 · Checkpoints A–D complete · E documentation verified · F release candidate
+Last updated 2026-12-14 · Checkpoints A–D complete · E documentation verified · F release candidate
 
 ---
 
@@ -203,6 +203,9 @@ Last updated 2026-12-12 · Checkpoints A–D complete · E documentation verifie
 | D-79 | **Competition presentation** (checkpoint D). The individual entry uses the supplied deck. The student ID belongs on slide 1 and its matching PDF page only. Keep both exports outside the public repository. | The early workflow follows a shared note through review. The demo compares P02 in both modes, separates browser filtering from server security and reports held-out retrieval and tagging limits. Verification is in [PRESENTATION_QA.md](PRESENTATION_QA.md). | Verified 12 Dec |
 | D-80 | **Checkpoint E · 12 Dec.** Record the preliminary content audit, author checklist, anonymous testing materials and evidence-based documentation updates. Leave indexed text and authoring notes unchanged until the author approves a specific correction. | All 33 reviewed at the preliminary level. No technical approvals. Both retrieval modes scored 2/7 on English-to-Chinese and returned R29 incorrectly for B01. The [held-out set](../eval/results-heldout.md) stays outside tuning. | Documentation verified locally. Human review and real testing pending. |
 | D-81 | **Checkpoint F · 12 Dec.** Integrate D and E on the implementation branch, fix the keyboard skip link and retain the original retrieval configuration and historical evaluation files. | The [R37 comparison](FINAL_INDEPENDENT_AUDIT.md#why-the-keyword-scores-changed) reproduces every score difference. The [fresh QA](FINAL_QA_REPORT.md) records successful local execution. | Private candidate includes both unchanged presentation exports. Keep these and the release archive outside Git. The public snapshot has a separate Pages workflow. |
+| D-82 | **Visual polish · 13 Dec.** Extend the three motion moments in the design handoff with short, nonblocking transitions on existing controls, pages and diagrams. Respect both reduced-motion preferences. | The visual review calls for clearer focus, a readable Atlas and a stronger search entry point. Keep the same academic relationships, retrieval and access rules. | Approved 14 Dec 2026 |
+| D-83 | **Academic color system · 13 Dec.** Extend D-39 and D-82 with ivory surfaces and muted blue, lavender and sage accents for existing academic categories and resource types. Keep jade for actions and selection. | [Color roles and contrast](design/DESIGN_SYSTEM.md#3-color) preserve the reserved badge, highlighter and AI meanings. The Atlas uses existing domains and relationships without changing its geometry. | Approved 14 Dec 2026 |
+| D-84 | **Contemporary Academic Hybrid · 14 Dec.** Refine D-38 using the existing D-40 families. Set serif display titles to 700 and their English companion titles to 500. Keep graph and interface labels in sans. | [Typography](design/DESIGN_SYSTEM.md#4-typography) uses weight to distinguish titles from excerpts. Explicit language tags improve Traditional Chinese fallback in the English interface. No changes to the font request or type sizes. | Approved 14 Dec 2026 |
 
 ---
 

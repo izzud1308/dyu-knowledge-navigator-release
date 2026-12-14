@@ -14,6 +14,7 @@
   --font-*: initial;
   --font-display: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
   --font-sans: "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  --font-graph-en: "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
   --radius-*: initial;
   --radius-xs: 4px;
@@ -83,6 +84,16 @@
   --color-red-700: var(--red-700);
   --color-highlight-100: var(--highlight-100);
   --color-highlight-300: var(--highlight-300);
+  --color-ivory-25: var(--ivory-25);
+  --color-ivory-50: var(--ivory-50);
+  --color-ivory-100: var(--ivory-100);
+  --color-umber-700: var(--umber-700);
+  --color-muted-blue-50: var(--muted-blue-50);
+  --color-muted-blue-700: var(--muted-blue-700);
+  --color-lavender-50: var(--lavender-50);
+  --color-lavender-700: var(--lavender-700);
+  --color-sage-50: var(--sage-50);
+  --color-sage-700: var(--sage-700);
   --color-bg-page: var(--bg-page);
   --color-bg-surface: var(--bg-surface);
   --color-bg-subtle: var(--bg-subtle);

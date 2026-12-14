@@ -34,13 +34,13 @@ export default function CoursePage() {
     .filter(([cid]) => !official.some((r) => r.from === cid || r.to === cid)).sort((a, b) => b[1].length - a[1].length).slice(0, 6);
   const setTab = (v: string) => { const x = new URLSearchParams(params); x.set('tab', v); setParams(x, { replace: true }); };
   const ResRow = ({ r }: { r: (typeof visible)[number] }) => (
-    <div className="flex flex-col gap-1.5" style={{ padding: '12px 16px', borderTop: '1px solid var(--border-hairline)' }}>
-      <div className="flex items-start gap-2"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} /><Link className="title-s" to={`/r/${r.meta.id}`} lang="zh-Hant">{r.meta.title_zh}</Link></div>
-      <div className="nv-meta" style={{ paddingLeft: 24 }}>{r.meta.semester && <span className="nv-meta__item"><Icon name="Calendar" />{r.meta.semester}</span>}
+    <div className="nv-course__resource flex flex-col gap-2" data-resource-type={r.meta.type}>
+      <div className="flex items-start gap-2"><span className="nv-result__type"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} /></span><Link className="title-m" to={`/r/${r.meta.id}`} lang="zh-Hant">{r.meta.title_zh}</Link></div>
+      <div className="nv-meta">{r.meta.semester && <span className="nv-meta__item"><Icon name="Calendar" />{r.meta.semester}</span>}
         {(r.meta.author_display || r.meta.instructor_display) && <span className="nv-meta__item"><Icon name="User" />{String(r.meta.author_display || r.meta.instructor_display).split(' / ')[ui === 'zh' ? 0 : 1]}</span>}
         <ProvenanceBadge value={r.meta.provenance} /><LicenseBadge id={r.meta.license_id} /><AccessBadge value={r.meta.access} /></div>
     </div>);
-  const conceptChips = <div className="flex flex-wrap gap-1.5">{concepts.map((k) => <Link key={k} className="nv-qchip nv-qchip--concept" style={{ paddingRight: 10 }} to={`/concept/${k}`}>{ui === 'zh' ? K[k].label_zh : K[k].label_en}</Link>)}</div>;
+  const conceptChips = <div className="flex flex-wrap gap-1.5">{concepts.map((k) => <Link key={k} data-domain={K[k].domain} className="nv-qchip nv-qchip--concept" style={{ paddingRight: 10 }} to={`/concept/${k}`}>{ui === 'zh' ? K[k].label_zh : K[k].label_en}</Link>)}</div>;
   const relations = (<>
     {official.length ? <>
       <p className="title-s" style={{ margin: '0 0 6px' }}>{t('course.rel.official')}</p>
@@ -57,11 +57,11 @@ export default function CoursePage() {
   </>);
 
   return (
-    <main id="main" className="nv-container" style={{ padding: '24px var(--space-8) 56px' }}>
-      <nav className="nv-crumbs">{college && <><Link to={`/explore/${college.id}`}>{nm(college)}</Link><Icon name="ChevronRight" /></>}{unit && <Link to={`/explore/${college?.id || 'other'}/${unit.id}`}>{nm(unit)}</Link>}</nav>
+    <main id="main" className="nv-container nv-course" data-college={unit?.college_id}>
+      <nav className="nv-crumbs" aria-label={t('nav.breadcrumbs')}>{college && <><Link to={`/explore/${college.id}`}>{nm(college)}</Link><Icon name="ChevronRight" /></>}{unit && <Link to={`/explore/${college?.id || 'other'}/${unit.id}`}>{nm(unit)}</Link>}</nav>
       <div className="flex flex-wrap items-end justify-between gap-4" style={{ margin: '6px 0 16px' }}>
         <div>
-          <h1 className="display-l" style={{ margin: 0 }}>{c.name_zh} {ui === 'zh' && <span className="title-l" style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}>{c.name_en}</span>}</h1>
+          <h1 className="display-l" lang="zh-Hant" style={{ margin: 0 }}>{c.name_zh} {ui === 'zh' && <span className="title-l" lang="en" style={{ color: 'var(--text-secondary)' }}>{c.name_en}</span>}</h1>
           <div className="nv-meta" style={{ marginTop: 8 }}><span className="nv-meta__item"><Icon name="GraduationCap" />{nm(unit)}</span>
             <span className="nv-meta__item">{c.year_level ? `${t('explore.table.year')} ${c.year_level}` : t('course.yearUnknown')}</span>
             <span className="nv-badge nv-badge--official"><Icon name="Landmark" size={14} />{t('badge.officialCourse')}</span></div>
@@ -80,7 +80,7 @@ export default function CoursePage() {
         <Tabs.Content value="overview">
           <div className="nv-split">
             <div className="nv-split__main" style={{ maxWidth: 760 }}>
-              <h2 className="title-m" style={{ margin: 0 }}>{t('course.timeline')}</h2>
+              <h2 className="title-m" style={{ margin: 0 }}><Icon name="Calendar" size={20} />{t('course.timeline')}</h2>
               <p className="body-s" style={{ color: 'var(--text-secondary)' }}>{t('course.timeline.sub', { n: visible.length, s: sems.length })}</p>
               {visible.length === 0 ? <div className="nv-empty"><p className="nv-empty__title">{t('course.empty')}</p><Link className="nv-btn nv-btn--secondary" to="/contribute/1">{t('course.share')}</Link></div> :
                 sems.map((s) => <section key={s} style={{ borderLeft: '2px solid var(--border-hairline)', paddingLeft: 16, marginBottom: 16 }}>
@@ -88,8 +88,8 @@ export default function CoursePage() {
                   <div className="nv-panel">{visible.filter((r) => r.meta.semester === s).map((r) => <ResRow key={r.meta.id} r={r} />)}</div></section>)}
               <div className="nv-banner" style={{ marginTop: 16 }}><Icon name="FlaskConical" /><span>{t('course.simNote')}</span></div>
             </div>
-            <aside className="nv-split__side" style={{ maxWidth: 400 }}>
-              <section className="nv-panel" style={{ padding: 20 }}><h2 className="title-s" style={{ margin: '0 0 8px' }}>{t('course.concepts')}</h2>{conceptChips}
+            <aside className="nv-split__side">
+              <section className="nv-panel" style={{ padding: 20 }}><h2 className="title-s" style={{ margin: '0 0 8px' }}><Icon name="Network" />{t('course.concepts')}</h2>{conceptChips}
                 <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-tertiary)' }}>{t('course.concepts.note')}</p></section>
               <section className="nv-panel" style={{ padding: 20 }}><h2 className="title-s" style={{ margin: '0 0 8px' }}>{t('course.tab.relations')}</h2>{relations}</section>
             </aside>

@@ -2,6 +2,11 @@
 @import "./tailwind-theme.css";
 @import "./tokens.css" layer(base);
 @import "./components.css" layer(components);
+@import "./motion.css" layer(components);
+@import "./home.css" layer(components);
+@import "./atlas.css" layer(components);
+@import "./discovery.css" layer(components);
+@import "./viewer.css" layer(components);
 
 /* Phone layout (UI_SPEC.md §14), layout only: the primary nav moves to the bottom tab bar, result rows stack. */
 .nv-tabbar--fixed { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-topbar); padding-bottom: env(safe-area-inset-bottom); }
@@ -23,11 +28,6 @@
 
 /* The search field shows focus on its own border (components.css :focus-within); the inner input needs no second ring. */
 .nv-searchfield__input:focus-visible { outline: none; }
-@media (max-width: 767.98px) {
-  .nv-split--search { flex-direction: column-reverse; }
-  .nv-split--search > .nv-split__side { width: 100%; max-width: none !important; }
-}
-
 /* Resource viewer (UI_SPEC.md §5): rail 200 · stage · info 320; the info panel drops below at lg; one column on phones. */
 .nv-viewer__grid { display: grid; grid-template-columns: 200px minmax(0, 1fr) 320px; gap: var(--space-6); align-items: start; }
 .nv-viewer__grid > .nv-viewer__stage:first-child { grid-column: 1 / 3; }
@@ -54,12 +54,18 @@
 .nv-miller { display: grid; grid-template-columns: 236px 272px minmax(0, 1fr); min-height: 480px; overflow: hidden; }
 .nv-miller__col { border-right: 1px solid var(--border-hairline); padding: 12px 8px; overflow-y: auto; max-height: 72vh; }
 .nv-miller__h { margin: 0 0 6px; padding: 4px 12px; color: var(--text-secondary); }
-.nv-miller__item { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; border-radius: var(--radius-md); text-align: left; font: 400 14px/20px var(--font-sans); }
+.nv-miller__item { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: var(--radius-md); text-align: left; font: 400 14px/20px var(--font-sans); }
 .nv-miller__item:hover { background: var(--bg-subtle); }
 .nv-miller__item.is-selected { background: var(--bg-selected); color: var(--jade-800); font-weight: 600; }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .nv-miller { grid-template-columns: 42% minmax(0, 1fr); min-height: 0; }
+  .nv-miller__col { max-height: 38vh; }
+  .nv-miller__col:last-of-type { border-right: 0; }
+  .nv-miller__detail { grid-column: 1 / -1; border-top: 1px solid var(--nv-line); }
+}
 .nv-concept-lists { display: none; }
 @media (max-width: 767.98px) {
-  .nv-miller { grid-template-columns: minmax(0, 1fr); }
+  .nv-miller { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .nv-miller__col.is-parent, .nv-miller .is-hidden-sm { display: none; }
   .nv-miller__col { border-right: 0; max-height: none; }
   .nv-graph { display: none; }
@@ -79,16 +85,6 @@ input.nv-radio:checked { border: 5px solid var(--action); }
 .nv-review__detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); }
 @media (max-width: 1023.98px) { .nv-review, .nv-review__detail { grid-template-columns: minmax(0, 1fr); } }
 
-/* Home (UI_SPEC.md §3): hero and atlas panel side by side; three columns below */
-.nv-home__hero { display: flex; flex-wrap: wrap; gap: var(--space-12); align-items: flex-start; padding-top: var(--space-16); padding-bottom: var(--space-8); }
-.nv-home__hero > div { flex: 1 1 520px; min-width: 0; }
-.nv-home__atlas { flex: 0 1 516px; padding: 20px; min-width: 0; }
-.nv-home__lower { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); padding-top: var(--space-8); padding-bottom: var(--space-8); border-top: 1px solid var(--border-hairline); }
-.nv-home__row { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); }
-.nv-home__row:hover .title-s { text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 1023.98px) { .nv-home__lower { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 767.98px) { .nv-home__hero { padding-top: var(--space-8); } }
-
 /* Live QA #16: at 390 px with a desktop scrollbar the top bar overflowed; drop the persona chevron on narrow screens */
 @media (max-width: 420px) { .nv-persona > .nv-icon { display: none; } .nv-topbar { gap: 8px; } }
 
@@ -100,11 +96,14 @@ input.nv-radio:checked { border: 5px solid var(--action); }
 /* Route check 11 Dec: the English top bar overflowed at 1280 (longer labels and persona roles). Persona text is
    truncated, and the quick-search label hides below 1440 (the icon and the / key stay). */
 .nv-persona__name, .nv-persona__role { display: block; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 1439.98px) { .nv-quicksearch__label { display: none; } }
+@media (max-width: 1439.98px) {
+  .nv-quicksearch__label { display: none; }
+  .nv-quicksearch { width: 76px; }
+}
 @media (max-width: 1359.98px) { .nv-persona__role { display: none; } .nv-topbar .nv-wordmark__en { display: none; } .nv-persona__name { max-width: 120px; } }
 /* Tablet widths (route check at 820 px, D-77): the quick search becomes an icon button, nav items tighten, and below
    1024 px the wordmark text gives way to the 知 seal, so the top bar fits instead of widening the page. */
-@media (min-width: 768px) and (max-width: 1099.98px) {
+@media (min-width: 768px) and (max-width: 1159.98px) {
   .nv-topbar { gap: 16px; }
   .nv-quicksearch { width: 36px; padding: 0; justify-content: center; }
   .nv-quicksearch .nv-kbd { display: none; }
@@ -112,6 +111,19 @@ input.nv-radio:checked { border: 5px solid var(--action); }
   .nv-nav__item.is-active::after { left: 8px; right: 8px; }
 }
 @media (min-width: 768px) and (max-width: 1023.98px) { .nv-topbar .nv-wordmark__text { display: none; } }
+
+/* Reserve room for the reviewer and coordinator links even with system fallback fonts. */
+@media (min-width: 1360px) {
+  .nv-topbar { padding-inline: max(24px, calc((100% - 1360px) / 2)); }
+}
+@media (min-width: 768px) and (max-width: 819.98px) {
+  .nv-topbar { gap: 10px; padding-inline: 16px; }
+  .nv-topbar__right { gap: 6px; }
+}
+@media (max-width: 379.98px) {
+  .nv-topbar .nv-wordmark__text { display: none; }
+  .nv-review select { max-width: 100%; }
+}
 
 /* About: 搜尋怎麼運作, five steps in a row that wraps */
 .nv-about-how { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0 0 8px; padding: 0; }

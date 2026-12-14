@@ -1,0 +1,192 @@
+/* Resource glyphs use the source type only. Restricted stubs keep their lock and rust notice. */
+.nv [data-resource-type] {
+  --nv-accent: var(--umber-700);
+  --nv-tint: var(--ivory-100);
+}
+.nv :is([data-resource-type="slides"],[data-resource-type="textbook"]) {
+  --nv-accent: var(--muted-blue-700);
+  --nv-tint: var(--muted-blue-50);
+}
+.nv :is([data-resource-type="note"],[data-resource-type="study_guide"]) {
+  --nv-accent: var(--lavender-700);
+  --nv-tint: var(--lavender-50);
+}
+.nv :is([data-resource-type="lab"],[data-resource-type="exercises"]) {
+  --nv-accent: var(--sage-700);
+  --nv-tint: var(--sage-50);
+}
+.nv :is(.nv-result,.nv-course__resource)[data-resource-type] .nv-result__type {
+  color: var(--nv-accent); background: var(--nv-tint);
+}
+.nv-home__row[data-resource-type] > span:first-child > .nv-icon,
+.nv-atlas__resource[data-resource-type] > .nv-icon { color: var(--nv-accent); }
+
+/* Search toolbar, filter popovers and the source reading column. */
+.nv-search__tools {
+  padding-block: var(--space-5) var(--space-4); border-bottom: 1px solid var(--nv-line);
+  background: var(--nv-paper);
+}
+.nv-search__content { padding-block: var(--space-6) var(--space-12); }
+.nv-search__content > .nv-banner { margin-bottom: var(--space-4); }
+.nv-search .nv-qchip__kind { padding-right: 6px; margin-right: 6px; border-right: 1px solid var(--jade-300); }
+.nv-search .nv-qchip, .nv-course .nv-qchip, .nv-viewer .nv-qchip {
+  white-space: normal; height: auto; min-height: 30px; padding-block: 4px;
+}
+.nv-filterbar { padding-block: 2px; }
+.nv-filter { border-color: var(--border-strong); box-shadow: var(--shadow-1); }
+.nv-filter:is(.is-active,[data-state="open"]) { border-color: var(--jade-500); color: var(--jade-800); }
+.nv-menu__item { min-height: 36px; }
+.nv-menu__item[data-state="checked"] { background: var(--jade-50); color: var(--jade-800); font-weight: 600; }
+.nv-split--search { gap: var(--space-6); }
+.nv-split--search > .nv-split__side { max-width: 400px; gap: var(--space-4); }
+.nv-search__jump, .nv-split--search > .nv-split__side:empty { display: none; }
+.nv-search .nv-results { display: grid; gap: var(--space-4); overflow: visible; background: none; border: 0; }
+.nv-search .nv-results > * {
+  background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1); min-width: 0;
+}
+.nv-search [role="listitem"] .nv-result { border-radius: inherit; border: 0; }
+.nv-search .nv-results > :is(:hover,:focus-within) { box-shadow: var(--shadow-2); border-color: var(--jade-300); }
+.nv-search .nv-result__title, .nv-evidence__title { color: var(--jade-950); }
+.nv-search .nv-result .nv-meta__item:first-child,
+.nv-search__browse .nv-meta__item { font-weight: 500; }
+.nv-search .nv-meta__item .nv-icon { color: var(--muted-blue-700); }
+.nv-search .nv-ref {
+  background: var(--muted-blue-50); color: var(--muted-blue-700);
+  border-color: color-mix(in srgb, var(--muted-blue-700) 24%, var(--bg-surface));
+}
+.nv-search .nv-ref :is(.nv-icon,.nv-ref__num,.nv-ref__of) { color: inherit; }
+.nv-search a.nv-ref:is(:hover,:focus-visible) { color: var(--action-hover); background: var(--bg-selected); border-color: var(--brand); }
+.nv-search .nv-why a.nv-signal { color: var(--sage-700); background: var(--sage-50); }
+.nv-search .nv-why a.nv-signal b { color: inherit; }
+.nv-search .nv-why a.nv-signal:is(:hover,:focus-visible) { color: var(--action-hover); text-decoration: underline; }
+.nv-search .nv-excerpt { margin-block: 2px; }
+.nv-search .nv-signal { white-space: normal; min-height: 22px; height: auto; flex-wrap: wrap; overflow-wrap: anywhere; }
+.nv-search [data-rid] .nv-result__foot { padding-top: 10px; margin-top: 4px; border-top: 1px solid var(--border-hairline); }
+.nv-search .nv-result.is-selected { box-shadow: inset 3px 0 var(--action); }
+.nv-search .nv-result__body { min-width: 0; }
+.nv-search__browse .nv-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.nv-search__browse .nv-result { grid-template-columns: minmax(0, 1fr); align-content: start; }
+/* Long English course titles must fit a single browse card even with fallback fonts. */
+.nv-search__browse .nv-meta__item { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.nv-search .nv-empty {
+  max-width: 640px; margin: var(--space-4) auto; padding: var(--space-6);
+  border: 1px solid var(--nv-line); border-radius: var(--radius-xl); box-shadow: var(--shadow-1);
+  background: var(--bg-surface); overflow-wrap: anywhere;
+}
+.nv-search .nv-empty__mark { background: var(--jade-50); color: var(--action); }
+.nv-empty__title { color: var(--jade-950); }
+.nv-search .nv-empty__title { font: 600 20px/28px var(--font-sans); }
+.nv-search .nv-panel, .nv-evidence { box-shadow: var(--shadow-1); border-color: var(--nv-line); }
+.nv-search .nv-evidence {
+  background: color-mix(in srgb, var(--muted-blue-50) 52%, var(--bg-surface));
+  border-color: color-mix(in srgb, var(--muted-blue-700) 22%, var(--bg-surface));
+}
+.nv-evidence__head { color: var(--muted-blue-700); flex-wrap: wrap; padding-bottom: var(--space-1); }
+.nv-evidence__title { font: 600 16px/24px var(--font-sans); scroll-margin: 72px; }
+.nv-evidence__note { align-items: flex-start; color: var(--text-secondary); }
+.nv-evidence__item { padding-inline-start: 10px; border-inline-start: 2px solid color-mix(in srgb, var(--muted-blue-700) 42%, var(--bg-surface)); }
+.nv-evidence .nv-cite { background: var(--muted-blue-700); color: var(--text-on-action); }
+.nv-evidence .nv-cite:is(:hover,:focus-visible,.is-hover), .nv-source:is(.is-hover,:focus-visible,:hover) .nv-cite {
+  color: var(--text-on-action); background: var(--action);
+}
+.nv-evidence .nv-source:is(.is-hover,:focus-visible,:hover) { background: var(--bg-selected); color: var(--action-hover); }
+.nv-evidence .nv-source__title { white-space: normal; }
+.nv-evidence__sources { gap: 4px; background: var(--bg-surface); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+.nv-search .nv-skel { grid-column: 1 / -1; }
+@media (max-width: 959.98px) {
+  .nv-split--search { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .nv-split--search > .nv-split__side { max-width: none; }
+  .nv-search__jump { display: inline-flex; }
+}
+@media (max-width: 767.98px) {
+  .nv-search__tools, .nv-search__content { padding-top: var(--space-4); }
+  .nv-search__tools { padding-bottom: var(--space-3); }
+  .nv-search__browse .nv-results { grid-template-columns: minmax(0, 1fr); }
+  .nv-search .nv-results { gap: var(--space-3); }
+  .nv-search .nv-empty { padding: var(--space-4); margin-top: 0; }
+  .nv-searchfield { gap: 8px; padding-inline: 12px 8px; height: 54px; }
+  .nv-searchfield__input { font-size: 16px; text-overflow: ellipsis; }
+  .nv-search .nv-result { scroll-margin-bottom: calc(var(--tabbar-height) + 12px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Only animate the wrapper. The result article owns the existing rerank transform. */
+  .nv-search .nv-results > :nth-child(-n+6), .nv-search .nv-empty, .nv-search .nv-evidence {
+    animation: nv-arrive 240ms var(--nv-ease) backwards;
+  }
+  .nv-search .nv-results > :nth-child(2) { animation-delay: 45ms; }
+  .nv-search .nv-results > :nth-child(3) { animation-delay: 90ms; }
+  .nv-search .nv-results > * { transition: border-color var(--nv-quick), box-shadow 200ms var(--nv-ease); }
+  .nv-filter .nv-icon { transition: rotate var(--nv-quick); }
+  .nv-filter[data-state="open"] .nv-icon { rotate: 180deg; }
+}
+
+/* The column drill-down and semester timeline retain the original hierarchy. */
+.nv [data-college] { --nv-college: var(--umber-700); --nv-college-bg: var(--ivory-100); }
+.nv :is([data-college="COL-ENG"],[data-college="COL-BIO"],[data-college="COL-NH"]) {
+  --nv-college: var(--sage-700); --nv-college-bg: var(--sage-50);
+}
+.nv :is([data-college="COL-MGT"],[data-college="COL-INT"]) {
+  --nv-college: var(--muted-blue-700); --nv-college-bg: var(--muted-blue-50);
+}
+.nv [data-college="COL-DA"] { --nv-college: var(--lavender-700); --nv-college-bg: var(--lavender-50); }
+.nv-explore, .nv-course { padding-block: var(--space-6) 56px; }
+.nv :is(.nv-explore,.nv-course) :is(h1,h2) { color: var(--jade-950); }
+.nv-explore .nv-miller, .nv-course .nv-panel { border-color: var(--nv-line); box-shadow: var(--shadow-1); }
+.nv-explore .nv-miller__col:first-child { background: var(--nv-paper); }
+.nv-explore .nv-miller__h { margin-bottom: 10px; color: var(--jade-900); }
+.nv-explore .nv-miller__item { border: 1px solid transparent; }
+.nv-explore .nv-miller__item.is-selected { background: var(--jade-50); border-color: var(--jade-200); box-shadow: inset 3px 0 var(--action); }
+.nv-miller__name { width: 100%; display: flex; gap: var(--space-2); align-items: center; font-weight: 500; }
+.nv-miller__item[data-college] .nv-icon:first-child {
+  color: var(--nv-college); background: var(--nv-college-bg);
+  border-radius: var(--radius-xs); box-shadow: 0 0 0 3px var(--nv-college-bg);
+}
+.nv-miller__item[data-college].is-selected .nv-icon:first-child { color: var(--action-hover); background: none; box-shadow: none; }
+.nv-miller__name .nv-icon:last-child { margin-left: auto; color: var(--ink-500); }
+.nv-miller__item.is-selected .nv-miller__name { font-weight: 600; }
+.nv-miller__col:first-child .body-s { margin-left: var(--space-6); }
+.nv-miller__detail { min-width: 0; }
+.nv-miller__detail section { padding: var(--space-6); }
+.nv-miller__detail .nv-table { border: 1px solid var(--nv-line); border-radius: var(--radius-md); }
+.nv-miller__detail .nv-table th { background: var(--nv-college-bg); color: var(--nv-college); }
+.nv-miller__detail .nv-num[data-available] { color: var(--nv-college); font-weight: 600; }
+.nv-miller__detail .nv-table :last-child > td { border: 0; }
+.nv-miller__detail .nv-table td a { font-weight: 500; }
+.nv-miller__detail tr:is(:hover,:focus-within) { background: var(--jade-50); }
+.nv-course .nv-split { gap: var(--space-6); }
+.nv-course .nv-split__side { gap: var(--space-4); }
+.nv-course h2 { display: flex; gap: var(--space-2); align-items: center; }
+.nv-course h2 .nv-icon, .nv-course .nv-meta__item .nv-icon { color: var(--nv-college); }
+.nv-course .nv-split__side > .nv-panel:first-child {
+  background: color-mix(in srgb, var(--nv-college-bg) 38%, var(--bg-surface));
+}
+.nv-course .nv-split__main > p { margin-top: 6px; }
+.nv-course .nv-split__main > section > .title-s { display: flex; gap: var(--space-3); align-items: center; color: var(--jade-800); }
+.nv-course .nv-split__main > section > .title-s::after { content: ""; flex: 1; height: 1px; background: var(--nv-line); }
+.nv-course__resource { padding: var(--space-4); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--nv-tint) 32%, var(--bg-surface)); }
+.nv-course__resource + .nv-course__resource { border-top: 1px solid var(--border-hairline); border-top-left-radius: 0; border-top-right-radius: 0; }
+.nv-course__resource .nv-meta__item .nv-icon { color: var(--nv-accent); }
+.nv-course__resource .nv-meta { padding-left: 36px; }
+.nv-course__resource:is(:hover,:focus-within) { background: var(--bg-surface); box-shadow: var(--shadow-2); }
+.nv-course__resource a:is(:hover,:focus-visible) { color: var(--action); text-decoration: underline; text-underline-offset: 4px; }
+.nv-course .nv-tab { white-space: nowrap; min-height: 44px; }
+.nv-course .nv-tab__count { background: var(--bg-subtle); padding: 2px 6px; border-radius: var(--radius-pill); }
+.nv-tab[data-state="active"] .nv-tab__count { background: var(--jade-100); color: var(--jade-900); }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .nv-course .nv-split__side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+@media (max-width: 767.98px) {
+  .nv-miller__detail section { padding: var(--space-4); }
+  .nv-miller__detail h2 { font-size: 24px; line-height: 32px; }
+  .nv-miller__detail .nv-table :is(th,td) { padding: 10px 6px; }
+  .nv-course__resource .nv-meta { padding-left: 0; }
+  .nv-course .nv-tabs { flex-wrap: wrap; }
+  .nv-course .nv-tab { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nv-course__resource { transition: background-color var(--nv-quick), box-shadow 200ms var(--nv-ease); }
+  .nv-miller__detail section { animation: nv-arrive 220ms var(--nv-ease); }
+  .nv-miller__name .nv-icon:last-child { transition: translate var(--nv-quick) var(--nv-ease); }
+  .nv-miller__item:is(:hover,:focus-visible) .nv-icon:last-child { translate: 3px; }
+}

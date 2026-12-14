@@ -1,0 +1,56 @@
+.nv-viewer__context { padding-block: 10px; overflow-wrap: anywhere; }
+.nv-viewer__content { padding-block: var(--space-5) var(--space-12); }
+.nv-viewer h1, .nv-viewer h2 { color: var(--jade-950); }
+.nv-viewer__rail, .nv-viewer__info {
+  min-width: 0; padding: 10px; border: 1px solid var(--nv-line); border-radius: var(--radius-lg);
+  background: var(--bg-surface); box-shadow: var(--shadow-1);
+}
+.nv-viewer__info { padding: 0; }
+.nv-viewer__rail > p { padding: 4px 8px; color: var(--jade-900); }
+.nv-viewer__entry { padding: 9px 8px; border-radius: var(--radius-md); }
+.nv-viewer__entry:focus-visible { outline-offset: -2px; }
+.nv-viewer__entry:hover { background: var(--ink-50); }
+.nv-viewer__entry[aria-current] { background: var(--jade-50); box-shadow: inset 3px 0 var(--action); color: var(--jade-900); font-weight: 600; }
+.nv-viewer__number { width: 18px; text-align: right; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.nv-viewer__stage { min-width: 0; overflow-wrap: anywhere; }
+.nv-viewer__stage:fullscreen { overflow: auto; padding: var(--space-6); background: var(--bg-page); }
+.nv-viewer__progress { margin: 0 0 10px; height: 4px; border-radius: var(--radius-pill); background: var(--ink-150); }
+.nv-viewer__progress span { display: block; height: 100%; border-radius: inherit; background: var(--brand); }
+.nv-viewer__stage article { border-color: var(--nv-line); box-shadow: var(--shadow-2); }
+.nv-viewer__stage article.nv-panel { padding: 28px 32px; }
+.nv-viewer__stage article.nv-panel h2 { margin-bottom: var(--space-4); }
+.nv-viewer__stage article > .body-l { color: var(--ink-800); max-width: var(--reading-max); margin-inline: auto; }
+.nv-viewer__stage article .katex-display { overflow-x: auto; padding-block: 4px; }
+.nv-viewer .nv-slide { padding: 24px 28px 36px; min-height: min-content; }
+.nv-viewer .nv-slide__foot { left: 28px; right: 28px; bottom: 10px; color: var(--text-secondary); }
+/* A table or magnified text can outgrow the nominal slide ratio. */
+.nv-viewer .nv-slide:is(:has(table),[data-zoomed]) { aspect-ratio: auto; }
+.nv-viewer .nv-slide:is(:has(table),[data-zoomed]) .nv-slide__foot { position: static; margin-top: 12px; }
+.nv-viewer__stage article + p { padding-inline-start: 10px; border-left: 2px solid var(--jade-300); }
+.nv-viewer__controls { margin-block: var(--space-4); font-variant-numeric: tabular-nums; }
+.nv-viewer__controls .nv-btn--secondary { color: var(--jade-800); }
+.nv-viewer__controls .nv-btn--secondary:disabled { color: var(--text-tertiary); }
+.nv-viewer__controls span:first-of-type { font-weight: 600; }
+.nv-viewer__citation { padding: var(--space-4) var(--space-5); border-color: var(--nv-line); background: var(--nv-paper); }
+.nv-viewer__citation h2 { display: flex; align-items: center; gap: 6px; color: var(--jade-800); }
+.nv-viewer__citation p { color: var(--ink-700); }
+.nv-viewer__why { padding: 12px; border-radius: var(--radius-md); margin-bottom: 14px; background: var(--jade-50); }
+.nv-viewer__why .nv-signal { background: var(--bg-surface); height: auto; min-height: 22px; white-space: normal; overflow-wrap: anywhere; }
+.nv-viewer__info .nv-tabs { flex-wrap: wrap; }
+.nv-viewer__info .nv-tab { padding-inline: 8px; }
+@media (max-width: 767.98px) {
+  .nv-viewer h1 { font-size: 24px; line-height: 32px; }
+  .nv-viewer__rail { padding: 6px; }
+  .nv-viewer__entry { justify-content: center; gap: 4px; min-width: 40px; min-height: 40px; align-items: center; }
+  .nv-viewer__entry[aria-current] { box-shadow: inset 0 -3px var(--action); }
+  .nv-viewer__number { width: auto; text-align: center; }
+  .nv-viewer__stage article.nv-panel { padding: var(--space-5); }
+  .nv-viewer .nv-slide__foot { position: static; margin-top: 12px; }
+  .nv-viewer__controls { gap: 8px; }
+  .nv-viewer .nv-btn--icon { min-width: 36px; min-height: 36px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nv-viewer__stage article { animation: nv-arrive 220ms var(--nv-ease); }
+  .nv-viewer__progress span { transition: width 220ms var(--nv-ease); }
+  .nv-viewer__entry { transition: background-color var(--nv-quick), box-shadow var(--nv-quick); }
+}

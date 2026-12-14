@@ -1,13 +1,14 @@
 // Concept Atlas page (UI_SPEC.md §8; CLAUDE_CODE_HANDOFF.md §4.4): fixed-slot graph without a graph library,
 // learning path, and the resources that teach the concept. Only curated edges exist in the demo data; AI-inferred
 // edges would be drawn dashed in pencil (none yet: graph.aiNone).
-import { Fragment, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import katex from 'katex';
 import { Icon, TYPE_ICON } from '../components/ui/Icon';
 import { useT } from '../i18n/t';
 import { useSettings } from '../store/settings';
 import { useData } from '../data/store';
+import { useConnections } from '../components/common/useConnections';
 import { RefTag } from '../components/search/RefTag';
 import { contains } from '../search/core.mjs';
 
@@ -56,6 +57,7 @@ export default function ConceptPage() {
     return { nodes, edges, extra };
   }, [k, id, depth, d.conceptEdges]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const { connects, nodeProps } = useConnections(graph?.edges ?? []);
   if (d.status !== 'ready' || !engine) return <main id="main" className="nv-container" style={{ padding: 32 }}><div className="nv-skel" style={{ height: 300 }} /></main>;
   if (!k) return <main id="main" className="nv-container" style={{ padding: 32 }}><div className="nv-empty"><p className="nv-empty__title">{t('concept.notFound')}</p></div></main>;
 
@@ -75,47 +77,62 @@ export default function ConceptPage() {
     if (Math.abs(a.y - b.y) > 60 && Math.abs(a.x - b.x) < 10) { const up = b.y < a.y; return [a.x + W / 2, up ? a.y : a.y + H, b.x + W / 2, up ? b.y + H : b.y]; }
     const lr = b.x > a.x; return [lr ? a.x + W : a.x, a.y + H / 2, lr ? b.x : b.x + W, b.y + H / 2];
   };
+  // Frame the occupied slots. Nodes and SVG share one coordinate system,
+  // including when the tablet layout narrows the available width.
+  const xs = graph!.nodes.map((n) => n.x), ys = graph!.nodes.map((n) => n.y);
+  const left = Math.min(...xs) - 12, width = Math.max(...xs) + W + 12 - left;
+  const height = Math.max(240, Math.max(...ys) - Math.min(...ys) + H + 48);
+  const top = (Math.max(...ys) + Math.min(...ys) + H - height) / 2;
+  const offset = (x: number) => `${100 * (x - left) / width}%`;
   const [lPre, lNext, lRel] = t('graph.listView').split(/／| \/ /);
 
   return (
-    <main id="main" className="nv-container" style={{ padding: '24px var(--space-8) 56px' }}>
-      <nav className="nv-crumbs"><Link to="/explore">{t('atlas.name')}</Link><Icon name="ChevronRight" /><span>{t(`domain.${k.domain}`)}</span><Icon name="ChevronRight" /><span>{label(id)}</span></nav>
+    <main id="main" className="nv-container nv-atlas">
+      <nav className="nv-crumbs" aria-label={t('nav.breadcrumbs')}><Link to="/explore">{t('atlas.name')}</Link><Icon name="ChevronRight" /><span>{t(`domain.${k.domain}`)}</span><Icon name="ChevronRight" /><span>{label(id)}</span></nav>
       <div className="flex flex-wrap items-end justify-between gap-4" style={{ margin: '6px 0 20px' }}>
         <div style={{ maxWidth: 760 }}>
-          <h1 className="display-l" style={{ margin: 0 }}>{k.label_zh} <span className="title-l" style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}>{k.label_en}</span>
+          <h1 className="display-l" lang="zh-Hant" style={{ margin: 0 }}>{k.label_zh} <span className="title-l" lang="en" style={{ color: 'var(--text-secondary)' }}>{k.label_en}</span>
             {(k.symbols || []).length > 0 && <span className="title-m" style={{ marginLeft: 12 }}>{(k.symbols as string[]).map((s) => <span key={s} style={{ marginRight: 8 }} dangerouslySetInnerHTML={{ __html: katex.renderToString(s, { throwOnError: false }) }} />)}</span>}</h1>
           <p className="body-l" style={{ margin: '10px 0' }}>{ui === 'zh' ? k.definition_zh : k.definition_en}</p>
           <div className="flex flex-wrap items-center gap-1.5"><span className="body-s" style={{ color: 'var(--text-secondary)' }}>{t('concept.aliases')}</span>
-            {[...k.aliases_zh, ...k.aliases_en].slice(0, 8).map((a: string) => <span key={a} className="nv-signal">{a}</span>)}</div>
+            {[...k.aliases_zh, ...k.aliases_en].slice(0, 8).map((a: string, i) => <span key={a} className="nv-signal" lang={i < k.aliases_zh.length ? 'zh-Hant' : 'en'}>{a}</span>)}</div>
           <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-tertiary)' }}>{t('concept.provenance', { level: t(`concept.level.${level}`), domain: t(`domain.${k.domain}`) })}</p>
         </div>
         <Link className="nv-btn nv-btn--primary" to={`/search?q=${encodeURIComponent(ui === 'zh' ? k.label_zh : k.label_en)}`}><Icon name="Search" />{t('concept.search')}</Link>
       </div>
 
-      <div className="nv-split">
-        <div className="nv-split__main" style={{ maxWidth: 800 }}>
-          <section className="nv-panel" style={{ padding: 20 }}>
-            <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="title-m" style={{ margin: 0 }}>{t('graph.title')}</h2>
+      <div className="nv-split nv-atlas__body">
+        <div className="nv-split__main">
+          <section className="nv-panel nv-atlas__map">
+            <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="title-m" style={{ margin: 0 }}><Icon name="Network" size={20} />{t('graph.title')}</h2>
               <span className="nv-seg" role="group">{[1, 2].map((n) => <button key={n} type="button" className={`nv-seg__opt${depth === n ? ' is-active' : ''}`} aria-pressed={depth === n} onClick={() => { const x = new URLSearchParams(params); x.set('depth', String(n)); setParams(x, { replace: true }); }}>{t(`graph.depth${n}`)}</button>)}</span></div>
             <p className="body-s" style={{ color: 'var(--text-secondary)' }}>{t('graph.hint')}</p>
             {graph!.nodes.length === 1 ? <p className="body">{t('concept.empty')}</p> : (<>
-              <div className="nv-graph" style={{ position: 'relative', width: 760, height: 370, maxWidth: '100%', overflowX: 'auto' }} aria-label={t('a11y.graph', { concept: label(id) })}>
-                <svg width={760} height={370} style={{ position: 'absolute', inset: 0 }} aria-hidden>
-                  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink-700)" /></marker></defs>
-                  {graph!.edges.map((e, i) => { const [x1, y1, x2, y2] = seg(e); return <Fragment key={i}>
-                    <line x1={x1} y1={y1} x2={x2} y2={y2} className="nv-edge nv-edge--ink" strokeLinecap="round" markerEnd={e.kind === 'related' ? undefined : 'url(#ah)'} strokeDasharray={e.kind === 'related' ? '2 4' : undefined} />
-                    {e.kind === 'part' && <text x={(x1 + x2) / 2 + 6} y={(y1 + y2) / 2} className="caption" fill="var(--text-secondary)" fontSize="12">{t('graph.partOf')}</text>}
-                    {e.kind === 'related' && <text x={(x1 + x2) / 2 - 12} y={(y1 + y2) / 2 - 6} fill="var(--text-secondary)" fontSize="12">{t('graph.related')}</text>}</Fragment>; })}
+              <div key={depth} className="nv-graph" role="group" style={{ maxWidth: width * 1.2, height }} aria-label={t('a11y.graph', { concept: label(id) })}>
+                <svg width="100%" height={height} viewBox={`${left} ${top} ${width} ${height}`} preserveAspectRatio="none" aria-hidden>
+                  <defs>
+                    {['prereq', 'part'].map((kind) => <marker key={kind} id={`ah-${kind}`} data-kind={kind}
+                      viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
+                    </marker>)}
+                  </defs>
+                  {graph!.edges.map((e, i) => { const [x1, y1, x2, y2] = seg(e); return <g key={i} data-kind={e.kind} data-linked={connects(e.from, e.to) || undefined}>
+                    <line x1={x1} y1={y1} x2={x2} y2={y2} className={e.kind === 'related' ? 'nv-edge nv-edge--related' : 'nv-edge'}
+                      pathLength={e.kind === 'related' ? undefined : 1} markerEnd={e.kind === 'related' ? undefined : `url(#ah-${e.kind})`} />
+                    {e.kind === 'part' && <text x={(x1 + x2) / 2 + 6} y={(y1 + y2) / 2} className="caption" fill="currentColor" fontSize="12">{t('graph.partOf')}</text>}
+                    {e.kind === 'related' && <text textAnchor="middle" x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 11} fill="currentColor" fontSize="12">{t('graph.related')}</text>}</g>; })}
                 </svg>
-                {graph!.nodes.map((n) => (
-                  <Link key={n.id} to={`/concept/${n.id}?depth=${depth}`} className={`nv-node${n.current ? ' is-current' : ''}`} style={{ position: 'absolute', left: n.x, top: n.y, width: W, height: H, display: 'flex', flexDirection: 'column', justifyContent: 'center' }} aria-current={n.current ? 'page' : undefined}>
+                {graph!.nodes.map((n, i) => (
+                  <Link key={n.id} to={`/concept/${n.id}?depth=${depth}`} className={`nv-node${n.current ? ' is-current' : ''}`}
+                    style={{ left: offset(n.x), top: n.y - top, width: `${100 * W / width}%`, height: H, animationDelay: `${i * 70}ms` }}
+                    {...nodeProps(n.id)} data-domain={K[n.id]?.domain} data-long={label(n.id).length > 26 || undefined} title={[label(n.id), collegeOf(n.id)].filter(Boolean).join(' · ')} aria-current={n.current ? 'page' : undefined}>
                     <span className="nv-node__zh">{label(n.id)}</span><span className="nv-node__en">{collegeOf(n.id)}</span></Link>))}
-                {Object.entries(graph!.extra).map(([slot, n]) => <span key={slot} className="nv-signal" style={{ position: 'absolute', left: slot === 'L1' ? 196 : 612, top: 280 }}>{t('graph.more', { n })}</span>)}
+                {Object.entries(graph!.extra).map(([slot, n]) => <span key={slot} className="nv-signal" style={{ position: 'absolute', left: offset(slot === 'L1' ? 196 : 612), top: 276 - top }}>{t('graph.more', { n })}</span>)}
               </div>
               <ul className="nv-sr">{graph!.edges.map((e, i) => <li key={i}>{t('a11y.edge.curated', { from: label(e.from), to: label(e.to) })}</li>)}</ul>
               <div className="nv-concept-lists">
                 {[[lPre, prereqsOf(id)], [lNext, nextOf(id)], [lRel, [...relatedOf(id), ...parentOf(id)]]].map(([h, ids]) => (ids as string[]).length > 0 && <div key={h as string} style={{ marginTop: 12 }}>
-                  <p className="title-s" style={{ margin: '0 0 6px' }}>{h as string}</p><div className="flex flex-wrap gap-1.5">{(ids as string[]).map((x) => <Link key={x} className="nv-qchip nv-qchip--concept" style={{ paddingRight: 10 }} to={`/concept/${x}`}>{label(x)}</Link>)}</div></div>)}
+                  <p className="title-s" style={{ margin: '0 0 6px' }}>{h as string}</p><div className="flex flex-wrap gap-1.5">{(ids as string[]).map((x) => <Link key={x} data-domain={K[x]?.domain} className="nv-qchip nv-qchip--concept" style={{ paddingRight: 10 }} to={`/concept/${x}`}>{label(x)}</Link>)}</div></div>)}
               </div>
             </>)}
             <div className="nv-legend flex flex-wrap items-center gap-4" style={{ marginTop: 12 }}>
@@ -125,13 +142,13 @@ export default function ConceptPage() {
             <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-tertiary)' }}>{t('graph.aiNone')}</p>
           </section>
         </div>
-        <aside className="nv-split__side" style={{ maxWidth: 400 }}>
-          <section className="nv-panel" style={{ padding: 20 }}>
-            <h2 className="title-m" style={{ margin: 0 }}>{t('path.title')}</h2>
+        <aside className="nv-split__side">
+          <section className="nv-panel nv-atlas__path">
+            <h2 className="title-m" style={{ margin: 0 }}><Icon name="ListChecks" size={20} />{t('path.title')}</h2>
             <p className="body-s" style={{ color: 'var(--text-secondary)' }}>{t('path.sub')}</p>
             <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>{path.map((x, i) => (
               <li key={x} className="flex gap-3" style={{ padding: '8px 0' }}>
-                <span className="nv-step__num" style={{ background: x === id ? 'var(--brand)' : undefined, color: x === id ? 'var(--text-on-brand, #fff)' : undefined }}>{i + 1}</span>
+                <span className="nv-step__num" aria-current={x === id ? 'step' : undefined}>{i + 1}</span>
                 <span><Link className="nv-link body" to={`/concept/${x}`}>{label(x)}</Link>{x === id && <span className="body-s" style={{ marginLeft: 6, color: 'var(--text-secondary)' }}>{t('path.here')}</span>}<br />
                   <span className="body-s" style={{ color: 'var(--text-tertiary)' }}>{coursesOf(x).map((c: any) => (ui === 'zh' ? c.name_zh : c.name_en)).join(ui === 'zh' ? '、' : ', ')}</span></span></li>))}</ol>
             {path.length === 1 && <p className="body-s">{t('path.empty')}</p>}
@@ -139,7 +156,7 @@ export default function ConceptPage() {
           <section>
             <h2 className="title-s" style={{ margin: '0 0 8px' }}>{t('concept.resources')}</h2>
             <div className="nv-panel">{resources.map(({ r, u }) => (
-              <div key={r.meta.id} className="flex items-start gap-2" style={{ padding: '10px 14px', borderTop: '1px solid var(--border-hairline)' }}>
+              <div key={r.meta.id} data-resource-type={r.meta.type} className="nv-atlas__resource flex items-start gap-2">
                 <Icon name={TYPE_ICON[r.meta.type] || 'FileText'} />
                 <Link className="body-s" style={{ flex: 1 }} to={`/r/${r.meta.id}${u ? `?p=${u.number}` : ''}`} lang="zh-Hant">{r.meta.title_zh}</Link>
                 {u && <RefTag unit={u.unit} n={u.number} to={`/r/${r.meta.id}?p=${u.number}`} />}</div>))}

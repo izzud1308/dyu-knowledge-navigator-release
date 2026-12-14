@@ -28,7 +28,7 @@ export const ResultItem = forwardRef<HTMLElement, { row: Row; q: string; selecte
     const others = r.matching.filter((n) => n !== r.number);
     const sep = ui === 'zh' ? '、' : ', ';
     return (
-      <article ref={ref} className={`nv-result${selected ? ' is-selected' : ''}`} aria-label={t('a11y.resultPos', { i: pos, n: count })} onClick={onSelect} data-rid={r.rid}>
+      <article ref={ref} className={`nv-result${selected ? ' is-selected' : ''}`} aria-label={t('a11y.resultPos', { i: pos, n: count })} onClick={onSelect} data-rid={r.rid} data-resource-type={r.type}>
         <div className="nv-result__head"><span className="nv-result__type"><Icon name={TYPE_ICON[r.type] || 'FileText'} /></span>
           <Link className="nv-result__title" to={href} lang="zh-Hant">{r.title}</Link></div>
         <div className="nv-result__aside"><RefTag unit={r.unit} n={r.number} total={r.total} to={href} /></div>

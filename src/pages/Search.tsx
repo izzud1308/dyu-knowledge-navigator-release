@@ -140,10 +140,10 @@ export default function SearchPage() {
   const browse = !q.trim();
 
   return (
-    <main id="main" className="flex-1">
+    <main id="main" className="flex-1 nv-search">
       <div aria-live="polite" className="nv-sr">{announce}</div>
-      <div style={{ background: 'var(--bg-page)', borderBottom: '1px solid var(--border-hairline)' }}>
-        <div className="nv-container flex flex-col gap-3" style={{ padding: '20px var(--space-8) 16px' }}>
+      <div className="nv-search__tools">
+        <div className="nv-container flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <form className="nv-searchfield" role="search" onSubmit={submit} style={{ flex: '1 1 320px', minWidth: 0, maxWidth: 760 }}>
               <Icon name="Search" size={20} />
@@ -167,23 +167,28 @@ export default function SearchPage() {
         </div>
       </div>
 
-      <div className="nv-container" style={{ paddingTop: 24, paddingBottom: 48 }}>
+      <div className="nv-container nv-search__content">
         {data.status === 'error' && <div className="nv-banner nv-banner--error" role="alert">{t('state.dataError')}</div>}
         {data.status === 'loading' && <SkeletonList />}
         {view && (modelStatus === 'loading') && view.mode === 'lexical' && <div className="nv-banner nv-banner--info" style={{ marginBottom: 16 }}><Icon name="Info" />{t('state.loading.banner', { pct: modelPct(useModel.getState()) })}</div>}
-        <div style={{ marginBottom: 16 }}><ConsentCard /></div>
+        <ConsentCard />
         {view && !view.gateOk ? <WeakState view={view} /> : view && (
           <div className="nv-split nv-split--search">
             <div className="nv-split__main" style={{ maxWidth: 760 }}>
               <div className="flex flex-wrap items-center justify-between gap-3" style={{ marginBottom: 14 }}>
                 <p className="body" aria-live="polite" style={{ margin: 0 }}>{tpl(t('results.count'), { r: <b>{filteredCounts.resources}</b>, p: <b>{filteredCounts.passages}</b> })}</p>
+                {view.evidence.length > 0 && (
+                  <button type="button" className="nv-search__jump nv-btn nv-btn--secondary nv-btn--sm"
+                    onClick={() => document.getElementById('ev-h')?.focus()}>
+                    <Icon name="Quote" size={14} />{t('evidence.title')}
+                  </button>)}
                 <span className="nv-seg" role="group">
                   <button type="button" className={`nv-seg__opt${group === 'resource' ? ' is-active' : ''}`} aria-pressed={group === 'resource'} onClick={() => setParam('view', null)}>{t('results.group.resource')}</button>
                   <button type="button" className={`nv-seg__opt${group === 'passage' ? ' is-active' : ''}`} aria-pressed={group === 'passage'} onClick={() => setParam('view', 'passage')}>{t('results.group.passage')}</button>
                 </span>
               </div>
               {rows.length === 0 && anyFilter ? (
-                <div className="nv-empty"><p className="nv-empty__title">{t('state.noFilterResults')}</p><button className="nv-btn nv-btn--secondary" type="button" onClick={() => setParams(new URLSearchParams({ q, lang: '', sem: '' }))}>{t('filter.clearAll')}</button></div>
+                <div className="nv-empty"><span className="nv-empty__mark"><Icon name="Search" size={20} /></span><p className="nv-empty__title">{t('state.noFilterResults')}</p><button className="nv-btn nv-btn--secondary" type="button" onClick={() => setParams(new URLSearchParams({ q, lang: '', sem: '' }))}>{t('filter.clearAll')}</button></div>
               ) : (
                 <div className="nv-results" role="list" aria-label={t('a11y.results')}>
                   {visible.map((r, i) => <div role="listitem" key={r.key}><ResultItem ref={(el) => { if (el) rowRefs.current.set(r.key, el); else rowRefs.current.delete(r.key); }} row={r} q={q} selected={i === selected} pos={i + 1} count={rows.length} onSelect={() => setSelected(i)} /></div>)}
@@ -191,7 +196,7 @@ export default function SearchPage() {
                 </div>)}
               {!showAll && rows.length > 6 && <div className="flex justify-center" style={{ marginTop: 14 }}><button className="nv-btn nv-btn--secondary" type="button" onClick={() => setShowAll(true)}>{t(group === 'passage' ? 'results.passageMore' : 'results.more', { n: rows.length - 6 })}</button></div>}
             </div>
-            <aside className="nv-split__side" style={{ maxWidth: 400 }}>
+            <aside className="nv-split__side">
               {view.evidence.length > 0 && <EvidencePanel view={view} />}
               {view.concepts[0] && <ConceptCard id={view.concepts[0].id} />}
             </aside>
@@ -228,11 +233,11 @@ function WeakState({ view }: { view: SearchView }) {
   const colleges = new Set([...courses].map((id) => engine?.meta.unitById[engine.meta.courseById[id].unit_id]?.college_id).filter(Boolean));
   return (
     <div className="nv-empty" style={{ maxWidth: 640 }}>
-      <p className="nv-empty__title">{t('state.weak.title')}</p>
+      <span className="nv-empty__mark"><Icon name="Search" size={20} /></span><p className="nv-empty__title">{t('state.weak.title')}</p>
       <p className="nv-empty__body">{t('state.weak.body', { q: view.q, c: colleges.size, n: courses.size })}</p>
       {((status === 'consent' && cardDismissed) || status === 'off') && <div className="nv-banner nv-banner--semantic" role="note" style={{ alignItems: 'center', flexWrap: 'wrap' }}><Icon name="Info" /><span className="body-s" style={{ flex: '1 1 240px' }}>{t('state.weak.semOff')}</span>
         <button type="button" className="nv-btn nv-btn--primary nv-btn--sm" onClick={consentAndStart}>{t('state.weak.semOn')}</button></div>}
-      {status === 'failed' && <div className="nv-banner" role="note" style={{ alignItems: 'center', flexWrap: 'wrap' }}><Icon name="Info" /><span className="body-s" style={{ flex: '1 1 240px' }}>{t('state.weak.semFailed')}</span>
+      {status === 'failed' && <div className="nv-banner nv-banner--info" role="note" style={{ alignItems: 'center', flexWrap: 'wrap' }}><Icon name="Info" /><span className="body-s" style={{ flex: '1 1 240px' }}>{t('state.weak.semFailed')}</span>
         <Link className="nv-btn nv-btn--secondary nv-btn--sm" to="/settings">{t('state.weak.semSettings')}</Link></div>}
       {view.related.length > 0 && <div className="flex flex-wrap items-center gap-2" style={{ margin: '12px 0' }}><span className="body-s">{t('state.weak.related')}</span>
         {view.related.map((c) => <Link key={c.id} className="nv-qchip nv-qchip--concept" to={`/concept/${c.id}`} style={{ paddingRight: 10 }}>{ui === 'zh' ? c.zh : c.en}</Link>)}</div>}
@@ -253,7 +258,7 @@ function ConceptCard({ id }: { id: string }) {
   const unitById = d.engine!.meta.unitById;
   return (<>
     <section className="nv-panel" style={{ padding: 20 }}>
-      <h2 className="display-m" style={{ margin: 0 }} lang="zh-Hant">{ui === 'zh' ? k.label_zh : k.label_en} <span className="body-s" style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}>{ui === 'zh' ? k.label_en : k.label_zh}</span></h2>
+      <h2 className="display-m" style={{ margin: 0 }}>{ui === 'zh' ? k.label_zh : k.label_en} <span className="body-s" lang={ui === 'zh' ? 'en' : 'zh-Hant'} style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-sans)' }}>{ui === 'zh' ? k.label_en : k.label_zh}</span></h2>
       <p className="body" style={{ margin: '10px 0 4px' }}>{ui === 'zh' ? k.definition_zh : k.definition_en}</p>
       <p className="body-s" style={{ color: 'var(--text-tertiary)', margin: 0 }}>{t('concept.card.def')}</p>
       {parts.length > 0 && <div className="flex flex-wrap items-center gap-1.5" style={{ marginTop: 12 }}><span className="body-s" style={{ color: 'var(--text-secondary)', marginRight: 2 }}>{t('concept.card.parts')}</span>
@@ -335,11 +340,11 @@ function Browse() {
     {FACETS.some(([k]) => bp.get(k)) && <button type="button" className="nv-btn nv-btn--ghost nv-btn--sm" onClick={() => { const x = new URLSearchParams(bp); FACETS.forEach(([k]) => x.delete(k)); setBp(x, { replace: true }); }}>{t('filter.clearAll')}</button>}
   </div>;
   const list = permitted.filter((r) => passes(r)).sort((a, b) => String(b.meta.semester || '').localeCompare(String(a.meta.semester || '')));
-  return (<div style={{ maxWidth: 760 }}>
+  return (<div className="nv-search__browse">
     {facets}
     <p className="body" style={{ margin: '0 0 14px' }}>{t('results.browseCount', { r: list.length })}</p>
     <div className="nv-results">{list.map((r) => (
-      <article key={r.meta.id} className="nv-result">
+      <article key={r.meta.id} className="nv-result" data-resource-type={r.meta.type}>
         <div className="nv-result__head"><span className="nv-result__type"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} /></span><Link className="nv-result__title" to={`/r/${r.meta.id}`} lang="zh-Hant">{r.meta.title_zh || r.meta.title_en}</Link></div>
         <div className="nv-result__body"><div className="nv-meta">{r.meta.semester && <span className="nv-meta__item"><Icon name="Calendar" />{r.meta.semester}</span>}{d.engine!.meta.courseById[r.meta.course_id] && <span className="nv-meta__item"><Icon name="GraduationCap" />{ui === 'zh' ? d.engine!.meta.courseById[r.meta.course_id]?.name_zh : d.engine!.meta.courseById[r.meta.course_id]?.name_en}</span>}</div>
           <div className="nv-result__foot"><ProvenanceBadge value={r.meta.provenance} /><LicenseBadge id={r.meta.license_id} /><AccessBadge value={r.meta.access} /></div></div>

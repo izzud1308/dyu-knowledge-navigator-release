@@ -1,6 +1,6 @@
 # Design System: 大葉知識導航 DYU Knowledge Navigator
 
-Status: Phase 4 · Date: 2026-12-11
+Phase 4 · 11 Dec 2026 · Visual polish, academic colors and typography approved 14 Dec 2026 (D-82 to D-84)
 
 See the [reference screens](screens/) and [component specifications](UI_SPEC.md).
 
@@ -63,11 +63,11 @@ The user's suggested palette is kept, with two additions:
 
 | Role | Token | Hex | Where |
 | --- | --- | --- | --- |
-| DYU green (brand mark) | `brand` = `jade-600` | #098C6E | Seal, active nav underline, focus ring, ready dot, current graph node border, progress |
+| DYU green (brand mark) | `brand` = `jade-600` | #098C6E | Seal, active nav underline, focus ring, ready dot, search border, progress |
 | Green for text and action | `text-link`, `action` = `jade-700` | #087B61 | Links, primary buttons (white text 5.23:1) |
 | Deep emerald | `action-hover` = `jade-800` | #065F46 | Hover, selected text on mint |
 | Mint | `bg-selected` = `jade-100` | #E8F5EF | Selected rows, active filters, current step |
-| Paper | `bg-page` = `ink-50` | #F7F9F8 | App background |
+| Paper | `bg-page` = `ivory-50` | #F8F7F2 | App background |
 | Surface | `bg-surface` = `ink-0` | #FFFFFF | Panels, lists, canvases |
 | Ink | `text-primary` = `ink-900` | #182B25 | All primary text |
 | Demo amber | `amber-50` / `amber-800` | #FFF5E1 / #7C5500 | Synthetic and simulated badges, demo banner, Demo badge |
@@ -77,27 +77,44 @@ The user's suggested palette is kept, with two additions:
 | Highlighter | `highlight-100` / `highlight-300` | #FFF2AB / #FFDA5A | Matched text; the current match |
 | Error | `red-50` / `red-700` | #FFF1EF / #BA2B28 | Errors, reject, integrity flags |
 
+#### Academic accents (D-83)
+
+Jade carries actions and the current selection. Tinted surfaces reinforce the existing icon, subject name or line pattern. Colors group material for scanning and carry no permission, provenance, quality or ranking information.
+
+| Accent | Concept domains | Resource types | Other uses |
+| --- | --- | --- | --- |
+| Muted blue | Data and accounting | Slides and textbooks | References, source excerpts and labelled part-of arrows |
+| Lavender | Design, AI and image processing | Notes and study guides | Dotted related links |
+| Sage | Mathematics, semiconductor devices and thin-film processes | Exercises and labs | Learning path |
+| Warm neutral | Unmapped subjects | Glossaries, open resources and fallback icons | Paper surfaces |
+
+The domain named AI is an academic subject. Pencil and dashed outlines still identify machine suggestions. Curated prerequisites have solid jade arrows. On focus or hover, direct connections thicken, neighbors gain a jade outline and other cards return to neutral paper. The current concept retains a dark jade fill. On phones, the list uses the same subject colors.
+
 ### 3.2 Contrast (measured)
 
 | Foreground | Background | Ratio | Use |
 | --- | --- | --- | --- |
+| muted-blue-700 `#335c80` | muted-blue-50 `#e7f0f8` | 6.11:1 | text and icons |
+| lavender-700 `#654d88` | lavender-50 `#f0ecf9` | 6.08:1 | text and icons |
+| sage-700 `#48643d` | sage-50 `#eaf1e3` | 5.75:1 | text and icons |
+| umber-700 `#685945` | ivory-100 `#f1ede5` | 5.80:1 | text and icons |
 | text-primary ink-900 `#182b25` | bg-surface `#ffffff` | 14.88:1 | text |
-| text-primary ink-900 `#182b25` | bg-page `#f7f9f8` | 14.07:1 | text |
+| text-primary ink-900 `#182b25` | bg-page `#f8f7f2` | 13.87:1 | text |
 | text-secondary ink-600 `#505d58` | bg-surface `#ffffff` | 6.89:1 | text |
-| text-secondary ink-600 `#505d58` | bg-page `#f7f9f8` | 6.52:1 | text |
+| text-secondary ink-600 `#505d58` | bg-page `#f8f7f2` | 6.42:1 | text |
 | text-tertiary ink-500 `#626d69` | bg-surface `#ffffff` | 5.37:1 | text |
-| text-tertiary ink-500 `#626d69` | bg-page `#f7f9f8` | 5.08:1 | text |
+| text-tertiary ink-500 `#626d69` | bg-page `#f8f7f2` | 5.01:1 | text |
 | text-tertiary ink-500 `#626d69` | bg-selected jade-100 `#e8f5ef` | 4.79:1 | text |
 | text-link jade-700 `#087b61` | bg-surface `#ffffff` | 5.23:1 | text |
-| text-link jade-700 `#087b61` | bg-page `#f7f9f8` | 4.95:1 | text |
+| text-link jade-700 `#087b61` | bg-page `#f8f7f2` | 4.87:1 | text |
 | text-link jade-700 `#087b61` | bg-selected jade-100 `#e8f5ef` | 4.67:1 | text |
 | text-on-action white `#ffffff` | action jade-700 `#087b61` | 5.23:1 | text |
 | jade-800 `#065f46` | bg-selected jade-100 `#e8f5ef` | 6.86:1 | text |
 | brand jade-600 (marks only) `#098c6e` | bg-surface `#ffffff` | 4.21:1 | non-text (3:1) |
-| focus-ring jade-600 `#098c6e` | bg-page `#f7f9f8` | 3.98:1 | non-text (3:1) |
+| focus-ring jade-600 `#098c6e` | bg-page `#f8f7f2` | 3.92:1 | non-text (3:1) |
 | focus-ring jade-600 `#098c6e` | bg-selected jade-100 `#e8f5ef` | 3.76:1 | non-text (3:1) |
 | border-control ink-400 `#828c88` | bg-surface `#ffffff` | 3.47:1 | non-text (3:1) |
-| border-control ink-400 `#828c88` | bg-page `#f7f9f8` | 3.28:1 | non-text (3:1) |
+| border-control ink-400 `#828c88` | bg-page `#f8f7f2` | 3.23:1 | non-text (3:1) |
 | amber-800 `#7c5500` | amber-50 `#fff5e1` | 6.15:1 | text |
 | amber-600 (icon) `#b07800` | amber-50 `#fff5e1` | 3.51:1 | non-text (3:1) |
 | blue-700 `#1364b0` | blue-50 `#edf6ff` | 5.53:1 | text |
@@ -122,34 +139,34 @@ The user's suggested palette is kept, with two additions:
 
 | Token | Value | Usage |
 | --- | --- | --- |
-| `jade-50` | `#effaf5` | Faint green wash: hover on selected rows and the current graph node fill. Never a text ground for green text below jade-700. |
+| `jade-50` | `#effaf5` | Faint green for selected results and hovered source rows. Never a text ground for green text below jade-700. |
 | `jade-100` | `#e8f5ef` | Mint. Selected rows, active filter chips, current nav item fill. jade-800 and ink-900 text read on it. |
 | `jade-200` | `#c6e9db` | Border of active filter chips and selected concept chips (decorative; the fill and text carry the state). |
-| `jade-300` | `#97d5be` | Data only: coverage heat step 2 and atlas node tints. Not for text or borders. |
+| `jade-300` | `#97d5be` | Coverage heat step 2 and decorative borders on selected controls. |
 | `jade-400` | `#60ba9d` | Data only: coverage heat step 3. |
 | `jade-500` | `#2ea282` | Data only: coverage heat step 4; progress fill on jade-100 tracks. |
-| `jade-600` | `#098c6e` | DYU green, the brand anchor. Seal mark, focus ring, active nav underline, current graph node border, ready-state dot. 4.21:1 on white: large text and marks only, never small text. |
+| `jade-600` | `#098c6e` | DYU green, the brand anchor. Seal mark, focus ring, active nav underline, search border, ready-state dot. 4.21:1 on white: large text and marks only, never small text. |
 | `jade-700` | `#087b61` | Green for text and fills: links on surface, paper and mint; primary button fill under white text (5.23:1). |
 | `jade-800` | `#065f46` | Deep emerald. Primary button hover; text on jade-100 (6.86:1); selected filter text. |
 | `jade-900` | `#024633` | Primary button pressed; text on jade-200. |
-| `jade-950` | `#052e22` | Deepest green: cover and footer blocks only. |
+| `jade-950` | `#052e22` | Deep forest for display headings and prominent titles. |
 | `ink-0` | `#ffffff` | Surface: panels, result lists, slide and page canvases, inputs. |
 | `ink-25` | `#fbfcfb` | Row hover on surface; table header band. |
-| `ink-50` | `#f7f9f8` | Paper: the app background behind panels. |
+| `ink-50` | `#f7f9f8` | Cool neutral for inactive surfaces. |
 | `ink-100` | `#eef2f0` | Subtle fill: hover on paper, signal tokens, code blocks, disabled controls. |
 | `ink-150` | `#e3e8e6` | Hairline: dividers between rows and panel outlines (decorative). |
 | `ink-200` | `#d4dbd8` | Borders of labelled buttons, filter chips and reference tags (the label identifies the control). |
-| `ink-300` | `#b8c0bc` | Atlas node borders; disabled control borders. |
-| `ink-400` | `#828c88` | Control border for inputs, selects and checkboxes: 3.47:1 on surface, 3.28:1 on paper. |
-| `ink-500` | `#626d69` | Tertiary text: placeholders, hints, counts. 5.37:1 on surface, 5.08:1 on paper, 4.79:1 on mint. |
-| `ink-600` | `#505d58` | Secondary text: metadata, labels, inactive nav. 6.89:1 on surface, 6.52:1 on paper. |
-| `ink-700` | `#394742` | Strong secondary text; curated (ink) atlas edges; text on ink-100 badges. |
+| `ink-300` | `#b8c0bc` | Secondary button outlines and disabled control borders. |
+| `ink-400` | `#828c88` | Control border for inputs, selects and checkboxes: 3.47:1 on surface, 3.23:1 on paper. |
+| `ink-500` | `#626d69` | Tertiary text: placeholders, hints, counts. 5.37:1 on surface, 5.01:1 on paper, 4.79:1 on mint. |
+| `ink-600` | `#505d58` | Secondary text: metadata, labels, inactive nav. 6.89:1 on surface, 6.42:1 on paper. |
+| `ink-700` | `#394742` | Strong secondary text and text on ink-100 badges. |
 | `ink-800` | `#253630` | Passage text in results and the viewer. |
 | `ink-900` | `#182b25` | Primary text and headings on surface, paper and mint (14.88:1 on surface). |
 | `amber-50` | `#fff5e1` | Ground of demo notices and synthetic or simulated badges. |
-| `amber-100` | `#fee4bc` | Border of the demo banner; loading-state halo. |
+| `amber-100` | `#fee4bc` | Border of the demo banner. |
 | `amber-300` | `#efc37e` | Dashed outline of simulated-integration badges. |
-| `amber-600` | `#b07800` | Icons in demo badges and the loading dot (3.51:1 on amber-50). |
+| `amber-600` | `#b07800` | Icons in demo badges (3.51:1 on amber-50). |
 | `amber-800` | `#7c5500` | Text on amber-50 (6.15:1): synthetic and simulated labels, demo banner copy. |
 | `blue-50` | `#edf6ff` | Ground of open-licensed badges and info notices. |
 | `blue-300` | `#98c2f0` | Border of info notices. |
@@ -166,7 +183,17 @@ The user's suggested palette is kept, with two additions:
 | `red-700` | `#ba2b28` | Error text and reject actions on surface (6.06:1) and red-50. |
 | `highlight-100` | `#fff2ab` | Highlighter for matched terms and passages; ink-900 text reads on it (13.1:1). |
 | `highlight-300` | `#ffda5a` | The current match in the viewer while stepping through matches (ink-900 10.9:1). |
-| `bg-page` | `{ink-50}` | App background (paper). |
+| `ivory-25` | `#fdfbf6` | Warm paper for section backgrounds and the home introduction. |
+| `ivory-50` | `#f8f7f2` | Page beneath white reading surfaces and panels. |
+| `ivory-100` | `#f1ede5` | Quiet backgrounds for reference material and context labels. |
+| `umber-700` | `#685945` | Reference materials and neutral academic categories. |
+| `muted-blue-50` | `#e7f0f8` | Teaching material, citations, data and accounting. |
+| `muted-blue-700` | `#335c80` | Teaching material, citations, data and accounting on light surfaces. |
+| `lavender-50` | `#f0ecf9` | Notes, study guides, visual design and image processing. |
+| `lavender-700` | `#654d88` | Notes, design, image processing and dotted related links. |
+| `sage-50` | `#eaf1e3` | Practice activities, mathematics and engineering. |
+| `sage-700` | `#48643d` | Practice activities, mathematics and engineering on light surfaces. |
+| `bg-page` | `{ivory-50}` | Warm ivory page behind white panels. |
 | `bg-surface` | `{ink-0}` | Panels, lists, canvases, inputs. |
 | `bg-subtle` | `{ink-100}` | Hover on paper and quiet fills. |
 | `bg-selected` | `{jade-100}` | Selected rows, active filters and current items. |
@@ -193,7 +220,8 @@ The user's suggested palette is kept, with two additions:
 | Family | Stack | Used for |
 | --- | --- | --- |
 | `display` | "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif | Page-level titles only (`display-xl`, `display-l`, `display-m`) |
-| `sans` | "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif | Everything else. Latin letters render in Plex, Chinese in Noto Sans TC. |
+| `sans` | "IBM Plex Sans", "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif | General interface. Latin letters render in Plex, Chinese in Noto Sans TC. |
+| `graph-en` | "IBM Plex Sans", sans-serif | English graph nodes below 1160 px. Compact college labels use −0.025em tracking to fit the existing slots. |
 | `mono` | "IBM Plex Mono", "Cascadia Mono", Consolas, ui-monospace, monospace | Code and LaTeX source only |
 
 **Loading:**
@@ -205,11 +233,11 @@ The user's suggested palette is kept, with two additions:
 
 | Style | Family | Size / line height | Weight | Use |
 | --- | --- | --- | --- | --- |
-| `display-xl` | display | 44px / 56px | 600 | Homepage headline only. Mobile: 30px/40px. |
-| `display-l` | display | 32px / 42px | 600 | Page titles of resources, concepts, courses and units. Mobile: 24px/32px. |
-| `display-m` | display | 24px / 32px | 600 | Titles of collections, workflow pages and About sections. |
+| `display-xl` | display | 44px / 56px | 700 | Homepage headline only. Mobile uses 32px / 42px. |
+| `display-l` | display | 32px / 42px | 700 | Page titles of resources, concepts, courses and units. The mobile Resource Viewer uses 24px / 32px. |
+| `display-m` | display | 24px / 32px | 700 | Titles of collections, workflow pages and About sections. |
 | `title-l` | sans | 20px / 28px | 600 | Section headings inside a page. |
-| `title-m` | sans | 16px / 24px | 600 | Result titles, panel titles, dialog titles. |
+| `title-m` | sans | 16px / 24px | 600 | Panel and dialog titles. Search result titles use 700 at this size. |
 | `title-s` | sans | 14px / 20px | 600 | Small headings, table headers, facet group names. Sentence case, never all caps. |
 | `input-l` | sans | 18px / 28px | 400 | Text typed into the hero and page search fields. |
 | `body-l` | sans | 16px / 28px | 400 | Reading text: note pages in the viewer, About, guidelines. |
@@ -218,6 +246,11 @@ The user's suggested palette is kept, with two additions:
 | `body-s` | sans | 13px / 20px | 400 | Metadata rows, secondary labels, helper text. |
 | `caption` | sans | 12px / 16px | 500 | Badges, tags and counts. The smallest size; never body copy. |
 | `mono-s` | mono | 13px / 20px | 400 | Code and LaTeX source only. Not for labels or numbers. |
+
+**Contemporary Academic Hybrid (D-84)**
+- Keep the default heading at 600 in the base layer so the display styles can use 700. In bilingual Atlas and Course headings, the English companion uses the sans `title-l` scale at 500.
+- Search results use 700 for the title, 500 for the leading metadata item and 400 for excerpts. Browse metadata uses 500. Keep graph labels and controls at their existing weights.
+- Apply the hero’s tight tracking only in English. Mark Chinese labels that appear inside English pages with `lang="zh-Hant"` and English companions with `lang="en"`. The browser can then choose local glyphs by language if the webfonts are unavailable.
 
 **Typography rules:**
 - The serif appears only at page scale. Any title below 20px uses `sans`.
@@ -406,7 +439,7 @@ Every component below has a live preview in the design system artifact and is st
 | **Badge** | Icon + word | Provenance ×5, license, access ×3, language, cross-language | `kind`, `label` |
 | **Signal** | Small token for why-matched | Text, bold term, meter (4 bars) | `children`, `strength` |
 | **SuggestionChip** | Value, confidence bar, basis | `pencil` (AI, dashed), `ink` (confirmed, check) | `value`, `confidence`, `basis`, `state`, `onAccept`, `onReject` |
-| **AtlasGraph** | Nodes (zh + en), straight edges with heads, legend | Node `default`, `current` (2px `brand`), `ai` (dashed pencil); edges `ink`, `pencil` dashed, `official` 2px green | `center`, `nodes[]`, `edges[]`, `depth` |
+| **AtlasGraph** | Nodes (zh + en), straight edges with heads, legend | Subject tint, current jade, focused neighbors outlined. Curated edges follow §3.1. AI edges use dashed pencil | `center`, `nodes[]`, `edges[]`, `depth` |
 | **Stepper** | Numbered steps with title and description | `done` (green filled check), `current` (mint row, `brand` ring), `upcoming` | `steps[]`, `current` |
 | **Banner** | Icon + one or two sentences + one link | `demo` (amber), `info` (blue), `restricted` (rust), `error` (red) | `kind`, `children` |
 | **EmptyState** | Icon tile, title, direction, one action, related links | Insufficient evidence, empty collection, no access | `title`, `body`, `action`, `related[]` |
@@ -417,7 +450,7 @@ Every component below has a live preview in the design system artifact and is st
 | **Inputs** | Text input, select, checkbox, radio, switch | Focus ring; `nv-field--ai` pencil state for AI-suggested values | as standard |
 | **Table** | `nv-table` with `th scope="col"` header and `th scope="row"` first column | Hairline rows; last row without border | standard table markup |
 | **CommandPalette** | Search input, grouped results (概念, 課程, 最近的搜尋), keyboard hints | Hover and active item; Esc closes | `open`, `onClose` |
-| **Persona switcher** | Avatar + name (虛構) + role | Reviewer and coordinator avatars use blue and amber tints | `persona`, `onChange` |
+| **Persona switcher** | Avatar + name (虛構) + role | Reviewer and coordinator avatars use blue and neutral tints | `persona`, `onChange` |
 
 ---
 

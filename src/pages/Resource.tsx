@@ -38,6 +38,22 @@ export default function ResourcePage() {
   const matches = useMemo(() => (r && allowed && !record && mw ? matchingUnits(r, mw) : []), [r, allowed, record, mw]);
   const units = allowed && !record && r ? r.units : [];
   const cur = units.find((u) => u.number === p);
+  // Keep the selected entry visible within the rail, without scrolling the document.
+  const activeEntry = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const button = activeEntry.current;
+    const list = button?.closest('ol');
+    if (!button || !list) return;
+    const rail = list.closest('nav');
+    const box = button.getBoundingClientRect();
+    if (list.scrollWidth > list.clientWidth) {
+      const bounds = list.getBoundingClientRect();
+      if (box.left < bounds.left || box.right > bounds.right) list.scrollLeft += box.left - bounds.left - (bounds.width - box.width) / 2;
+    } else if (rail && rail.scrollHeight > rail.clientHeight) {
+      const bounds = rail.getBoundingClientRect();
+      if (box.top < bounds.top || box.bottom > bounds.bottom) rail.scrollTop += box.top - bounds.top - (bounds.height - box.height) / 2;
+    }
+  }, [cur]);
   const go = (n: number) => { const x = new URLSearchParams(params); x.set('p', String(n)); setParams(x, { replace: true }); };
   const mIdx = matches.indexOf(p);
   const step = (dir: 1 | -1) => {
@@ -87,17 +103,17 @@ export default function ResourcePage() {
   return (
     <main id="main" className="flex-1 nv-viewer">
       {q && <div style={{ background: 'var(--jade-50)', borderBottom: '1px solid var(--jade-200)' }}>
-        <div className="nv-container flex flex-wrap items-center gap-x-6 gap-y-2" style={{ padding: '10px var(--space-8)' }}>
+        <div className="nv-container nv-viewer__context flex flex-wrap items-center gap-x-6 gap-y-2">
           <button type="button" className="nv-btn nv-btn--ghost nv-btn--sm" onClick={() => (history.length > 1 ? nav(-1) : nav(`/search?q=${encodeURIComponent(q)}`))}><Icon name="ArrowLeft" />{t('viewer.back')}</button>
           {allowed && !record && <span className="body-s" style={{ flex: '1 1 240px', minWidth: 0 }}>{matches.length ? t('viewer.context', { q, n: matches.length }) : t('viewer.matches.none', { q })}</span>}
           {allowed && !record && matches.length > 0 && <span className="flex items-center gap-2"><b className="body-s">{t('viewer.matchPos', { i: mIdx >= 0 ? mIdx + 1 : '–', n: matches.length })}</b>
             <button type="button" className="nv-btn nv-btn--secondary nv-btn--icon nv-btn--sm" aria-label={t('viewer.prevMatch')} onClick={() => step(-1)}><Icon name="ChevronUp" /></button>
             <button type="button" className="nv-btn nv-btn--secondary nv-btn--icon nv-btn--sm" aria-label={t('viewer.nextMatch')} onClick={() => step(1)}><Icon name="ChevronDown" /></button></span>}
         </div></div>}
-      <div className="nv-container" style={{ padding: '20px var(--space-8) 48px' }}>
+      <div className="nv-container nv-viewer__content">
         {m.synthetic_banner && <div className="nv-banner" style={{ marginBottom: 20 }}><Icon name="FlaskConical" />
           <span><strong>{t('viewer.banner.synthetic')}</strong>{ui === 'en' ? ' ' : ''}{course && t('viewer.banner.syntheticDetail', { course: nm(course), source: bannerSource })} <Link to="/about">{t('footer.about')}</Link></span></div>}
-        <nav className="nv-crumbs" aria-label="breadcrumbs">
+        <nav className="nv-crumbs" aria-label={t('nav.breadcrumbs')}>
           {college && <><Link to={`/explore/${college.id}`}>{nm(college)}</Link><Icon name="ChevronRight" /></>}
           {unit && <><Link to={college ? `/explore/${college.id}/${unit.id}` : '/explore'}>{nm(unit)}</Link>{course && <Icon name="ChevronRight" />}</>}
           {course && <Link to={`/course/${course.id}`}>{nm(course)}</Link>}
@@ -135,35 +151,36 @@ export default function ResourcePage() {
             <nav className="nv-viewer__rail" aria-label={t(isSlide ? 'type.slides' : 'viewer.field.type')}>
               <p className="title-s" style={{ margin: '0 0 8px' }}>{t(isSlide ? 'type.slides' : 'viewer.tab.info')}</p>
               <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>{units.map((u) => (
-                <li key={u.number}><button type="button" onClick={() => go(u.number)} aria-current={u.number === p ? 'true' : undefined}
-                  className="flex w-full items-start gap-2 text-left body-s" style={{ padding: '7px 10px', borderRadius: 'var(--radius-md)', background: u.number === p ? 'var(--bg-selected)' : 'transparent', fontWeight: u.number === p ? 600 : 400 }}>
-                  <span style={{ width: 18, textAlign: 'right', color: 'var(--text-tertiary)' }}>{u.number}</span><span style={{ flex: 1 }}>{u.title || refText(u.number)}</span>
-                  {matches.includes(u.number) && <span aria-label={t('a11y.highlight')} style={{ width: 8, height: 8, marginTop: 6, borderRadius: 4, background: 'var(--highlight-300)', boxShadow: '0 0 0 2px var(--amber-100)' }} />}
+                <li key={u.number}><button ref={u.number === p ? activeEntry : undefined} type="button" onClick={() => go(u.number)} aria-current={u.number === p ? 'true' : undefined}
+                  className="nv-viewer__entry flex w-full items-start gap-2 text-left body-s">
+                  <span className="nv-viewer__number">{u.number}</span><span style={{ flex: 1 }}>{u.title || refText(u.number)}</span>
+                  {matches.includes(u.number) && <span aria-label={t('a11y.highlight')} style={{ width: 8, height: 8, marginTop: 6, borderRadius: 4, background: 'var(--highlight-300)', boxShadow: '0 0 0 2px var(--highlight-100)' }} />}
                 </button></li>))}</ol>
             </nav>
             <div className="nv-viewer__stage" ref={stage}>
               {!cur ? <div className="nv-empty"><p className="nv-empty__title">{t('viewer.missingPage', { n: p, total })}</p><button type="button" className="nv-btn nv-btn--secondary" onClick={() => go(units[0].number)}>{t('viewer.toPage1')}</button></div> : (
                 <>
-                  <article className={isSlide ? 'nv-slide' : 'nv-panel'} style={{ zoom: zoom / 100, padding: isSlide ? undefined : '28px 32px', background: 'var(--bg-surface)', ...(isSlide && figs.length ? { display: 'flex', flexDirection: 'column' } : {}) }} lang={m.lang === 'en' ? 'en' : 'zh-Hant'} aria-label={t('a11y.slideCanvas', { n: p, title: cur.title })}>
+                  <div className="nv-viewer__progress" aria-hidden><span style={{ width: `${100 * (units.indexOf(cur) + 1) / total}%` }} /></div>
+                  <article key={cur.number} data-zoomed={zoom > 100 || undefined} className={isSlide ? 'nv-slide' : 'nv-panel'} style={{ zoom: zoom / 100, background: 'var(--bg-surface)', ...(isSlide && figs.length ? { display: 'flex', flexDirection: 'column' } : {}) }} lang={m.lang === 'en' ? 'en' : 'zh-Hant'} aria-label={t('a11y.slideCanvas', { n: p, title: cur.title })}>
                     {cur.title && <h2 className={isSlide ? 'nv-slide__title' : 'title-l'} style={{ marginTop: 0 }}>{cur.title}</h2>}
                     <div className={isSlide ? 'nv-slide__body' : 'body-l'} style={figs.length ? { fontSize: 14, lineHeight: '22px' } : undefined}><Prose text={cur.text} highlight={hl} /></div>
                     {figs.length > 0 && <div style={{ flex: '1 1 auto', minHeight: 0, display: 'flex', justifyContent: 'center', marginTop: 8 }}>{figs.map((f) => <img key={f.src} src={`${import.meta.env.BASE_URL}${f.src}`} alt={f.alt} style={{ display: 'block', maxWidth: '100%', maxHeight: '100%', height: isSlide ? '100%' : 'auto', objectFit: 'contain' }} />)}</div>}
                     {isSlide && <div className="nv-slide__foot"><span>{nm(course)}</span><span>{t('viewer.slideOf', { n: p, total })}</span></div>}
                   </article>
                   {figs.length > 0 && caption && <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-secondary)' }}>{t('viewer.figureCaption', { caption: caption.split('｜')[ui === 'zh' ? 0 : 1] || caption })}</p>}
-                  <div className="flex flex-wrap items-center gap-3" style={{ margin: '14px 0' }}>
+                  <div className="nv-viewer__controls flex flex-wrap items-center gap-3">
                     <button type="button" className="nv-btn nv-btn--secondary nv-btn--icon nv-btn--sm" aria-label={t('nav.back')} disabled={units[0].number === p} onClick={() => go(units[units.findIndex((u) => u.number === p) - 1].number)}><Icon name="ChevronLeft" /></button>
                     <span className="body-s">{t('viewer.slideOf', { n: p, total })}</span>
                     <button type="button" className="nv-btn nv-btn--secondary nv-btn--icon nv-btn--sm" aria-label={t('nav.next')} disabled={units[units.length - 1].number === p} onClick={() => go(units[units.findIndex((u) => u.number === p) + 1].number)}><Icon name="ChevronRight" /></button>
-                    <span className="flex items-center gap-1 body-s" aria-label={t('viewer.zoom')}><button type="button" className="nv-btn nv-btn--ghost nv-btn--icon nv-btn--sm" aria-label="−" onClick={() => setZoom((z) => Math.max(50, z - 25))}>−</button>{zoom}%<button type="button" className="nv-btn nv-btn--ghost nv-btn--icon nv-btn--sm" aria-label="+" onClick={() => setZoom((z) => Math.min(200, z + 25))}>+</button></span>
+                    <span className="flex items-center gap-1 body-s" aria-label={t('viewer.zoom')}><button type="button" className="nv-btn nv-btn--ghost nv-btn--icon nv-btn--sm" aria-label={t('viewer.zoomOut')} onClick={() => setZoom((z) => Math.max(50, z - 25))}>{t('viewer.minus')}</button>{t('viewer.zoomPct', { n: zoom })}<button type="button" className="nv-btn nv-btn--ghost nv-btn--icon nv-btn--sm" aria-label={t('viewer.zoomIn')} onClick={() => setZoom((z) => Math.min(200, z + 25))}>{t('viewer.plus')}</button></span>
                     <label className="nv-input flex items-center gap-2" style={{ flex: '1 1 200px', maxWidth: 280, padding: '4px 10px' }}><Icon name="Search" />
                       <input value={find} onChange={(e) => setFind(e.target.value)} placeholder={t('viewer.findInDoc')} aria-label={t('viewer.findInDoc')} style={{ border: 0, outline: 0, background: 'transparent', flex: 1, minWidth: 0 }} />
                       {find.trim() && <span className="body-s">{t('viewer.find.count', { n: findHits.length })}</span>}</label>
                     {find.trim() && findHits.length > 0 && <span className="flex flex-wrap gap-1">{findHits.slice(0, 8).map((n) => <button key={n} type="button" className="nv-ref" onClick={() => go(n)}><span className="nv-ref__num">{n}</span></button>)}</span>}
                     <button type="button" className="nv-btn nv-btn--ghost nv-btn--sm" onClick={() => stage.current?.requestFullscreen?.().catch(() => {})}>{t('viewer.fullscreen')}</button>
                   </div>
-                  <section className="nv-panel" style={{ padding: '16px 20px' }}>
-                    <div className="flex items-center justify-between"><h2 className="title-s" style={{ margin: 0 }}>{t(isSlide ? 'viewer.cite.title' : 'viewer.cite.titlePage')}</h2>
+                  <section className="nv-panel nv-viewer__citation">
+                    <div className="flex items-center justify-between"><h2 className="title-s" style={{ margin: 0 }}><Icon name="Quote" />{t(isSlide ? 'viewer.cite.title' : 'viewer.cite.titlePage')}</h2>
                       <button type="button" className="nv-btn nv-btn--ghost nv-btn--sm" onClick={() => copy(citation)}><Icon name="Copy" />{t('viewer.cite.copy')}</button></div>
                     <p className="body" style={{ margin: '8px 0 0' }}>{citation}</p>
                   </section>
@@ -179,7 +196,7 @@ export default function ResourcePage() {
                 <Tabs.Trigger value="related" className="nv-tab">{t('viewer.tab.related')} <span className="nv-tab__count">{related.length}</span></Tabs.Trigger>
               </Tabs.List>
               <Tabs.Content value="info" style={{ padding: '14px 18px' }}>
-                {q && cur && allowed && !record && (() => { const w = hitsIn(`${cur.title} ${cur.text} ${cur.captions.join(' ')}`, mw!); return w.length ? <div style={{ marginBottom: 14 }}><p className="title-s" style={{ margin: '0 0 6px' }}>{t('viewer.why')}</p><div className="nv-why">{w.slice(0, 4).map((x) => <span key={x} className="nv-signal"><b>{x}</b></span>)}</div></div> : null; })()}
+                {q && cur && allowed && !record && (() => { const w = hitsIn(`${cur.title} ${cur.text} ${cur.captions.join(' ')}`, mw!); return w.length ? <div className="nv-viewer__why"><p className="title-s" style={{ margin: '0 0 6px' }}>{t('viewer.why')}</p><div className="nv-why">{w.slice(0, 4).map((x) => <span key={x} className="nv-signal"><b>{x}</b></span>)}</div></div> : null; })()}
                 <dl className="nv-viewer__dl">
                   {course && <><dt>{t('viewer.field.course')}</dt><dd><Link className="nv-link" to={`/course/${course.id}`}>{nm(course)}</Link></dd></>}
                   {unit && <><dt>{t('viewer.field.unit')}</dt><dd>{nm(unit)}</dd></>}
