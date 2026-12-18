@@ -9,7 +9,7 @@ import { useT } from '../i18n/t';
 import { useSettings } from '../store/settings';
 import { useData } from '../data/store';
 import { ProvenanceBadge, LicenseBadge, AccessBadge } from '../components/common/Badges';
-import { CourseBridge } from '../components/course/Bridge';
+import { BridgeIf, CourseBridge } from '../components/course/Bridge';
 
 export default function CoursePage() {
   const t = useT(); const ui = useSettings((s) => s.ui); const persona = useSettings((s) => s.persona);
@@ -96,8 +96,8 @@ export default function CoursePage() {
               <div className="nv-banner" style={{ marginTop: 16 }}><Icon name="FlaskConical" /><span>{t('course.simNote')}</span></div>
             </div>
             <aside className="nv-split__side">
-              <section className="nv-panel nv-bridge-panel" style={{ padding: 20 }}><h2 className="title-s" style={{ margin: '0 0 8px' }}><Icon name="Network" />{t('bridge.title')}</h2>
-                <CourseBridge id={id} compact /></section>
+              <BridgeIf id={id}><section className="nv-panel nv-bridge-panel" style={{ padding: 20 }}><h2 className="title-s" style={{ margin: '0 0 8px' }}><Icon name="Network" />{t('bridge.title')}</h2>
+                <CourseBridge id={id} compact /></section></BridgeIf>
               <section className="nv-panel" style={{ padding: 20 }}><h2 className="title-s" style={{ margin: '0 0 8px' }}><Icon name="Network" />{t('course.concepts')}</h2>{conceptChips}
                 <p className="body-s" style={{ margin: '8px 0 0', color: 'var(--text-tertiary)' }}>{t('course.concepts.note')}</p></section>
               <section className="nv-panel" style={{ padding: 20 }}><h2 className="title-s" style={{ margin: '0 0 8px' }}>{t('course.tab.relations')}</h2>{relations}</section>

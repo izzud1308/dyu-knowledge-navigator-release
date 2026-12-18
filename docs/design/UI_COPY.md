@@ -121,8 +121,8 @@ Status: Phase 4 · Date: 2026-12-11
 
 | Key | zh-TW | en |
 | --- | --- | --- |
-| home.title | 分享一次，全校找得到。／有授權、有審核，留得下來。 | Share once, find it across DYU. / Licensed, reviewed and kept. |
-| home.lead | TronClass 管每一門課；知識導航管課程之間：保存師生願意分享的教材，記下授權與審核，再用概念把不同課程連起來。AI 語意搜尋依意思比對，用日常說法提問也找得到。 | TronClass runs each course. Navigator handles what lies between courses: it keeps the material teachers and students choose to share, records its licence and review, and links courses through concepts. AI semantic search matches by meaning, so everyday questions find it. |
+| home.title | 卡住的觀念，別門課教過。／AI 找到講它的那一頁。 | Stuck on a concept? / AI finds where another course explains it. |
+| home.lead | 用自己的話問，AI 語意搜尋從全校分享的教材中找出講到它的那一頁；知識地圖告訴你它在哪門課教、要先懂什麼。TronClass 管每一門課，知識導航管課程之間：教材有授權、有審核，學期結束也留得下來。 | Ask in your own words. AI semantic search finds the page in DYU's shared material that explains it, and the Knowledge Atlas shows which course teaches it and what to learn first. TronClass runs each course; Navigator handles what lies between them, with licensed, reviewed material that stays after the semester ends. |
 | home.hint | 中英文皆可 | Chinese or English |
 | home.stats | 36 份資源，19 門課程，5 個學期 | 36 resources, 19 courses, 5 semesters |
 | home.try | 試試看 | Try |

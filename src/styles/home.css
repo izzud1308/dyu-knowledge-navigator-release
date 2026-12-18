@@ -20,7 +20,9 @@
 }
 .nv-home__stats { color: var(--jade-800); min-height: 20px; }
 .nv-home__stats::after { content: ""; width: 36px; height: 1px; background: var(--jade-400); }
-.nv-home h1 { margin: var(--space-4) 0 0; color: var(--jade-950); }
+.nv-home h1 { margin: var(--space-4) 0 0; color: var(--jade-950); text-wrap: balance; }
+/* CJK: break only after punctuation, never inside a phrase */
+.nv-home h1:lang(zh) { word-break: keep-all; }
 .nv-home h1:lang(en) { letter-spacing: -.025em; }
 .nv-home h1 span { display: block; color: var(--jade-700); text-wrap: balance; }
 .nv-home__lead { margin: var(--space-4) 0 var(--space-6); color: var(--text-secondary); max-width: 56ch; text-wrap: pretty; }

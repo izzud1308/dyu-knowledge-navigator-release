@@ -1,6 +1,7 @@
 // Course bridge (D-88): what a course assumes and where it leads, across DYU. For each concept of the course, the
 // curated prerequisite edges (concept_edges.json, accepted) to concepts the course does not teach, where DYU teaches
 // those concepts (course_concepts.json), and the first material the persona may open on each. Display only.
+import type React from 'react';
 import { Link } from 'react-router-dom';
 import { Icon } from '../ui/Icon';
 import { useT } from '../../i18n/t';
@@ -22,6 +23,12 @@ export function useBridge(id: string) {
   const before = uniq(prereq.filter((e) => mine.has(e.to) && !mine.has(e.from)).map((e) => ({ k: e.from, via: e.to, courses: taught(e.from), rid: firstRead(e.from) })));
   const after = uniq(prereq.filter((e) => mine.has(e.from) && !mine.has(e.to)).map((e) => ({ k: e.to, via: e.from, courses: taught(e.to), rid: firstRead(e.to) })));
   return { before, after };
+}
+
+// Render children only when the course has at least one prerequisite or follow-on, so pages never lead with an empty panel.
+export function BridgeIf({ id, children }: { id: string; children: React.ReactNode }) {
+  const b = useBridge(id);
+  return b && b.before.length + b.after.length > 0 ? <>{children}</> : null;
 }
 
 export function CourseBridge({ id, compact = false }: { id: string; compact?: boolean }) {

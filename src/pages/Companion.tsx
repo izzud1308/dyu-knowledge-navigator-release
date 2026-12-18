@@ -7,7 +7,7 @@ import { Icon, TYPE_ICON } from '../components/ui/Icon';
 import { useT } from '../i18n/t';
 import { useSettings } from '../store/settings';
 import { useData } from '../data/store';
-import { CourseBridge } from '../components/course/Bridge';
+import { BridgeIf, CourseBridge } from '../components/course/Bridge';
 import { ResourceTitle } from '../components/common/Translation';
 
 export default function Companion() {
@@ -38,8 +38,8 @@ export default function Companion() {
             <Icon name="Search" />
             <input className="nv-searchfield__input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('companion.ask')} aria-label={t('companion.ask')} />
           </form>
-          <p className="title-s nv-companion__h">{t('companion.bridge')}</p>
-          <CourseBridge id={id} compact />
+          <BridgeIf id={id}><p className="title-s nv-companion__h">{t('companion.bridge')}</p>
+          <CourseBridge id={id} compact /></BridgeIf>
           <p className="title-s nv-companion__h">{t('companion.cohort')}</p>
           {shared.length === 0 ? <p className="body-s" style={{ color: 'var(--text-secondary)' }}>{t('course.empty')}</p> :
             <ul className="nv-bridge__list">{shared.map((r) => <li key={r.meta.id} className="nv-bridge__row"><span className="flex items-start gap-2"><Icon name={TYPE_ICON[r.meta.type] || 'FileText'} />
