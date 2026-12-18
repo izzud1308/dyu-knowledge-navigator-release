@@ -123,7 +123,7 @@ Status: Phase 4 · Date: 2026-12-11
 | Key | zh-TW | en |
 | --- | --- | --- |
 | home.title | 這門課要先懂什麼？／AI 找出大葉哪門課教過。 | What does this course expect you to know? / AI finds where DYU already teaches it. |
-| home.lead | 知識導航把大葉的課程連成一張知識地圖。用自己的話問，AI 語意搜尋找到概念和講到它的那一頁；上課前，準備度檢查依你的回答排出閱讀路徑；系所可以看到可能的跨系重複與先修落差。與 TronClass 互補：TronClass 支援每門課的教學，知識導航負責課程之間。 | Navigator maps DYU's courses into one knowledge map. Ask in your own words and AI semantic search finds the concept and the page that explains it; before a course, the readiness check turns your answers into a reading path; departments see possible overlaps and prerequisite gaps. It complements TronClass, which supports teaching in each course, by handling what lies between courses. |
+| home.lead | 知識導航結合 AI 學術探索與課程智慧，把大葉的課程連成一張知識地圖。用自己的話問，AI 語意搜尋找到概念和講到它的那一頁；上課前，準備度檢查依你的回答排出閱讀路徑；系所可以看到可能的跨系重複與先修落差。與 TronClass 互補：TronClass 支援每門課的教學，知識導航負責課程之間。 | Navigator combines AI-powered academic discovery with curriculum intelligence, mapping DYU's courses into one knowledge map. Ask in your own words and AI semantic search finds the concept and the page that explains it; before a course, the readiness check turns your answers into a reading path; departments see possible overlaps and prerequisite gaps. It complements TronClass, which supports teaching in each course, by handling what lies between courses. |
 | home.hint | 中英文皆可 | Chinese or English |
 | home.stats | 36 份資源，19 門課程，5 個學期 | 36 resources, 19 courses, 5 semesters |
 | home.try | 試試看 | Try |
