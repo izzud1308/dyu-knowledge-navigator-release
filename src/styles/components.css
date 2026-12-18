@@ -477,3 +477,9 @@
 .nv-curr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
 @media (max-width: 960px) { .nv-curr { grid-template-columns: 1fr; } }
 .nv-ready__path .nv-step__num { flex: none; }
+
+.nv-curr__flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.nv-curr__node { display: inline-flex; flex-direction: column; gap: 2px; padding: 6px 10px; border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-subtle); }
+.nv-curr__dept { color: var(--text-secondary); font-weight: 600; }
+.nv-curr__flow > svg { color: var(--text-tertiary); flex: none; }
+@media (max-width: 600px) { .nv-topbar .nv-translation__text { display: none; } .nv-topbar__right { gap: 4px; } .nv-topbar .nv-translation { gap: 0; } }

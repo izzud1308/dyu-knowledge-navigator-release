@@ -52,9 +52,14 @@ export default function Curriculum() {
           <ul className="nv-bridge__list">{gaps.map((g) => (
             <li key={g.unit + g.k} className="nv-bridge__row">
               <div className="flex flex-wrap items-center gap-2"><span className="nv-badge">{t('curr.check')}</span><span className="title-s">{unitName(g.unit)}</span></div>
-              <p className="body-s" style={{ margin: '6px 0 0' }}>{join(g.courses.map(courseLink))} {t('curr.gaps.assume')}{' '}
-                <Link className="nv-qchip nv-qchip--concept" data-domain={K[g.k]?.domain} style={{ paddingRight: 10 }} to={`/concept/${g.k}`}>{lab(g.k)}</Link></p>
-              <p className="body-s nv-bridge__where"><Icon name="Landmark" size={14} />{g.elsewhere.length ? <>{t('curr.gaps.elsewhere')} {join(g.elsewhere.map((c) => <>{courseLink(c)}<span className="nv-badge nv-bridge__cross">{unitName(unitOf(c))}</span></>))}</> : t('curr.gaps.nowhere')}</p>
+              <div className="nv-curr__flow" aria-label={t('curr.gaps.assume')}>
+                <span className="nv-curr__node"><span className="nv-curr__dept body-s">{unitName(g.unit)}</span><span>{join(g.courses.map(courseLink))}</span></span>
+                <Icon name="ArrowRight" size={16} />
+                <Link className="nv-qchip nv-qchip--concept" data-domain={K[g.k]?.domain} style={{ paddingRight: 10 }} to={`/concept/${g.k}`}>{lab(g.k)}</Link>
+                <Icon name="ArrowLeft" size={16} />
+                {g.elsewhere.length ? <span className="nv-curr__node"><span className="nv-curr__dept body-s">{t('curr.gaps.elsewhere')} {[...new Set(g.elsewhere.map((c) => unitName(unitOf(c))))].join('、')}</span><span>{join(g.elsewhere.map(courseLink))}</span></span>
+                  : <span className="body-s">{t('curr.gaps.nowhere')}</span>}
+              </div>
               <p className="body-s" style={{ margin: '4px 0 0' }}><Link className="nv-link inline-flex items-center gap-1" to={`/course/${g.courses[0]}`}><Icon name="Route" size={14} />{t('curr.gaps.path', { c: nm(M.courseById[g.courses[0]]) })}</Link></p>
             </li>))}</ul>
         </section>
@@ -66,7 +71,7 @@ export default function Curriculum() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link className="nv-qchip nv-qchip--concept" data-domain={K[o.k]?.domain} style={{ paddingRight: 10 }} to={`/concept/${o.k}`}>{lab(o.k)}</Link>
                 <span className="body-s" style={{ color: 'var(--text-secondary)' }}>{t('curr.ov.count', { c: o.cs.length, u: o.units.length, r: nRes(o.k) })}</span></div>
-              <p className="body-s" style={{ margin: '6px 0 0' }}>{o.units.map((u, i) => <span key={u}>{i > 0 && '；'}<b>{unitName(u)}</b>：{join(o.cs.filter((c) => unitOf(c) === u).map(courseLink))}</span>)}</p>
+              <div className="nv-curr__flow">{o.units.map((u) => <span key={u} className="nv-curr__node"><span className="nv-curr__dept body-s">{unitName(u)}</span><span>{join(o.cs.filter((c) => unitOf(c) === u).map(courseLink))}</span></span>)}</div>
             </li>))}</ul>
         </section>
       </div>

@@ -173,6 +173,8 @@ Each interface shows one example in the other language, so every homepage shows 
 | mode.loadingHint (Home) | 可以先搜尋 | You can search now |
 | mode.failed | 關鍵字＋概念（語意模型無法載入） | Keyword + concepts (semantic model unavailable) |
 | mode.off | 關鍵字＋概念（已關閉語意模型） | Keyword + concepts (semantic model turned off) |
+| mode.enable | 啟用 AI 語意搜尋 | Turn on AI semantic search |
+| mode.enableHint | 一次下載約 135 MB 的模型，之後存在這個瀏覽器；問題留在你的裝置上。 | Downloads a model of about 135 MB once and keeps it in this browser; your questions stay on your device. |
 | mode.reranked (screen reader) | 結果已依語意更新 | Results updated with semantic ranking |
 | understand.label | 理解為 | Understood as |
 | understand.concept | 概念 | Concept |
@@ -588,11 +590,11 @@ Seeded collections (P-CHEN, demo reset):
 | --- | --- | --- |
 | set.title | 設定 | Settings |
 | set.sections | 語言／示範身分／語意搜尋／AI 說明／資料與隱私／無障礙 | Language / Demo persona / Semantic search / AI explanations / Data and privacy / Accessibility |
-| translation.label | AI 學術內容翻譯 | AI academic content translation |
-| translation.short | AI 翻譯 | AI translation |
-| translation.badge | AI 譯文 | AI-translated |
+| translation.label | AI 學術內容翻譯（預先產生的示範譯文） | AI academic content translation (pre-generated demo translations) |
+| translation.short | AI 譯文 | AI translation |
+| translation.badge | AI 譯文（預先產生） | AI translation (pre-generated) |
 | translation.original | 僅有原文 | Original only |
-| translation.hint | 開啟後，已備妥的公開教材譯文會跟著介面語言顯示。關閉可看原文。AI 譯文可能有誤，來源摘錄和引用不變。 | Turn this on to read available translations in your interface language. Turn it off for the original. AI translations may contain errors. Source quotes and citations stay unchanged. |
+| translation.hint | 切換教材內容的原文與譯文：中文教材譯成英文、英文教材譯成中文，跟著介面語言。譯文是事先用 AI 產生並存在資料集中的示範，不是即時翻譯，可能有誤；來源摘錄和引用一律保留原文。 | Switch course material between the original and a translation: Chinese material into English and English material into Chinese, following the interface language. Translations were generated with AI in advance and stored with the demo data, not translated live, and may contain errors; source excerpts and citations always keep the original. |
 | set.lang.ui | 介面語言 | Interface language |
 | set.lang.uiHint | 所有頁面、按鈕與提示都會切換。 | Every page, button and hint switches. |
 | set.lang.results | 結果語言偏好 | Preferred result language |

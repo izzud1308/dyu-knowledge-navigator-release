@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import * as Menu from '@radix-ui/react-dropdown-menu';
+import { TranslationToggle } from './Translation';
 import { Icon } from '../ui/Icon';
 import { useT } from '../../i18n/t';
 import { useSettings } from '../../store/settings';
@@ -27,6 +28,7 @@ export function TopBar() {
       </nav>
       <div className="nv-topbar__right">
         {showQuick && <Link className="nv-quicksearch" to="/search" aria-label={t('quick.label')}><Icon name="Search" /><span className="nv-quicksearch__label">{t('quick.label')}</span><kbd className="nv-kbd">{t('quick.kbd')}</kbd></Link>}
+        <TranslationToggle />
         <span className="nv-seg" role="group" aria-label={t('lang.label')}>
           <button type="button" lang="zh-Hant" className={`nv-seg__opt${ui === 'zh' ? ' is-active' : ''}`} aria-pressed={ui === 'zh'} onClick={() => setUi('zh')}>{t('lang.zhShort')}</button>
           <button type="button" lang="en" className={`nv-seg__opt${ui === 'en' ? ' is-active' : ''}`} aria-pressed={ui === 'en'} onClick={() => setUi('en')}>{t('lang.enShort')}</button>

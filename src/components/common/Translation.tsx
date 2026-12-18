@@ -14,7 +14,7 @@ export function TranslationToggle({ compact = false }: { compact?: boolean }) {
     onCheckedChange={change} aria-label={t('translation.label')}><Switch.Thumb /></Switch.Root>;
   return compact ? control : (
     <label className="nv-translation flex items-center gap-2 body-s" title={t('translation.hint')}>
-      {control}{t('translation.short')}
+      {control}<span className="nv-translation__text">{t('translation.short')}</span>
     </label>
   );
 }
