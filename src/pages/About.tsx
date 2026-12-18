@@ -21,6 +21,7 @@ export default function About() {
         <tbody>{[1, 2, 3, 4, 5].map((i) => <tr key={i}><td>{t(`about.tc.row.${i}.a`)}</td><td>{t(`about.tc.row.${i}.tc`)}</td><td>{t(`about.tc.row.${i}.nav`)}</td></tr>)}</tbody></table></div>
       <div className="nv-banner nv-banner--semantic" role="note" style={{ margin: '12px 0' }}><Icon name="Plug" /><span className="body-s">{t('about.tc.bridge')}</span></div>
       <p className="body">{t('about.tc.owner')}</p>
+      <p className="body"><Link className="nv-link" to="/companion/MDC-DIP">{t('about.tc.demo')}</Link></p>
       <p className="body-s" style={{ color: 'var(--text-secondary)', marginBottom: 32 }}>{t('about.tc.note')}</p>
       <h2 className="title-l">{t('about.table')}</h2>
       <div className="nv-panel" style={{ overflowX: 'auto' }}><table className="nv-table" style={{ width: '100%' }}>

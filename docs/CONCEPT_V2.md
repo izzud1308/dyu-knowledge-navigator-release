@@ -45,3 +45,11 @@
 | Related-concept chips come only from results that can show why they matched | Search empty state |
 
 Unchanged: search pipeline, τ, data, features, visual identity.
+
+## Experiment (D-88, branch `experiment-bridge`)
+
+- **Course bridge** on every course page: what the course assumes and where it leads, where DYU teaches those
+  concepts, and the first material to read. Example: 數位影像處理 (Design and Arts) assumes 傅立葉分析, taught in
+  工程數學 (Engineering).
+- **LMS companion (simulated):** `#/companion/:id` shows Navigator as a side panel next to a generic course page:
+  cross-course search, the course bridge, and what earlier cohorts shared. Linked from the course page and About.

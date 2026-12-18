@@ -453,3 +453,22 @@
   .nv-mode { white-space: normal; }
   .nv-sugg { white-space: normal; flex-wrap: wrap; height: auto; min-height: 30px; padding-top: 4px; padding-bottom: 4px; max-width: 100%; }
 }
+
+/* Course bridge and LMS companion (D-88) */
+.nv-bridge__h { display: flex; align-items: center; gap: 6px; margin: 4px 0 6px; color: var(--jade-800); }
+.nv-bridge__list { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.nv-bridge__row { display: flex; flex-direction: column; gap: 4px; padding-bottom: 8px; border-bottom: 1px solid var(--border-hairline); }
+.nv-bridge__row:last-child { border-bottom: 0; }
+.nv-bridge__via { color: var(--text-secondary); }
+.nv-bridge__where, .nv-bridge__read { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; color: var(--text-secondary); }
+.nv-bridge__cross { background: var(--jade-50); color: var(--jade-800); border-color: var(--jade-200); margin-left: 4px; }
+.nv-companion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: var(--space-5); align-items: start; }
+.nv-companion__lms { border: 1px dashed var(--border-strong, var(--border-hairline)); border-radius: var(--radius-lg); padding: var(--space-5); background: var(--bg-sunken, var(--bg-surface)); }
+.nv-companion__lmsbar { display: flex; align-items: center; gap: 8px; color: var(--text-tertiary); }
+.nv-companion__week { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid var(--border-hairline); }
+.nv-companion__panel { padding: var(--space-5); box-shadow: var(--shadow-2); }
+.nv-companion__brand { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; }
+.nv-companion__logo { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--jade-700); color: var(--text-on-action); }
+.nv-companion__search { margin-bottom: 12px; }
+.nv-companion__h { margin: 12px 0 6px; }
+@media (max-width: 879.98px) { .nv-companion { grid-template-columns: minmax(0, 1fr); } .nv-companion__panel { order: -1; } }

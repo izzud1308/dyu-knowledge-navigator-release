@@ -637,6 +637,29 @@ Seeded collections (P-CHEN, demo reset):
 | about.privacy.body | 沒有帳號、分析或追蹤工具。搜尋、收藏與投稿都只存在你的瀏覽器，可在設定中清除。字型由 Google Fonts 載入；語意模型在第一次使用時由 Hugging Face 下載，執行元件隨網站一起提供。查詢內容不會送出。 | No accounts, analytics or tracking. Searches, collections and submissions stay in your browser and can be cleared in Settings. Fonts load from Google Fonts; the semantic model downloads from Hugging Face on first use, and its runtime is served with the site. Your queries are never sent. |
 | about.participant | 參賽者 | Participant |
 | about.participant.body | Izzudin Priyambodo，大葉大學電機工程學系（個人參賽） | Izzudin Priyambodo, Department of Electrical Engineering, Da-Yeh University (individual entry) |
+| bridge.title | 先修與後續：在大葉哪裡學 | Before and after: where DYU teaches it |
+| bridge.before | 開始之前先懂 | Know this first |
+| bridge.after | 學完可以接著學 | Where it leads next |
+| bridge.needFor | 是「{c}」的先備 | needed for "{c}" |
+| bridge.buildsOn | 建立在「{c}」之上 | builds on "{c}" |
+| bridge.taughtIn | 開課： | Taught in: |
+| bridge.read | 先讀： | Read first: |
+| bridge.none | 示範資料沒有為這門課的概念標出先修或後續關係。 | The demo data marks no prerequisites or follow-ons for this course's concepts. |
+| bridge.note | 先修關係由作者整理（概念地圖），開課資料依課名對應，尚未經教師或課綱確認。 | Prerequisites come from the author-curated Concept Atlas, matched to courses by name; not yet confirmed by teachers or syllabi. |
+| companion.try | 在學習平台中的樣子（模擬） | See it inside a learning platform (simulated) |
+| companion.title | 在課程頁旁邊的知識導航 | Navigator beside the course page |
+| companion.lead | 學生不必離開課程頁：右側面板依這門課的概念，顯示先修在大葉哪裡教、學長姐留下的教材，以及跨課程搜尋。 | Students stay on their course page: the side panel shows where DYU teaches the course's prerequisites, what earlier cohorts shared, and cross-course search. |
+| companion.sim | 模擬畫面：左側是一般學習平台課程頁的示意，不是 TronClass 的實際畫面，也沒有任何串接。右側面板的內容是真的，依目前身分的權限顯示。 | Simulated view: the left side is a generic learning-platform course page, not a real TronClass screen, and nothing is connected. The panel on the right is real and follows the current persona's permissions. |
+| companion.lms | 學習平台課程頁（示意） | Learning-platform course page (placeholder) |
+| companion.lmsNote | 課程內容由學習平台管理，這裡只用灰色區塊表示。 | Course content stays in the learning platform; grey blocks stand in for it here. |
+| companion.week | 第 {n} 週 | Week {n} |
+| companion.panel | 大葉知識導航 | DYU Knowledge Navigator |
+| companion.ask | 用自己的話問，搜尋全校教材 | Ask in your own words across DYU |
+| companion.bridge | 這門課的先修與後續 | Before and after this course |
+| companion.cohort | 這門課過去分享的教材 | Shared in this course before |
+| companion.share | 分享到知識導航 | Share to Navigator |
+| companion.open | 開啟完整課程頁 | Open the full course page |
+| about.tc.demo | 看看嵌入學習平台的樣子（模擬） | See how it would sit inside a learning platform (simulated) |
 | about.tc.title | 與 TronClass 的分工 | How this fits with TronClass |
 | about.tc.lead | TronClass 是大葉的數位學習平台，依課程與學期組織教學。知識導航不取代它，只處理課程之間的事。 | TronClass is DYU's learning platform, organised by course and semester. Navigator does not replace it; it handles what lies between courses. |
 | about.tc.col.aspect | 面向 | Aspect |

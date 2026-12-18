@@ -10,6 +10,7 @@ import About from '../pages/About';
 import ResourcePage from '../pages/Resource';
 import ConceptPage from '../pages/Concept';
 import CoursePage from '../pages/Course';
+import Companion from '../pages/Companion';
 import ExplorePage from '../pages/Explore';
 import ContributePage, { ContributeDone } from '../pages/Contribute';
 import ReviewPage from '../pages/Review';
@@ -77,6 +78,7 @@ export default function App() {
     <Route path="r/:id" element={<ResourcePage />} />
     <Route path="concept/:id" element={<ConceptPage />} />
     <Route path="course/:id" element={<CoursePage />} />
+    <Route path="companion/:id" element={<Companion />} />
     <Route path="contribute/done" element={<ContributeDone />} />
     <Route path="contribute/:step" element={<ContributePage />} />
     <Route path="contribute" element={<ContributePage />} />
