@@ -94,7 +94,7 @@ The other-service columns summarize the earlier public-documentation review. Mis
 
 **The closest general-purpose alternative.** Gemini and NotebookLM are included at no cost in Google Workspace for Education. They are strong at explaining sources a student *already has*. They cannot discover DYU material the student has never seen, which is the gap Navigator targets.
 
-**Long-term positioning.** TronClass runs the course. Uedu tutors inside a course. The library finds published literature. **Navigator finds DYU's own knowledge across all of them, and keeps it.**
+**Long-term positioning.** Navigator complements existing platforms: TronClass supports teaching in each course, Uedu offers in-course tutoring and the library finds published literature. **Navigator adds cross-course discovery and preservation of DYU's own shared material.**
 (ZH: TronClass 管課程，Uedu 教單一課程，圖書館找出版文獻；**知識導航**跨越它們找到大葉自己的知識，並把它留下來。)
 
 **Uedu policy.** Uedu is a benchmark, not a dependency. DYU-wide adoption is unverified. Navigator may offer a hand-off link to Uedu, but no feature requires it.

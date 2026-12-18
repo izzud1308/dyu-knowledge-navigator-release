@@ -122,7 +122,7 @@ Status: Phase 4 · Date: 2026-12-11
 | Key | zh-TW | en |
 | --- | --- | --- |
 | home.title | 卡住的觀念，別門課教過。／AI 找到講它的那一頁。 | Stuck on a concept? / AI finds where another course explains it. |
-| home.lead | 用自己的話問，AI 語意搜尋從全校分享的教材中找出講到它的那一頁；知識地圖告訴你它在哪門課教、要先懂什麼。TronClass 管每一門課，知識導航管課程之間：教材有授權、有審核，學期結束也留得下來。 | Ask in your own words. AI semantic search finds the page in DYU's shared material that explains it, and the Knowledge Atlas shows which course teaches it and what to learn first. TronClass runs each course; Navigator handles what lies between them, with licensed, reviewed material that stays after the semester ends. |
+| home.lead | 用自己的話問，AI 語意搜尋從全校分享的教材中找出講到它的那一頁；知識地圖告訴你它在哪門課教、要先懂什麼。知識導航與 TronClass 互補：TronClass 支援每門課的教學，知識導航負責跨課程的知識發現與保存，教材有授權、有審核，學期結束也找得到。 | Ask in your own words. AI semantic search finds the page in DYU's shared material that explains it, and the Knowledge Atlas shows which course teaches it and what to learn first. Navigator complements TronClass: TronClass supports teaching in each course, while Navigator handles cross-course discovery and preservation, with licensed, reviewed material that stays findable after the semester. |
 | home.hint | 中英文皆可 | Chinese or English |
 | home.stats | 36 份資源，19 門課程，5 個學期 | 36 resources, 19 courses, 5 semesters |
 | home.try | 試試看 | Try |
@@ -661,25 +661,25 @@ Seeded collections (P-CHEN, demo reset):
 | companion.open | 開啟完整課程頁 | Open the full course page |
 | about.tc.demo | 看看嵌入學習平台的樣子（模擬） | See how it would sit inside a learning platform (simulated) |
 | about.tc.title | 與 TronClass 的分工 | How this fits with TronClass |
-| about.tc.lead | TronClass 是大葉的數位學習平台，依課程與學期組織教學。知識導航不取代它，只處理課程之間的事。 | TronClass is DYU's learning platform, organised by course and semester. Navigator does not replace it; it handles what lies between courses. |
+| about.tc.lead | TronClass 是大葉的數位學習平台，支援每門課的教學與學習活動。知識導航不取代它，而是與它互補：負責跨課程的知識發現與保存。 | TronClass is DYU's learning platform and supports teaching and learning in each course. Navigator does not replace it; it complements it with cross-course knowledge discovery and preservation. |
 | about.tc.col.aspect | 面向 | Aspect |
 | about.tc.col.tc | TronClass | TronClass |
 | about.tc.col.nav | 知識導航 | Navigator |
-| about.tc.row.1.a | 組織單位 | Organised by |
-| about.tc.row.1.tc | 一門課、一個學期 | One course, one semester |
-| about.tc.row.1.nav | 概念，跨課程與學期 | Concepts, across courses and semesters |
-| about.tc.row.2.a | 誰看得到 | Who can see it |
-| about.tc.row.2.tc | 修課學生 | Enrolled students |
-| about.tc.row.2.nav | 依授權與可見範圍 | By licence and access level |
-| about.tc.row.3.a | 學期結束後 | After the semester |
-| about.tc.row.3.tc | 課程封存 | The course is archived |
-| about.tc.row.3.nav | 分享過的教材留下來 | Shared material stays findable |
+| about.tc.row.1.a | 主要焦點 | Main focus |
+| about.tc.row.1.tc | 每門課的教學與學習活動 | Teaching and learning activities in each course |
+| about.tc.row.1.nav | 跨課程找到教材，並把它保存下來 | Finding material across courses and keeping it |
+| about.tc.row.2.a | 組織方式 | Organised by |
+| about.tc.row.2.tc | 以課程為主 | Mainly by course |
+| about.tc.row.2.nav | 以概念連結不同課程與學期 | Concepts that link courses and semesters |
+| about.tc.row.3.a | 可見範圍 | Who can see it |
+| about.tc.row.3.tc | 依課程與學校設定 | Set per course and by the university |
+| about.tc.row.3.nav | 依每份教材的授權與可見範圍 | Each item's licence and access level |
 | about.tc.row.4.a | 授權與審核 | Licence and review |
-| about.tc.row.4.tc | 公開資料未說明 | Not described in public material |
+| about.tc.row.4.tc | 依學校設定 | Set by the university |
 | about.tc.row.4.nav | 投稿者選授權，審核者核准 | The contributor picks a licence; a reviewer approves |
 | about.tc.row.5.a | AI 的角色 | Role of AI |
-| about.tc.row.5.tc | 課程內問答、出題、字幕（依廠商公開資料） | In-course Q&A, quizzes, subtitles (as the vendor advertises) |
-| about.tc.row.5.nav | 跨課程搜尋與標籤建議；只引用原文，不生成答案 | Cross-course search and tag suggestions; quotes sources, never generates answers |
+| about.tc.row.5.tc | 課程內 AI 功能，例如問答、出題與字幕（依廠商公開資料） | In-course AI features such as Q&A, quizzes and subtitles (as the vendor advertises) |
+| about.tc.row.5.nav | 跨課程語意搜尋與標籤建議；只引用原文，不生成答案 | Cross-course semantic search and tag suggestions; quotes sources, never generates answers |
 | about.tc.bridge | 銜接方式（提案，尚未串接）：老師在 TronClass 勾選「允許跨課程分享」，知識導航只建立索引、概念標籤與授權紀錄，並連回 TronClass 原檔，不複製檔案。正式串接需要學校資訊單位與廠商同意；示範中的 LMS 連線是模擬的。 | How they would connect (a proposal, not built): a teacher ticks "allow sharing beyond this course" in TronClass; Navigator records only an index, concept tags and the licence, and links back to the original file without copying it. A real connection needs DYU's IT office and the vendor; the LMS connection in this demo is simulated. |
 | about.tc.owner | 建議由圖書館管理授權紀錄與下架流程，教務處維護概念地圖。兩個單位都尚未接洽。 | Proposed owners: the library for licence records and takedowns, Academic Affairs for the concept map. Neither office has been contacted. |
 | about.tc.note | TronClass 的功能依廠商公開資料整理；大葉實際啟用哪些功能未經查證。 | TronClass features are taken from the vendor's public material; which of them DYU has enabled is unverified. |

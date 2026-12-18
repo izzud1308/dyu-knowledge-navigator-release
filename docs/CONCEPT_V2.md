@@ -4,8 +4,8 @@
 
 ## Position
 
-> TronClass 管每一門課；知識導航管課程之間。
-> TronClass runs each course. Navigator keeps what teachers and students choose to share, with a licence and a
+> 知識導航與 TronClass 互補：TronClass 支援每門課的教學，知識導航負責跨課程的知識發現與保存。
+> Navigator complements TronClass, which supports teaching in each course. Navigator keeps what teachers and students choose to share, with a licence and a
 > review, and links it across courses through concepts.
 
 ## Why the change
