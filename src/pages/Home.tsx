@@ -1,6 +1,7 @@
 import { ConnectionList, samePair } from '../components/common/Guides';
 import { ResourceTitle } from '../components/common/Translation';
-// Home (UI_SPEC.md §3): one search box, the three pillars (search, atlas, repository) and an honest demo note.
+// Home (UI_SPEC.md §3, concept v2 D-87): the position line, one search box, the share → review → keep → find loop,
+// the atlas preview and an honest demo note.
 import { useState, type ReactNode } from 'react';
 import { useConnections } from '../components/common/useConnections';
 import { Link, useNavigate } from 'react-router-dom';
@@ -82,6 +83,18 @@ export default function Home() {
         </div>
         {engine && <AtlasPreview concepts={K} ui={ui} />}
         <ConsentCard />
+      </section>
+      {/* Concept v2 (D-87): the loop that keeps shared material after the semester, and the link to the TronClass comparison */}
+      <section className="nv-container nv-home__loop" aria-labelledby="loop-h">
+        <h2 id="loop-h" className="title-l"><Icon name="Layers" size={20} />{t('home.loop.title')}</h2>
+        <ol className="nv-home__loop-steps">
+          {[1, 2, 3, 4].map((i) => <li key={i} className="nv-panel"><span className="nv-step__num">{i}</span>
+            <span className="flex flex-col gap-1"><span className="title-s">{t(`home.loop.${i}.t`)}</span><span className="body-s">{t(`home.loop.${i}.d`)}</span></span></li>)}
+        </ol>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link className="nv-btn nv-btn--primary" to="/contribute"><Icon name="Upload" />{t('home.loop.share')}</Link>
+          <Link className="nv-link body" to="/about">{t('home.loop.tc')}</Link>
+        </div>
       </section>
       <section className="nv-container nv-home__lower">
         <div>

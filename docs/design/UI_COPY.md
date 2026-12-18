@@ -121,8 +121,8 @@ Status: Phase 4 · Date: 2026-12-11
 
 | Key | zh-TW | en |
 | --- | --- | --- |
-| home.title | 找到大葉的知識，／不必先知道它在哪裡。 | Find DYU knowledge / without knowing where it lives. |
-| home.lead | 從生活中的問題出發，找到相關的投影片、講義和同學筆記，再看看其他課程怎麼談同一個主題。 | Start with an everyday question. Find a slide, reading or student note, then see how another course approaches the same idea. |
+| home.title | 分享一次，全校找得到。／有授權、有審核，留得下來。 | Share once, find it across DYU. / Licensed, reviewed and kept. |
+| home.lead | TronClass 管每一門課；知識導航管課程之間：保存師生願意分享的教材，記下授權與審核，再用概念把不同課程連起來。用日常說法就能找到。 | TronClass runs each course. Navigator handles what lies between courses: it keeps the material teachers and students choose to share, records its licence and review, and links courses through concepts. Ask in everyday words to find it. |
 | home.hint | 中英文皆可 | Chinese or English |
 | home.stats | 36 份資源，19 門課程，5 個學期 | 36 resources, 19 courses, 5 semesters |
 | home.try | 試試看 | Try |
@@ -136,6 +136,17 @@ Status: Phase 4 · Date: 2026-12-11
 | home.browseAll | 瀏覽全部資源 | Browse all resources |
 | home.about.title | 關於這個示範 | About this demo |
 | home.about.body | 這是學生競賽的原型，不是大葉大學的官方服務。課程名稱來自大葉大學與教育部大學選才的公開資料；教材是作者撰寫的原創筆記與合成示範內容，開放教材只提供連結，每一份都有標示。 | This is a student competition prototype, not an official Da-Yeh University service. Course names come from public DYU and Ministry of Education (ColleGo) data. The materials are original notes and synthetic demo content written by the author; open textbooks appear only as links. Every item is labeled. |
+| home.loop.title | 知識怎麼留下來 | How knowledge stays |
+| home.loop.1.t | 分享 | Share |
+| home.loop.1.d | 老師或學生上傳教材，自己選擇授權。 | A teacher or student uploads material and chooses the licence. |
+| home.loop.2.t | 審核 | Review |
+| home.loop.2.d | 審核者依六項清單核准，檢查考題與個資。 | A reviewer approves it against a six-item checklist, including exams and personal data. |
+| home.loop.3.t | 保存 | Keep |
+| home.loop.3.d | 授權、作者與可見範圍都有紀錄，學期結束也不消失。 | Licence, owner and access stay on record after the semester ends. |
+| home.loop.4.t | 找到 | Find |
+| home.loop.4.d | 其他系所的學生依概念找到，直接打開正確的那一頁。 | Students in other departments find it by concept and open the exact page. |
+| home.loop.share | 分享教材 | Share material |
+| home.loop.tc | 和 TronClass 怎麼分工？ | How does this fit with TronClass? |
 | home.about.link | 看看哪些功能是真的 | See which features are real |
 | home.recent.empty | 還沒有新的分享。你可以分享第一份筆記。 | Nothing shared yet. You can share the first note. |
 
@@ -626,6 +637,29 @@ Seeded collections (P-CHEN, demo reset):
 | about.privacy.body | 沒有帳號、分析或追蹤工具。搜尋、收藏與投稿都只存在你的瀏覽器，可在設定中清除。字型由 Google Fonts 載入；語意模型在第一次使用時由 Hugging Face 下載，執行元件隨網站一起提供。查詢內容不會送出。 | No accounts, analytics or tracking. Searches, collections and submissions stay in your browser and can be cleared in Settings. Fonts load from Google Fonts; the semantic model downloads from Hugging Face on first use, and its runtime is served with the site. Your queries are never sent. |
 | about.participant | 參賽者 | Participant |
 | about.participant.body | Izzudin Priyambodo，大葉大學電機工程學系（個人參賽） | Izzudin Priyambodo, Department of Electrical Engineering, Da-Yeh University (individual entry) |
+| about.tc.title | 與 TronClass 的分工 | How this fits with TronClass |
+| about.tc.lead | TronClass 是大葉的數位學習平台，依課程與學期組織教學。知識導航不取代它，只處理課程之間的事。 | TronClass is DYU's learning platform, organised by course and semester. Navigator does not replace it; it handles what lies between courses. |
+| about.tc.col.aspect | 面向 | Aspect |
+| about.tc.col.tc | TronClass | TronClass |
+| about.tc.col.nav | 知識導航 | Navigator |
+| about.tc.row.1.a | 組織單位 | Organised by |
+| about.tc.row.1.tc | 一門課、一個學期 | One course, one semester |
+| about.tc.row.1.nav | 概念，跨課程與學期 | Concepts, across courses and semesters |
+| about.tc.row.2.a | 誰看得到 | Who can see it |
+| about.tc.row.2.tc | 修課學生 | Enrolled students |
+| about.tc.row.2.nav | 依授權與可見範圍 | By licence and access level |
+| about.tc.row.3.a | 學期結束後 | After the semester |
+| about.tc.row.3.tc | 課程封存 | The course is archived |
+| about.tc.row.3.nav | 分享過的教材留下來 | Shared material stays findable |
+| about.tc.row.4.a | 授權與審核 | Licence and review |
+| about.tc.row.4.tc | 公開資料未說明 | Not described in public material |
+| about.tc.row.4.nav | 投稿者選授權，審核者核准 | The contributor picks a licence; a reviewer approves |
+| about.tc.row.5.a | AI 的角色 | Role of AI |
+| about.tc.row.5.tc | 課程內問答、出題、字幕（依廠商公開資料） | In-course Q&A, quizzes, subtitles (as the vendor advertises) |
+| about.tc.row.5.nav | 跨課程搜尋與標籤建議；只引用原文，不生成答案 | Cross-course search and tag suggestions; quotes sources, never generates answers |
+| about.tc.bridge | 銜接方式（提案，尚未串接）：老師在 TronClass 勾選「允許跨課程分享」，知識導航只建立索引、概念標籤與授權紀錄，並連回 TronClass 原檔，不複製檔案。正式串接需要學校資訊單位與廠商同意；示範中的 LMS 連線是模擬的。 | How they would connect (a proposal, not built): a teacher ticks "allow sharing beyond this course" in TronClass; Navigator records only an index, concept tags and the licence, and links back to the original file without copying it. A real connection needs DYU's IT office and the vendor; the LMS connection in this demo is simulated. |
+| about.tc.owner | 建議由圖書館管理授權紀錄與下架流程，教務處維護概念地圖。兩個單位都尚未接洽。 | Proposed owners: the library for licence records and takedowns, Academic Affairs for the concept map. Neither office has been contacted. |
+| about.tc.note | TronClass 的功能依廠商公開資料整理；大葉實際啟用哪些功能未經查證。 | TronClass features are taken from the vendor's public material; which of them DYU has enabled is unverified. |
 | about.enforcement | 這個原型的權限規則在你的瀏覽器內執行：所有示範資料（包括「修課限定」與「校內」的合成替代品）都會下載到瀏覽器，所以它不是安全邊界。正式的校園部署必須在伺服器端套用權限，讓沒有權限的內容根本不會傳到瀏覽器。 | In this prototype, permission rules run in your browser: all demo data, including the synthetic "Course restricted" and "DYU internal" stand-ins, is downloaded to it, so this is not a security boundary. A real campus deployment must enforce permissions on a server, so that text a user may not read never reaches their browser. |
 | error.title | 這個頁面發生錯誤 | Something went wrong on this page |
 | error.body | 頁面沒有正確顯示。你的收藏與投稿仍存在這個瀏覽器，可以重新整理，或回到首頁繼續。 | This page could not be shown. Your collections and submissions are still in this browser. Reload the page, or go back to the home page. |

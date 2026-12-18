@@ -13,6 +13,15 @@ export default function About() {
       <p className="body-l" style={{ margin: '16px 0' }}>{t('about.lead')}</p>
       <div className="nv-banner" style={{ marginBottom: 28 }}><Icon name="FlaskConical" />{t('about.amber')}</div>
       <p className="nv-guide body">{t('guide.usage')}</p>
+      {/* Concept v2 (D-87): division of roles with TronClass; the bridge and the owners are proposals */}
+      <h2 className="title-l" style={{ margin: '24px 0 8px' }}>{t('about.tc.title')}</h2>
+      <p className="body">{t('about.tc.lead')}</p>
+      <div className="nv-panel" style={{ overflowX: 'auto' }}><table className="nv-table" style={{ width: '100%' }}>
+        <thead><tr><th>{t('about.tc.col.aspect')}</th><th>{t('about.tc.col.tc')}</th><th>{t('about.tc.col.nav')}</th></tr></thead>
+        <tbody>{[1, 2, 3, 4, 5].map((i) => <tr key={i}><td>{t(`about.tc.row.${i}.a`)}</td><td>{t(`about.tc.row.${i}.tc`)}</td><td>{t(`about.tc.row.${i}.nav`)}</td></tr>)}</tbody></table></div>
+      <div className="nv-banner nv-banner--semantic" role="note" style={{ margin: '12px 0' }}><Icon name="Plug" /><span className="body-s">{t('about.tc.bridge')}</span></div>
+      <p className="body">{t('about.tc.owner')}</p>
+      <p className="body-s" style={{ color: 'var(--text-secondary)', marginBottom: 32 }}>{t('about.tc.note')}</p>
       <h2 className="title-l">{t('about.table')}</h2>
       <div className="nv-panel" style={{ overflowX: 'auto' }}><table className="nv-table" style={{ width: '100%' }}>
         <thead><tr><th>{t('about.col.feature')}</th><th>{t('about.col.status')}</th><th>{t('about.col.how')}</th></tr></thead>

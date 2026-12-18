@@ -61,8 +61,10 @@ export function runSearch(d: DataState, q: string, persona: string, qv: Float32A
     rid, title: resources[rid]?.meta.title_zh || rid,
     refs: [...new Map(evidence.filter((e) => e.rid === rid).map((e) => [`${e.unit}${e.number}`, { unit: e.unit, number: e.number }])).values()].sort((a, b) => a.number - b.number),
   }));
-  // Related concepts only when passages scored but the gate failed (UI_SPEC.md §4): concepts of the best three, at most two
-  const related = !res.gateOk && res.top.length ? [...new Set(res.top.slice(0, 3).flatMap((x) => x.c.concepts))].slice(0, 2).map(concept) : [];
+  // Related concepts only when the gate failed (UI_SPEC.md §4): concepts of the best three passages that can show why they
+  // matched (a query word, concept or sim ≥ τ), at most two. Ranked-but-unexplained passages suggested unrelated concepts
+  // for off-topic questions (宿舍怎麼申請？ → 調整分錄), D-87.
+  const related = !res.gateOk && res.listed.length ? [...new Set(res.listed.slice(0, 3).flatMap((x) => x.c.concepts))].slice(0, 2).map(concept) : [];
   return {
     q, mode: dense ? 'hybrid' : 'lexical', ms: performance.now() - t0, res, mw,
     concepts: res.u.concepts.map(concept),
