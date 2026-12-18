@@ -16,6 +16,7 @@ import ContributePage, { ContributeDone } from '../pages/Contribute';
 import ReviewPage from '../pages/Review';
 import MySpace from '../pages/MySpace';
 import Insights from '../pages/Insights';
+import Curriculum from '../pages/Curriculum';
 import { ToastRegion } from '../components/ui/Toast';
 import { ErrorBoundary } from '../components/common/ErrorBoundary';
 
@@ -84,6 +85,7 @@ export default function App() {
     <Route path="contribute" element={<ContributePage />} />
     <Route path="review" element={<ReviewPage />} />
     <Route path="insights" element={<Insights />} />
+    <Route path="curriculum" element={<Curriculum />} />
     <Route path="me" element={<MySpace />} />
     <Route path="me/:section" element={<MySpace />} />
     <Route path="me/:section/:id" element={<MySpace />} />

@@ -13,7 +13,7 @@ export function TopBar() {
   const loc = useLocation();
   const p = personas.find((x) => x.id === persona);
   const roles: string[] = p?.roles || [];
-  const nav: [string, string][] = [['/search', 'nav.search'], ['/explore', 'nav.explore'], ['/contribute/1', 'nav.contribute'], ['/me/collections', 'nav.myspace']];
+  const nav: [string, string][] = [['/search', 'nav.search'], ['/explore', 'nav.explore'], ['/curriculum', 'nav.curriculum'], ['/contribute/1', 'nav.contribute'], ['/me/collections', 'nav.myspace']];
   if (roles.includes('reviewer')) nav.push(['/review', 'nav.review']);
   if (roles.includes('coordinator')) nav.push(['/insights', 'nav.coverage']);
   const pendingN = useSubmissions((s) => s.items.filter((x) => x.status === 'pending').length);
@@ -53,7 +53,7 @@ export function TopBar() {
 // Phone tab bar (UI_SPEC.md §14): shown below 768px instead of the top navigation
 export function TabBar() {
   const t = useT(); const loc = useLocation();
-  const tabs: [string, string, string][] = [['/search', 'tab.search', 'Search'], ['/explore', 'tab.explore', 'Network'], ['/contribute/1', 'tab.contribute', 'PenLine'], ['/me/collections', 'tab.me', 'User']];
+  const tabs: [string, string, string][] = [['/search', 'tab.search', 'Search'], ['/explore', 'tab.explore', 'Network'], ['/curriculum', 'tab.curriculum', 'Route'], ['/contribute/1', 'tab.contribute', 'PenLine'], ['/me/collections', 'tab.me', 'User']];
   return <nav className="nv-tabbar nv-tabbar--fixed" aria-label={t('nav.label')}>
     {tabs.map(([to, k, ic]) => <NavLink key={to} to={to} className={({ isActive }) => `nv-tabbar__item${isActive || (to === '/search' && (loc.pathname === '/' || loc.pathname.startsWith('/r/'))) ? ' is-active' : ''}`}><Icon name={ic} size={20} />{t(k)}</NavLink>)}
   </nav>;

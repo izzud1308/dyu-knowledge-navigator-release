@@ -472,3 +472,8 @@
 .nv-companion__search { margin-bottom: 12px; }
 .nv-companion__h { margin: 12px 0 6px; }
 @media (max-width: 879.98px) { .nv-companion { grid-template-columns: minmax(0, 1fr); } .nv-companion__panel { order: -1; } }
+
+/* Curriculum insights (D-91) */
+.nv-curr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
+@media (max-width: 960px) { .nv-curr { grid-template-columns: 1fr; } }
+.nv-ready__path .nv-step__num { flex: none; }

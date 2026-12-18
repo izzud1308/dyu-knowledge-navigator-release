@@ -86,13 +86,15 @@ export default function Home() {
       </section>
       {/* Concept v2 (D-87): the loop that keeps shared material after the semester, and the link to the TronClass comparison */}
       <section className="nv-container nv-home__loop" aria-labelledby="loop-h">
-        <h2 id="loop-h" className="title-l"><Icon name="Layers" size={20} />{t('home.loop.title')}</h2>
+        <h2 id="loop-h" className="title-l"><Icon name="Compass" size={20} />{t('home.loop.title')}</h2>
         <ol className="nv-home__loop-steps">
           {[1, 2, 3, 4].map((i) => <li key={i} className="nv-panel"><span className="nv-step__num">{i}</span>
             <span className="flex flex-col gap-1"><span className="title-s">{t(`home.loop.${i}.t`)}</span><span className="body-s">{t(`home.loop.${i}.d`)}</span></span></li>)}
         </ol>
         <div className="flex flex-wrap items-center gap-4">
-          <Link className="nv-btn nv-btn--primary" to="/contribute"><Icon name="Upload" />{t('home.loop.share')}</Link>
+          <Link className="nv-btn nv-btn--primary" to="/course/EE-ELEC2"><Icon name="ListChecks" />{t('home.loop.try')}</Link>
+          <Link className="nv-btn nv-btn--secondary" to="/curriculum"><Icon name="Route" />{t('home.loop.insights')}</Link>
+          <Link className="nv-btn nv-btn--ghost" to="/contribute"><Icon name="Upload" />{t('home.loop.share')}</Link>
           <Link className="nv-link body" to="/about">{t('home.loop.tc')}</Link>
         </div>
       </section>

@@ -88,9 +88,10 @@ Status: Phase 4 · Date: 2026-12-11
 | nav.myspace | 我的空間 | My Space |
 | nav.review | 審核 | Review |
 | nav.coverage | 課程覆蓋 | Coverage |
+| nav.curriculum | 課程洞察 | Curriculum |
 | nav.label | 主要導覽 | Main navigation |
 | nav.breadcrumbs | 麵包屑導覽 | Breadcrumbs |
-| tab.search / explore / contribute / me | 搜尋／探索／分享／我的 | Search / Explore / Share / Mine |
+| tab.search / explore / curriculum / contribute / me | 搜尋／探索／洞察／分享／我的 | Search / Explore / Curriculum / Share / Mine |
 | quick.label | 搜尋概念或課程 | Search concepts or courses |
 | quick.kbd | / | / |
 | lang.label | 介面語言 | Interface language |
@@ -121,8 +122,8 @@ Status: Phase 4 · Date: 2026-12-11
 
 | Key | zh-TW | en |
 | --- | --- | --- |
-| home.title | 卡住的觀念，別門課教過。／AI 找到講它的那一頁。 | Stuck on a concept? / AI finds where another course explains it. |
-| home.lead | 用自己的話問，AI 語意搜尋從全校分享的教材中找出講到它的那一頁；知識地圖告訴你它在哪門課教、要先懂什麼。知識導航與 TronClass 互補：TronClass 支援每門課的教學，知識導航負責跨課程的知識發現與保存，教材有授權、有審核，學期結束也找得到。 | Ask in your own words. AI semantic search finds the page in DYU's shared material that explains it, and the Knowledge Atlas shows which course teaches it and what to learn first. Navigator complements TronClass: TronClass supports teaching in each course, while Navigator handles cross-course discovery and preservation, with licensed, reviewed material that stays findable after the semester. |
+| home.title | 這門課要先懂什麼？／AI 找出大葉哪門課教過。 | What does this course expect you to know? / AI finds where DYU already teaches it. |
+| home.lead | 知識導航把大葉的課程連成一張知識地圖。用自己的話問，AI 語意搜尋找到概念和講到它的那一頁；上課前，準備度檢查依你的回答排出閱讀路徑；系所可以看到可能的跨系重複與先修落差。與 TronClass 互補：TronClass 支援每門課的教學，知識導航負責課程之間。 | Navigator maps DYU's courses into one knowledge map. Ask in your own words and AI semantic search finds the concept and the page that explains it; before a course, the readiness check turns your answers into a reading path; departments see possible overlaps and prerequisite gaps. It complements TronClass, which supports teaching in each course, by handling what lies between courses. |
 | home.hint | 中英文皆可 | Chinese or English |
 | home.stats | 36 份資源，19 門課程，5 個學期 | 36 resources, 19 courses, 5 semesters |
 | home.try | 試試看 | Try |
@@ -136,17 +137,19 @@ Status: Phase 4 · Date: 2026-12-11
 | home.browseAll | 瀏覽全部資源 | Browse all resources |
 | home.about.title | 關於這個示範 | About this demo |
 | home.about.body | 這是學生競賽的原型，不是大葉大學的官方服務。課程名稱來自大葉大學與教育部大學選才的公開資料；教材是作者撰寫的原創筆記與合成示範內容，開放教材只提供連結，每一份都有標示。 | This is a student competition prototype, not an official Da-Yeh University service. Course names come from public DYU and Ministry of Education (ColleGo) data. The materials are original notes and synthetic demo content written by the author; open textbooks appear only as links. Every item is labeled. |
-| home.loop.title | 知識怎麼留下來 | How knowledge stays |
-| home.loop.1.t | 分享 | Share |
-| home.loop.1.d | 老師或學生上傳教材，自己選擇授權。 | A teacher or student uploads material and chooses the licence. |
-| home.loop.2.t | 審核 | Review |
-| home.loop.2.d | 審核者依六項清單核准，檢查考題與個資。 | A reviewer approves it against a six-item checklist, including exams and personal data. |
-| home.loop.3.t | 保存 | Keep |
-| home.loop.3.d | 授權、作者與可見範圍都有紀錄，學期結束也不消失。 | Licence, owner and access stay on record after the semester ends. |
-| home.loop.4.t | AI 語意搜尋 | AI semantic search |
-| home.loop.4.d | 依意思而不只是字面比對：其他系所的學生用日常說法也能找到，直接打開正確的那一頁。 | Matches meaning, not just words: students in other departments find it in everyday language and open the exact page. |
+| home.loop.title | 從問題到讀懂 | From question to understanding |
+| home.loop.1.t | AI 語意搜尋 | AI semantic search |
+| home.loop.1.d | 用自己的話問，依意思找到相關概念和講到它的那一頁，不必先知道課名或術語。 | Ask in your own words; it matches meaning to find the concept and the page that explains it, without knowing the course or the term. |
+| home.loop.2.t | 知識地圖 | Knowledge Atlas |
+| home.loop.2.d | 看這個概念在大葉哪些課、哪個學院教，前面要先懂什麼、後面會用到哪裡。 | See which DYU courses and colleges teach the concept, what comes before it and where it leads. |
+| home.loop.3.t | 準備度檢查 | Readiness check |
+| home.loop.3.d | 上課前勾出你已經會的觀念，其餘依學習順序排成你的閱讀路徑。 | Before a course, tick what you already know; the rest becomes your reading path, in learning order. |
+| home.loop.4.t | 讀原始出處 | Read the source |
+| home.loop.4.d | 路徑上每一步都連到有授權、經審核、師生分享的教材原頁。 | Every step links to the original page of shared material, licensed and reviewed. |
 | home.loop.share | 分享教材 | Share material |
 | home.loop.tc | 和 TronClass 怎麼分工？ | How does this fit with TronClass? |
+| home.loop.try | 試試上課前檢查：電子學(二) | Try the readiness check: Electronics (II) |
+| home.loop.insights | 看課程洞察 | See curriculum insights |
 | home.about.link | 看看哪些功能是真的 | See which features are real |
 | home.recent.empty | 還沒有新的分享。你可以分享第一份筆記。 | Nothing shared yet. You can share the first note. |
 
@@ -646,6 +649,31 @@ Seeded collections (P-CHEN, demo reset):
 | bridge.read | 先讀： | Read first: |
 | bridge.none | 示範資料沒有為這門課的概念標出先修或後續關係。 | The demo data marks no prerequisites or follow-ons for this course's concepts. |
 | bridge.note | 先修關係由作者整理（概念地圖），開課資料依課名對應，尚未經教師或課綱確認。 | Prerequisites come from the author-curated Concept Atlas, matched to courses by name; not yet confirmed by teachers or syllabi. |
+| ready.title | 上課前準備度檢查 | Readiness check |
+| ready.lead | 這門課預設你懂下面這些觀念（依學習順序，包含它們的前一步）。勾出已經會的，其餘會排成你的閱讀路徑。 | This course assumes the concepts below, in learning order and including the steps before them. Tick the ones you know; the rest become your reading path. |
+| ready.assumes | 先修觀念：已會 {n} / {total} | Assumed concepts: {n} of {total} known |
+| ready.know | 我會「{c}」 | I know "{c}" |
+| ready.path | 你的閱讀路徑 | Your reading path |
+| ready.done | 你把這門課的先修觀念都標成會了。 | You marked every assumed concept as known. |
+| ready.noRead | 目前沒有你可以開啟的示範教材。 | No demo material you can open yet. |
+| ready.ask | 用 AI 語意搜尋問「{c}」 | Ask AI semantic search about "{c}" |
+| ready.note | 勾選是你自己的判斷，只存在這個瀏覽器。先修關係由作者整理（示範），尚未經教師確認。 | Your ticks are self-reported and stay in this browser. Prerequisites were curated by the author (demo) and have not been confirmed by teachers. |
+| curr.title | 課程洞察 | Curriculum insights |
+| curr.lead | 把示範的課程–概念對應和先修關係放在一起看：哪些概念在不同系所重複出現，哪些課預設的先修在自己系所的課程中找不到對應。 | The demo course–concept map and prerequisite links, read together: which concepts recur across departments, and which courses assume a prerequisite that no course in their own department is mapped to. |
+| curr.banner | 依示範資料計算，不是大葉的課程事實。課程與概念的對應由作者依課名整理，未核對課綱；「未對應」不代表沒教，可能在其他課、通識或修課規定中涵蓋。每一項都需要系所確認。 | Computed from demo data; these are not facts about DYU's curriculum. The course–concept map was curated by the author from course titles, without checking syllabi. "Not mapped" does not mean "not taught": a topic may be covered in another course, general education or programme rules. Every item needs a department to check it. |
+| curr.gaps.title | 可能的先修落差（{n}） | Possible prerequisite gaps ({n}) |
+| curr.gaps.lead | 這些課預設的先修概念，在同系所的示範對應中沒有出現。 | Concepts these courses assume that do not appear in their own department's demo mapping. |
+| curr.check | 待系所確認 | To be checked |
+| curr.gaps.assume | 預設學生懂 | assume students know |
+| curr.gaps.elsewhere | 示範對應中在這裡教： | In the demo mapping, taught in: |
+| curr.gaps.nowhere | 示範對應中沒有任何課程標出這個概念。 | No course in the demo mapping is linked to this concept. |
+| curr.gaps.path | 看學生的準備度檢查：{c} | See the student readiness check: {c} |
+| curr.ov.title | 可能的跨系重複（{n}） | Possible overlaps across departments ({n}) |
+| curr.ov.lead | 同一個概念出現在不同系所的課程中，可能值得協調教學或共用教材。 | The same concept appears in courses of different departments; teaching or shared material may be worth coordinating. |
+| curr.ov.count | {c} 門課，{u} 個系所，{r} 份你可開啟的教材 | {c} courses, {u} departments, {r} items you can open |
+| curr.method | 方法：課程–概念對應（course_concepts.json）加上已採用的先修關係（concept_edges.json），在瀏覽器中計算。 | Method: the course–concept map (course_concepts.json) and accepted prerequisite links (concept_edges.json), computed in the browser. |
+| curr.atlas | 打開知識地圖 | Open the Knowledge Atlas |
+| curr.coverage | 教材覆蓋表（協調人員） | Material coverage table (coordinators) |
 | companion.try | 在學習平台中的樣子（模擬） | See it inside a learning platform (simulated) |
 | companion.title | 在課程頁旁邊的知識導航 | Navigator beside the course page |
 | companion.lead | 學生不必離開課程頁：右側面板依這門課的概念，顯示先修在大葉哪裡教、學長姐留下的教材，以及跨課程搜尋。 | Students stay on their course page: the side panel shows where DYU teaches the course's prerequisites, what earlier cohorts shared, and cross-course search. |
