@@ -122,7 +122,7 @@ Status: Phase 4 · Date: 2026-12-11
 | Key | zh-TW | en |
 | --- | --- | --- |
 | home.title | 分享一次，全校找得到。／有授權、有審核，留得下來。 | Share once, find it across DYU. / Licensed, reviewed and kept. |
-| home.lead | TronClass 管每一門課；知識導航管課程之間：保存師生願意分享的教材，記下授權與審核，再用概念把不同課程連起來。用日常說法就能找到。 | TronClass runs each course. Navigator handles what lies between courses: it keeps the material teachers and students choose to share, records its licence and review, and links courses through concepts. Ask in everyday words to find it. |
+| home.lead | TronClass 管每一門課；知識導航管課程之間：保存師生願意分享的教材，記下授權與審核，再用概念把不同課程連起來。AI 語意搜尋依意思比對，用日常說法提問也找得到。 | TronClass runs each course. Navigator handles what lies between courses: it keeps the material teachers and students choose to share, records its licence and review, and links courses through concepts. AI semantic search matches by meaning, so everyday questions find it. |
 | home.hint | 中英文皆可 | Chinese or English |
 | home.stats | 36 份資源，19 門課程，5 個學期 | 36 resources, 19 courses, 5 semesters |
 | home.try | 試試看 | Try |
@@ -143,8 +143,8 @@ Status: Phase 4 · Date: 2026-12-11
 | home.loop.2.d | 審核者依六項清單核准，檢查考題與個資。 | A reviewer approves it against a six-item checklist, including exams and personal data. |
 | home.loop.3.t | 保存 | Keep |
 | home.loop.3.d | 授權、作者與可見範圍都有紀錄，學期結束也不消失。 | Licence, owner and access stay on record after the semester ends. |
-| home.loop.4.t | 找到 | Find |
-| home.loop.4.d | 其他系所的學生依概念找到，直接打開正確的那一頁。 | Students in other departments find it by concept and open the exact page. |
+| home.loop.4.t | AI 語意搜尋 | AI semantic search |
+| home.loop.4.d | 依意思而不只是字面比對：其他系所的學生用日常說法也能找到，直接打開正確的那一頁。 | Matches meaning, not just words: students in other departments find it in everyday language and open the exact page. |
 | home.loop.share | 分享教材 | Share material |
 | home.loop.tc | 和 TronClass 怎麼分工？ | How does this fit with TronClass? |
 | home.about.link | 看看哪些功能是真的 | See which features are real |
